@@ -1,0 +1,80 @@
+{
+    "title": "The Manor House",
+    "description": "You are investigating an abandoned manor house.",
+    "locations":
+    [
+        {
+            "id": 1,
+            "name" : "Manor Gardens",
+            "description": "You are outside of a large manor house. It looks a bit dilapedated"
+        },
+        {
+            "id": 2,
+            "name" : "Corridor (South)",
+            "description": "You are at the south end of a long corridor"
+        },
+        {
+            "id": 3,
+            "name" : "Games Room",
+            "description": "You are outside of a large manor house. It looks a bit dilapedated"
+        },
+        {
+            "id": 4,
+            "name" : "Library",
+            "description": "You are outside of a large manor house. It looks a bit dilapedated"
+        },
+        {
+            "id": 5,
+            "name" : "Corridor (Central)",
+            "description": "You are in the middle of a long corridor"
+        },
+        {
+            "id": 6,
+            "name" : "Corridor (North)",
+            "description": "You are at the north end of a long corridor"
+        }
+    ],
+    "connections":
+    [
+        {
+            "id": 10,
+            "name": "Main Entrance",
+            "description": "A large, oak front door",
+            "room_1": 1,
+            "direction": "north",
+            "room_2": 2
+        },
+        {
+            "id": 11,
+            "name": "Red Door",
+            "description": "A red-painted door",
+            "room_1": 3,
+            "direction": "west",
+            "room_2": 2
+        },
+        {
+            "id": 12,
+            "name": "Blue Door",
+            "description": "A blue-painted door",
+            "room_1": 4,
+            "direction": "east",
+            "room_2": 2
+        },
+        {
+            "id": 13,
+            "name": "Archway",
+            "description": "A stone archway",
+            "room_1": 5,
+            "direction": "south",
+            "room_2": 2
+        },
+        {
+            "id": 14,
+            "name": "Archway",
+            "description": "Another stone archway",
+            "room_1": 6,
+            "direction": "south",
+            "room_2": 5
+        }
+    ]
+}
