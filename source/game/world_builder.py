@@ -5,7 +5,9 @@ import json
 from source.game.game_world import GameWorld
 from source.entities.room import Room
 from source.entities.connection import Connection
+from source.entities.door import Door
 from source.entities.item import Item
+from source.entities.container import Container
 
 from source.utilities.string_utils import get_opposite
 
@@ -36,6 +38,11 @@ class WorldBuilder:
                         item = Item(**item)
                         new_room.add_item(item)
 
+                if "containers" in location:
+                    for container in location["containers"]:
+                        container = Container(**container)
+                        new_room.add_item(container)
+
                 new_world.add_room(new_room)
 
             for connection in data["connections"]:
@@ -46,13 +53,26 @@ class WorldBuilder:
                     "id": connection["id"],
                     "name": connection["name"],
                     "description": connection["description"],
-                    "destination": connection["room_2"]
+                    "destination": connection["room_2"],
+                    "direction": connection["direction"]
                 }
-                room_1.add_connection(connection["direction"], Connection(**params))
+
+                if "is_door" in connection and connection["is_door"] is True:
+                    new_connection = Door(**params)
+                else:
+                    new_connection = Connection(**params)
+
+                room_1.add_connection(connection["direction"], new_connection)
 
                 params["destination"] = connection["room_1"]
-                direction = get_opposite(connection["direction"])
-                room_2.add_connection(direction, Connection(**params))
+                params["direction"] = get_opposite(connection["direction"])
+
+                if "is_door" in connection and connection["is_door"] is True:
+                    new_connection = Door(**params)
+                else:
+                    new_connection = Connection(**params)
+
+                room_2.add_connection(params["direction"], new_connection)
 
             new_world.set_text(world_name, world_description)
             new_world.final_setup()
