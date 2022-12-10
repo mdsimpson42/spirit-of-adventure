@@ -33,6 +33,14 @@ class Room(Object):
 
         return None
 
+    def get_connection_by_name(self, name):
+        """ Get connection  """
+        for connection in self.connections:
+            if connection["connection"].get_name() == name:
+                return connection["connection"]
+
+        return None
+
     def add_item(self, new_item: Item):
         """ Add an Item to the room """
         self.items.append(new_item)
