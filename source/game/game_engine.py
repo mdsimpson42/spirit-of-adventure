@@ -69,6 +69,7 @@ class GameEngine:
                         print("\nYou move " + direction + " through the " + connection.get_name() + ", into the " + destination)
                     else:
                         print("\nYou cannot go " + direction)
+
                 elif commands[0] == "examine":
                     item_name = commands[1]
 
@@ -119,6 +120,24 @@ class GameEngine:
                                 print("You cannot pick up the " + item.get_name())
                         else:
                             print("There is no " + item_name + " nearby.")
+                    else:
+                        print("Specify a target item")
+
+                elif commands[0] == "drop":
+                    if len(commands) > 1:
+                        item_name = commands[1]
+
+                        if len(commands) > 2:
+                            for i in range (2, len(commands)):
+                                item_name += " " + commands[i]
+
+                        item = self.game_world.inventory.contains(item_name)
+                        if item is not None:
+                            self.game_world.inventory.remove_item(item_name)
+                            self.game_world.current_room.add_item(item)
+                            print("You drop up the " + item.get_name())
+                        else:
+                            print("There is no " + item_name + " in your inventory.")
                     else:
                         print("Specify a target item")
                     
