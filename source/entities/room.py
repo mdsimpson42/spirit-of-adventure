@@ -23,8 +23,12 @@ class Room(Object):
 
     def list_connections(self):
         """ List all connections leading from the room """
+        print("")
         for connection in self.connections:
-            print ("To the " + connection["direction"] + " is the " + connection["connection"].get_name())
+            direction = connection["direction"]
+            room_name = connection["connection"].get_name()
+            print ("- To the " + direction + " is the " + room_name)
+        print("")
 
     def get_connection(self, direction):
         """ Get connection  """
@@ -70,9 +74,10 @@ class Room(Object):
         if len(self.items) != 0:
             print("The room contains:")
             for item in self.items:
-                print(item)
+                print("- " + item.get_name())
+            print("")
         else:
-            print("The are no items here")
+            print("There are no items here")
 
     def add_character(self, character):
         """ Add character to the room """
@@ -83,7 +88,7 @@ class Room(Object):
         if len(self.characters) != 0:
             print("In the room with you are:")
             for character in self.characters:
-                print(character)
+                print("- " + character.get_name())
         else:
             print("There is no-one else nearby")
 
