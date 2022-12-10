@@ -54,9 +54,9 @@
                         "items": 
                             [
                                 {
-                                    "id": 4,
-                                    "name": "Book",
-                                    "description": "A battered book",
+                                    "id": 17,
+                                    "name": "Study Key",
+                                    "description": "A golden key",
                                     "moveable": true
                                 }
                             ]
@@ -65,13 +65,13 @@
         },
         {
             "id": 5,
-            "name" : "Corridor (Central)",
-            "description": "You are in the middle of a long corridor"
+            "name" : "Corridor (North)",
+            "description": "You are at the north end of a long corridor"
         },
         {
             "id": 6,
-            "name" : "Corridor (North)",
-            "description": "You are at the north end of a long corridor"
+            "name" : "The Study",
+            "description": "You are in the master's study"
         }
     ],
     "connections":
@@ -80,7 +80,6 @@
             "id": 10,
             "name": "Main Entrance",
             "description": "A large, oak front door",
-            "is_door": true,
             "room_1": 1,
             "direction": "north",
             "room_2": 2
@@ -89,7 +88,6 @@
             "id": 11,
             "name": "Red Door",
             "description": "A red-painted door",
-            "is_door": true,
             "room_1": 3,
             "direction": "west",
             "room_2": 2
@@ -98,7 +96,6 @@
             "id": 12,
             "name": "Blue Door",
             "description": "A blue-painted door",
-            "is_door": true,
             "room_1": 4,
             "direction": "east",
             "room_2": 2
@@ -107,17 +104,20 @@
             "id": 13,
             "name": "Archway",
             "description": "A stone archway",
-            "room_1": 5,
-            "direction": "south",
-            "room_2": 2
+            "no_door": true,
+            "room_1": 2,
+            "direction": "north",
+            "room_2": 5
         },
         {
             "id": 14,
-            "name": "Archway",
-            "description": "Another stone archway",
-            "room_1": 6,
-            "direction": "south",
-            "room_2": 5
+            "name": "Study Door",
+            "description": "A sturdy wooden door",
+            "locked": true,
+            "key_id": 17,
+            "room_1": 5,
+            "direction": "north",
+            "room_2": 6
         }
     ]
 }
