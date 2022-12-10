@@ -16,7 +16,22 @@
         {
             "id": 3,
             "name" : "Games Room",
-            "description": "You are outside of a large manor house. It looks a bit dilapedated"
+            "description": "You are outside of a large manor house. It looks a bit dilapedated",
+            "items": 
+                [
+                    {
+                        "id": 1,
+                        "name": "Pool Cue",
+                        "description": "An old pool queue",
+                        "moveable": true
+                    },
+                    {
+                        "id": 2,
+                        "name": "Pool Table",
+                        "description": "An old pool table",
+                        "moveable": false
+                    }
+                ]
         },
         {
             "id": 4,

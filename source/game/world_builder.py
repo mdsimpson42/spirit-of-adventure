@@ -5,6 +5,7 @@ import json
 from source.game.game_world import GameWorld
 from source.entities.room import Room
 from source.entities.connection import Connection
+from source.entities.item import Item
 
 from source.utilities.string_utils import get_opposite
 
@@ -29,6 +30,12 @@ class WorldBuilder:
 
             for location in data["locations"]:
                 new_room = Room(**location)
+
+                if "items" in location:
+                    for item in location["items"]:
+                        item = Item(**item)
+                        new_room.add_item(item)
+
                 new_world.add_room(new_room)
 
             for connection in data["connections"]:

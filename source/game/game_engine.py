@@ -42,6 +42,9 @@ class GameEngine:
             elif input_text == "look around":
                 print("")
                 self.game_world.examine_current_room()
+            elif input_text == "inventory":
+                print("\nYour inventory contains:")
+                self.game_world.inventory.list_items()
             else:
                 commands = input_text.split(' ')
 
@@ -52,9 +55,34 @@ class GameEngine:
                     if connection is not None:
                         self.game_world.set_current_room(connection.get_destination())
                         destination = self.game_world.get_current_room().get_name()
-                        print("You move " + direction + " through the " + connection.get_name() + ", into the " + destination)
+                        print("\nYou move " + direction + " through the " + connection.get_name() + ", into the " + destination)
                     else:
-                        print("You cannot go " + direction)
+                        print("\nYou cannot go " + direction)
+                elif commands[0] == "examine":
+                    item_name = commands[1]
+
+                    if len(commands) > 2:
+                        for i in range (2, len(commands)):
+                            item_name += " " + commands[i]
+
+                    item = self.game_world.current_room.contains_item(item_name)
+                    if item is not None:
+                        print(item.get_description())
+                elif commands[0] == "pick" and commands[1] == "up":
+                    item_name = commands[2]
+
+                    if len(commands) > 3:
+                        for i in range (3, len(commands)):
+                            item_name += " " + commands[i]
+
+                    item = self.game_world.current_room.contains_item(item_name)
+                    if item is not None:
+                        if item.is_moveable():
+                            self.game_world.inventory.add_item(item)
+                            self.game_world.current_room.remove_item(item_name)
+                            print("You pick up the " + item.get_name())
+                        else:
+                            print("You cannot pick up the " + item.get_name())
                 else:
                     print("\"" + input_text + "\" is not a valid command.")
 
