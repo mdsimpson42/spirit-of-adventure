@@ -30,13 +30,38 @@
                         "name": "Pool Table",
                         "description": "An old pool table",
                         "moveable": false
+                    },
+                    {
+                        "id": 3,
+                        "name": "silver key",
+                        "description": "A silver key with a fleur-de-lis on the handle",
+                        "moveable": true
                     }
                 ]
         },
         {
             "id": 4,
             "name" : "Library",
-            "description": "You are outside of a large manor house. It looks a bit dilapedated"
+            "description": "You in the library. It smells mouldy.",
+            "containers": 
+                [
+                    {
+                        "id": 1,
+                        "name": "Large Chest",
+                        "description": "A large, locked chest. A fleur-de-lis is engraved upon the lock",
+                        "locked": true,
+                        "key_id": 3,
+                        "items": 
+                            [
+                                {
+                                    "id": 4,
+                                    "name": "Book",
+                                    "description": "A battered book",
+                                    "moveable": true
+                                }
+                            ]
+                    }
+                ]
         },
         {
             "id": 5,
@@ -55,6 +80,7 @@
             "id": 10,
             "name": "Main Entrance",
             "description": "A large, oak front door",
+            "is_door": true,
             "room_1": 1,
             "direction": "north",
             "room_2": 2
@@ -63,6 +89,7 @@
             "id": 11,
             "name": "Red Door",
             "description": "A red-painted door",
+            "is_door": true,
             "room_1": 3,
             "direction": "west",
             "room_2": 2
@@ -71,6 +98,7 @@
             "id": 12,
             "name": "Blue Door",
             "description": "A blue-painted door",
+            "is_door": true,
             "room_1": 4,
             "direction": "east",
             "room_2": 2
