@@ -17,6 +17,10 @@ class Inventory:
         for item in self.items:
             print(item)
 
+    def num_items(self):
+        """ The number of items in the Inventory """
+        return len(self.items)
+
     def contains(self, search_object):
         """ Check if the Inventory contains an Item """
         if isinstance(search_object, str):
