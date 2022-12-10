@@ -6,6 +6,10 @@ from source.game.game_world import GameWorld
 from source.game.world_builder import WorldBuilder
 from source.utilities.string_utils import string_to_int
 from source.entities.connection import Connection
+from source.entities.container import Container
+from source.entities.door import Door
+
+from source.utilities.string_utils import get_opposite
 
 MY_PATH = "games"
 
@@ -43,8 +47,11 @@ class GameEngine:
                 print("")
                 self.game_world.examine_current_room()
             elif input_text == "inventory":
-                print("\nYour inventory contains:")
-                self.game_world.inventory.list_items()
+                if self.game_world.inventory_size() > 0:
+                    print("\nYour inventory contains:")
+                    self.game_world.inventory.list_items()
+                else:
+                    print("\nYour inventory is empty.")
             else:
                 commands = input_text.split(' ')
 
@@ -55,6 +62,10 @@ class GameEngine:
                     if connection is not None:
                         self.game_world.set_current_room(connection.get_destination())
                         destination = self.game_world.get_current_room().get_name()
+
+                        enter_direction = get_opposite(direction)
+                        self.game_world.get_current_room().enter_from(direction)
+
                         print("\nYou move " + direction + " through the " + connection.get_name() + ", into the " + destination)
                     else:
                         print("\nYou cannot go " + direction)
@@ -68,21 +79,110 @@ class GameEngine:
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
                         print(item.get_description())
-                elif commands[0] == "pick" and commands[1] == "up":
-                    item_name = commands[2]
+                        continue
 
-                    if len(commands) > 3:
-                        for i in range (3, len(commands)):
-                            item_name += " " + commands[i]
+                    door: Connection
+                    door = self.game_world.current_room.get_connection_by_name(item_name)
+                    if door is not None:
+                        print("\nTo the " + door.get_direction() + " is the " + door.get_name())
+                        print(door.get_description())
 
-                    item = self.game_world.current_room.contains_item(item_name)
+                        if isinstance(door, Door):
+                            if door.is_open():
+                                destination = door.get_destination()
+                                print("It leads to " + self.game_world.get_room(destination).get_name())
+
+                        continue
+
+                    item = self.game_world.inventory.contains(item_name)
                     if item is not None:
-                        if item.is_moveable():
-                            self.game_world.inventory.add_item(item)
-                            self.game_world.current_room.remove_item(item_name)
-                            print("You pick up the " + item.get_name())
+                        print(item.get_description())
+                        continue
+
+                    print("There is no " + item_name + " nearby.")
+
+                elif commands[0] == "take":
+                    if len(commands) > 1:
+                        item_name = commands[1]
+
+                        if len(commands) > 2:
+                            for i in range (2, len(commands)):
+                                item_name += " " + commands[i]
+
+                        item = self.game_world.current_room.contains_item(item_name)
+                        if item is not None:
+                            if item.is_moveable():
+                                self.game_world.inventory.add_item(item)
+                                self.game_world.current_room.remove_item(item_name)
+                                print("You pick up the " + item.get_name())
+                            else:
+                                print("You cannot pick up the " + item.get_name())
                         else:
-                            print("You cannot pick up the " + item.get_name())
+                            print("There is no " + item_name + " nearby.")
+                    else:
+                        print("Specify a target item")
+                elif commands[0] == "open":
+                    if len(commands) > 1:
+                        item_name = commands[1]
+
+                        if len(commands) > 2:
+                            for i in range (2, len(commands)):
+                                item_name += " " + commands[i]
+
+                        item = self.game_world.current_room.contains_item(item_name)
+                        if item is not None:
+                            if isinstance(item, Container):
+                                if item.is_locked():
+                                    print("The " + item_name +" is locked")
+
+                                    key = self.game_world.inventory.contains(item.get_key_id())
+                                    if key is not None:
+                                        print("... but you have the " + key.get_name() + ", so you unlock it")
+                                        item.unlock(key.get_object_id())
+                                        item.set_open()
+                                    else:
+                                        print("You do not have the required item to open the " + item_name)
+                                else:
+                                    print("You open the " + item_name)
+                            else:
+                                print("You cannot open the " + item_name)
+
+                        door = self.game_world.current_room.get_connection_by_name(item_name)
+                        if door is not None:
+                            if isinstance(door, Door):
+                                if door.is_locked():
+                                    print(item_name + " is locked.")
+                                else:
+                                    destination = door.get_destination()
+                                    print("You open the " + item_name + ". It leads to " + self.game_world.get_room(destination).get_name())
+                            else:
+                                print("You do not need to open the " + item_name)
+                    else:
+                        print("Specify a target item")
+                elif commands[0] == "unlock":
+                    if len(commands) > 1:
+                        item_name = commands[1]
+
+                        if len(commands) > 2:
+                            for i in range (2, len(commands)):
+                                item_name += " " + commands[i]
+
+                        item = self.game_world.current_room.contains_item(item_name)
+                        if item is not None:
+                            if isinstance(item, Container):
+                                if item.is_locked():
+                                    key = self.game_world.inventory.contains(item.get_key_id())
+                                    if key is not None:
+                                        print("You use the " + key.get_name() + "to unlock the " + item_name)
+                                        item.unlock(key.get_object_id())
+                                    else:
+                                        print("You do not have the required item to open the " + item_name)
+                                else:
+                                    print("The " + item_name + " is not locked")
+                            else:
+                                print("You don't need to unlock the " + item_name)
+                    else:
+                        print("Specify a target item")
                 else:
                     print("\"" + input_text + "\" is not a valid command.")
 
