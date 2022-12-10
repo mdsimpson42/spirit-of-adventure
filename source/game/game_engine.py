@@ -154,7 +154,11 @@ class GameEngine:
                                     print(item_name + " is locked.")
                                 else:
                                     destination = door.get_destination()
-                                    print("You open the " + item_name + ". It leads to " + self.game_world.get_room(destination).get_name())
+                                    destination = self.game_world.get_room(destination).get_name()
+                                    if door.is_open():
+                                        print("The " + item_name + " is open. It leads to " + destination)
+                                    else:
+                                        print("You open the " + item_name + ". It leads to " + destination)
                             else:
                                 print("You do not need to open the " + item_name)
                     else:
