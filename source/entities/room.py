@@ -4,6 +4,7 @@ from source.entities.object import Object
 from source.entities.item import Item
 from source.entities.npc import NPC
 from source.entities.connection import Connection
+from source.entities.door import Door
 
 from source.game.inventory import Inventory
 
@@ -154,3 +155,11 @@ class Room(Object):
             print("You have already unlocked the " + door.get_name())
             return True
         return False
+
+    def enter_from(self, direction):
+        """ Open the door that the player just entered through"""
+        for connection in self.connections:
+            if connection["direction"] == direction:
+                door = connection["connection"]
+                if isinstance(door, Door):
+                    door.set_open()
