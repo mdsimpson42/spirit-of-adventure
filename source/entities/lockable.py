@@ -1,25 +1,26 @@
-""" Test """
+""" A Lockalble is an object (such as a Container or Door) that is opened with a key """
 
 from source.entities.openable import Openable
 
 class Lockable(Openable):
-    """ Test """
+    """ A Lockable Object """
+
     def __init__(self, **params):
-        Openable.__init__(self, **params)
+        super().__init__(**params)
 
         self.locked = params["locked"]
         self.key_id = params["key_id"]
 
     def is_locked(self):
-        """ Test """
+        """ Check if the Lockable is locked """
         return self.locked
 
     def get_key_id(self):
-        """ Test """
+        """ Get the Key ID required to open the Lockable """
         return self.key_id
 
     def unlock(self, key_id):
-        """ Test """
+        """ Attempt to unlock the Lockable with the key """
         if key_id == self.key_id:
             self.locked = False
 

@@ -1,18 +1,18 @@
-""" A class to represent an item that the player can interact with """
+""" An object that can be openend (but which does not require a key) """
 
 from source.entities.object import Object
 
 class Openable(Object):
-    """ A class to represent an item that the player can interact with """
-    def __init__(self, **params):
-        Object.__init__(self, **params)
+    """ A class to represent an object that can be opened """
 
+    def __init__(self, **params):
+        super().__init__(**params)
         self.open = ["open"]
 
     def is_open(self):
-        """ A class to represent an item that the player can interact with """
+        """ Is the object open? """
         return self.open
 
     def set_open(self):
-        """ A class to represent an item that the player can interact with """
+        """ Open the object """
         self.open = True

@@ -4,6 +4,7 @@ from source.entities.item import Item
 
 class Inventory:
     """ The Player's Inventory """
+
     def __init__(self):
         self.items = []
 

@@ -1,10 +1,9 @@
-""" Test """
+""" A Connection between two Rooms. """
 
 from source.entities.object import Object
 
-
 class Connection(Object):
-    """ Test """
+    """ A Connection Between Two Rooms (i.e. a Door). """
 
     def __init__(self, **params):
         super().__init__(**params)
@@ -12,5 +11,5 @@ class Connection(Object):
         self.destination = params["destination"]
 
     def get_destination(self):
-        """ object_id """
+        """ Get the Room that the connection leads to. """
         return self.destination

@@ -4,7 +4,6 @@ from source.game.inventory import Inventory
 from source.game.goal import Goal
 from source.entities.room import Room
 
-
 class GameWorld:
     """ The Game World """
 
@@ -101,7 +100,7 @@ class GameWorld:
             else:
                 print("You cannot pick up the " + item_name)
         else:
-            print("There is no " + item_name + " in the room")
+            print("There is no " + item_name + " nearby")
 
     def drop(self, item_name):
         """ Try to drop an item """

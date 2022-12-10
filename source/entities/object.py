@@ -1,7 +1,8 @@
-""" Hello world """
+""" The base class for all Objects in the Game World """
 
 class Object:
-    """ Constructor """
+    """ The base class for all entities """
+
     def __init__(self, **params):
         self.object_id = params["id"]
         self.name = params["name"]

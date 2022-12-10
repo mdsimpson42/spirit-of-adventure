@@ -9,12 +9,13 @@ from source.entities.connection import Connection
 from source.utilities.string_utils import get_opposite
 
 class WorldBuilder:
-    """ Constructor """
+    """ Code to build a world from the JSON file """
+
     def __init__(self) -> None:
         pass
 
     def load_world(self, filename):
-        """ Load World """
+        """ Load World from filename"""
 
         filename = "games/"+filename
         with open(filename, encoding="utf-8") as file:

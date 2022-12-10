@@ -3,7 +3,8 @@
 from source.entities.object import Object
 
 class Goal(Object):
-    """ A Goal """
+    """ A Goal that the player must achieve. """
+
     def __init__(self, **params):
         super().__init__(**params)
 
@@ -29,17 +30,17 @@ class Goal(Object):
         return self.complete
 
     def set_complete(self):
-        """ Mark goal as compelted """
+        """ Mark goal as completed. """
         self.complete = True
 
     def wins_the_game(self):
-        """ Does beating the goal win the game """
+        """ Does beating the goal win the game? """
         return self.wins_game
 
     def get_room_id(self):
-        """ Get Room ID """
+        """ Get Room ID required to beat the goal. """
         return self.get_room_id
 
     def get_item_id(self):
-        """ Get Item ID """
+        """ Get Item ID required to beat the goal. """
         return self.get_item_id

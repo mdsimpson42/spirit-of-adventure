@@ -1,4 +1,4 @@
-""" Game Engine """
+""" The Game Engine """
 
 from os import listdir
 
@@ -17,13 +17,12 @@ class GameEngine:
         self.running = True
 
     def run(self, filename):
-        """ Run the game"""
+        """ Run the game - (optional) pass filename from command line parameters """
 
+        print("\n#####################################################################\n")
+        print("          Welcome to the 'Spirit of Adventure' Game Engine           \n")
         print("#####################################################################")
-        print("          Welcome to the 'Spirit of Adventure' Game Engine           ")
-        print("#####################################################################")
-
-        print("Type \"help\" at any point if you get stuck.")
+        print("\nType \"help\" at any point if you get stuck.\n")
 
         loaded = False
         while not loaded:
@@ -35,12 +34,13 @@ class GameEngine:
                 loaded = True
 
         while self.running:
-            print("\n::> Enter command: ")
+            print("\n::> Enter a command: ", end="")
             input_text = input()
 
             if input_text == "":
                 print("Please enter a command")
             elif input_text == "look around":
+                print("")
                 self.game_world.examine_current_room()
             else:
                 commands = input_text.split(' ')
@@ -62,18 +62,26 @@ class GameEngine:
         """ Load the game world from the specified filename"""
         world_builder = WorldBuilder()
         self.game_world = world_builder.load_world(filename)
+        world_name = self.game_world.get_name()
 
         print("")
+        decorator_string = ""
+        for _ in range(0, len(world_name) + 18):
+            decorator_string+="~"
+
+        print(decorator_string)
+        print("\n   Welcome to " + world_name + "\n")
+        print(decorator_string+"\n")
+
         print(self.game_world.get_description())
-        print("You find yourself in " + self.game_world.get_current_room().get_name() + ".")
-        print("HINT: A good first move might be to \"Look Around\"!")
+        print("You begin your adventure in " + self.game_world.get_current_room().get_name() + ".")
+        print("\nHINT: A good first move might be to \"Look Around\"!")
 
     def load_world(self):
         """ Ask for input to load the game world """
 
-        print("Please enter the name of the adventure you would like to play.")
-        print("For a list of available games, type \"games\".\n")
-        print("::> Choose your adventure: ")
+        print("First, please enter the name of the adventure you would like to play.")
+        print("Too see the list of available games, type \"games\".\n")
 
         games = []
 
@@ -85,17 +93,18 @@ class GameEngine:
                 games.append(file[:len(file)-suffix_length])
 
         while True:
+            print("::> Choose your adventure: ", end="")
             input_text = input()
 
             if input_text == "games":
-                print("The available games are:\n")
+                print("\nThe available games are:\n")
 
                 idx = 1
                 for game in games:
                     print(str(idx) + " - " + game)
                     idx += 1
 
-                print("\nTip: You can select games by name or ID.\n")
+                print("\nHINT: You can select games by name or ID.\n")
             elif string_to_int(input_text):
                 idx = int(input_text)
                 if 0 < idx <= len(games):

@@ -4,6 +4,7 @@ from source.entities.object import Object
 
 class Item(Object):
     """ An Item """
+
     def __init__(self, **params):
         super().__init__(**params)
 

@@ -1,4 +1,4 @@
-""" Test """
+""" A location within the game """
 
 from source.entities.object import Object
 from source.entities.item import Item
@@ -8,10 +8,10 @@ from source.entities.connection import Connection
 from source.game.inventory import Inventory
 
 class Room(Object):
-    """ Constructor """
+    """ A room/location in the game world """
+
     def __init__(self, **params):
         super().__init__(**params)
-
         self.items = []
         self.characters = []
         self.connections  = []
@@ -21,7 +21,7 @@ class Room(Object):
         self.connections.append({ "direction": direction, "connection": connection })
 
     def list_connections(self):
-        """ List all doors and connections leading from the room """
+        """ List all connections leading from the room """
         for connection in self.connections:
             print ("To the " + connection["direction"] + " is the " + connection["connection"].get_name())
 
@@ -34,7 +34,7 @@ class Room(Object):
         return None
 
     def add_item(self, new_item: Item):
-        """ Add Object """
+        """ Add an Item to the room """
         self.items.append(new_item)
 
     def contains_item(self, item_name):
@@ -63,7 +63,7 @@ class Room(Object):
             for item in self.items:
                 print(item)
         else:
-            print("The room is empty")
+            print("The are no items here")
 
     def add_character(self, character):
         """ Add character to the room """
@@ -76,7 +76,7 @@ class Room(Object):
             for character in self.characters:
                 print(character)
         else:
-            print("There is no-one else in the room")
+            print("There is no-one else nearby")
 
     def contains_character(self, character_name):
         """ Check if the room contains an item """
@@ -142,8 +142,7 @@ class Room(Object):
                 door.unlock()
                 print("You use the " + item.get_name() + " to unlock the " + door.get_name())
                 return True
-            else:
-                print("You have already unlocked the " + door.get_name())
-                return True
-        else:
-            return False
+
+            print("You have already unlocked the " + door.get_name())
+            return True
+        return False
