@@ -9,7 +9,12 @@ class Connection(Object):
         super().__init__(**params)
 
         self.destination = params["destination"]
+        self.direction = params["direction"]
 
     def get_destination(self):
         """ Get the Room that the connection leads to. """
         return self.destination
+
+    def get_direction(self):
+        """ Get the direction that the connection heads in. """
+        return self.direction
