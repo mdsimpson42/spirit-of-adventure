@@ -1,5 +1,11 @@
 # "Spirit of Adventure" Text Adventure Game Engine
-A remake of an old Text Adventure Game Engine project in Python
+A remake of an old Text Adventure Game Engine project in Python. The aim was not to just create a single text adventure game, but to create a Game Engine that could load multiple different games specified in JSON (formerly text) files. 
+
+## Description
+A game world is made up of rooms, connections, containers, items and NPCs. The player must use commands, like "go north", "open chest" and "take key" to collect items, explore the world and achieve their goal(s).
+
+## More
+A full list of features, commands etc. will be available on the wiki, once the orignal features of the C++ game have been reimplemented and the repository goes public.
 
 ## Requirements
 None
