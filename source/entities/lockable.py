@@ -8,8 +8,15 @@ class Lockable(Openable):
     def __init__(self, **params):
         super().__init__(**params)
 
-        self.locked = params["locked"]
-        self.key_id = params["key_id"]
+        if "locked" in params:
+            self.locked = params["locked"]
+        else:
+            self.locked = False
+
+        if "key_id" in params:
+            self.key_id = params["key_id"]
+        else:
+            self.key_id = False
 
     def is_locked(self):
         """ Check if the Lockable is locked """
