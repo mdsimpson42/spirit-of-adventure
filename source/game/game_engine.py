@@ -64,7 +64,7 @@ class GameEngine:
                         destination = self.game_world.get_current_room().get_name()
 
                         enter_direction = get_opposite(direction)
-                        self.game_world.get_current_room().enter_from(direction)
+                        self.game_world.get_current_room().enter_from(enter_direction)
 
                         print("\nYou move " + direction + " through the " + connection.get_name() + ", into the " + destination)
                     else:
@@ -121,6 +121,7 @@ class GameEngine:
                             print("There is no " + item_name + " nearby.")
                     else:
                         print("Specify a target item")
+                    
                 elif commands[0] == "open":
                     if len(commands) > 1:
                         item_name = commands[1]
@@ -163,6 +164,7 @@ class GameEngine:
                                 print("You do not need to open the " + item_name)
                     else:
                         print("Specify a target item")
+
                 elif commands[0] == "unlock":
                     if len(commands) > 1:
                         item_name = commands[1]
