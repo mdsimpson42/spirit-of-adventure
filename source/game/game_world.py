@@ -68,6 +68,10 @@ class GameWorld:
         self.current_room.list_items()
         self.current_room.list_characters()
 
+    def inventory_size(self):
+        """ How many items are in the inventory """
+        return self.inventory.num_items()
+    
     def inventory_contents(self):
         """ List Inventory Contents """
         self.inventory.list_items()
