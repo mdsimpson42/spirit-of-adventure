@@ -15,7 +15,7 @@ class Inventory:
     def list_items(self):
         """ List all items in the Inventory """
         for item in self.items:
-            print(item)
+            print("- " + item.get_name())
 
     def num_items(self):
         """ The number of items in the Inventory """
@@ -40,7 +40,7 @@ class Inventory:
         """ Remove an item from the inventory """
         item: Item
         for item in self.items:
-            if item.get_name == item_name:
+            if item.get_name() == item_name:
                 self.items.remove(item)
                 return item
 

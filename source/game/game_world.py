@@ -7,9 +7,9 @@ from source.entities.room import Room
 class GameWorld:
     """ The Game World """
 
-    def __init__(self, **params):
-        self.name = params["name"]
-        self.description = ""
+    def __init__(self):
+        self.name = "No Name"
+        self.description = "No Description"
         self.rooms = []
         self.goals = []
         self.current_room: Room = None
@@ -83,7 +83,7 @@ class GameWorld:
         elif self.current_room.contains(item_name) is not None:
             print(self.current_room.contains(item_name).get_description())
         else:
-            print("There is no " + item_name +
+            print("\nThere is no " + item_name +
                   "in the current room or in your inventory")
 
     def use_item(self, item_name):
@@ -100,11 +100,11 @@ class GameWorld:
             if self.current_room.contains(item_name).is_moveable():
                 self.inventory.add_item(
                     self.current_room.remove_item(item_name))
-                print("You pick up the " + item_name)
+                print("\nYou pick up the " + item_name)
             else:
-                print("You cannot pick up the " + item_name)
+                print("\nYou cannot pick up the " + item_name)
         else:
-            print("There is no " + item_name + " nearby")
+            print("\nThere is no " + item_name + " nearby")
 
     def drop(self, item_name):
         """ Try to drop an item """

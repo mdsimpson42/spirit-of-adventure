@@ -5,6 +5,7 @@ from source.entities.item import Item
 from source.entities.npc import NPC
 from source.entities.connection import Connection
 from source.entities.door import Door
+from source.entities.container import Container
 
 from source.game.inventory import Inventory
 
@@ -57,6 +58,9 @@ class Room(Object):
             if item.get_name() == item_name:
                 return item
 
+            if isinstance(item, Container) and item.is_open():
+                return item.contains(item_name)
+
         return None
 
     def remove_item(self, item_name):
@@ -66,6 +70,9 @@ class Room(Object):
             if item.get_name() == item_name:
                 self.items.remove(item)
                 return item
+
+            if isinstance(item, Container):
+                return item.remove(item_name)
 
         return None
 
@@ -154,7 +161,7 @@ class Room(Object):
         if door.get_key_id() == item.get_object_id():
             if door.is_locked():
                 door.unlock()
-                print("You use the " + item.get_name() + " to unlock the " + door.get_name())
+                print("\nYou use the " + item.get_name() + " to unlock the " + door.get_name())
                 return True
 
             print("You have already unlocked the " + door.get_name())

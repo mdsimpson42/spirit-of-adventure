@@ -21,9 +21,28 @@ class Container(Item, Lockable):
         if len(self.contents) != 0:
             print("The " + self.name + " contains:")
             for item in self.contents:
-                print(item)
+                print("- " + item.get_name())
         else:
             print("The " + self.name + " is empty.")
+
+    def contains(self, item_name):
+        """ Check if the container holds an item """
+        item: Item
+        for item in self.contents:
+            if item.get_name() == item_name:
+                return item
+
+        return None
+
+    def remove(self, item_name):
+        """ Remove Item from the Container """
+        item: Item
+        for item in self.contents:
+            if item.get_name() == item_name:
+                self.contents.remove(item)
+                return item
+
+        return None
 
     def get_rewards(self):
         """ Get the Items from the Container """

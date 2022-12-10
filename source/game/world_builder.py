@@ -27,8 +27,7 @@ class WorldBuilder:
             world_name = data["title"]
             world_description = data["description"]
 
-            params = { "name" : world_name }
-            new_world = GameWorld(**params)
+            new_world = GameWorld()
 
             for location in data["locations"]:
                 new_room = Room(**location)
@@ -40,8 +39,13 @@ class WorldBuilder:
 
                 if "containers" in location:
                     for container in location["containers"]:
-                        container = Container(**container)
-                        new_room.add_item(container)
+                        new_container = Container(**container)
+
+                        for item in container["items"]:
+                            item = Item(**item)
+                            new_container.add_item(item)
+
+                        new_room.add_item(new_container)
 
                 new_world.add_room(new_room)
 
@@ -49,30 +53,24 @@ class WorldBuilder:
                 room_1 = new_world.get_room(connection["room_1"])
                 room_2 = new_world.get_room(connection["room_2"])
 
-                params = {
-                    "id": connection["id"],
-                    "name": connection["name"],
-                    "description": connection["description"],
-                    "destination": connection["room_2"],
-                    "direction": connection["direction"]
-                }
+                connection["destination"] = connection["room_2"]
 
-                if "is_door" in connection and connection["is_door"] is True:
-                    new_connection = Door(**params)
+                if "no_door" in connection and connection["no_door"] is True:
+                    new_connection = Connection(**connection)
                 else:
-                    new_connection = Connection(**params)
+                    new_connection = Door(**connection)
 
                 room_1.add_connection(connection["direction"], new_connection)
 
-                params["destination"] = connection["room_1"]
-                params["direction"] = get_opposite(connection["direction"])
+                connection["destination"] = connection["room_1"]
+                connection["direction"] = get_opposite(connection["direction"])
 
-                if "is_door" in connection and connection["is_door"] is True:
-                    new_connection = Door(**params)
+                if "no_door" in connection and connection["no_door"] is True:
+                    new_connection = Connection(**connection)
                 else:
-                    new_connection = Connection(**params)
+                    new_connection = Door(**connection)
 
-                room_2.add_connection(params["direction"], new_connection)
+                room_2.add_connection(connection["direction"], new_connection)
 
             new_world.set_text(world_name, world_description)
             new_world.final_setup()

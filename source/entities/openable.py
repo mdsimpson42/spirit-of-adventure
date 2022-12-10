@@ -7,7 +7,11 @@ class Openable(Object):
 
     def __init__(self, **params):
         super().__init__(**params)
-        self.open = ["open"]
+
+        if "open" in params:
+            self.open = params["open"]
+        else:
+            self.open = False
 
     def is_open(self):
         """ Is the object open? """
