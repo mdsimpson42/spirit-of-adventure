@@ -9,15 +9,17 @@ class GameWorld:
 
     def __init__(self):
         self.name = "No Name"
+        self.filename = ""
         self.description = "No Description"
         self.rooms = []
         self.goals = []
         self.current_room: Room = None
         self.inventory = Inventory()
 
-    def set_text(self, name, description):
+    def set_text(self, name, filename, description):
         """ Set Name and Description """
         self.name = name
+        self.filename = filename
         self.description = description
 
     def add_room(self, room):
@@ -45,6 +47,10 @@ class GameWorld:
         """ Get World Name """
         return self.name
 
+    def get_filename(self):
+        """ Get File Name """
+        return self.filename
+
     def get_description(self):
         """ Get World Description"""
         return self.description
@@ -71,7 +77,7 @@ class GameWorld:
     def inventory_size(self):
         """ How many items are in the inventory """
         return self.inventory.num_items()
-    
+
     def inventory_contents(self):
         """ List Inventory Contents """
         self.inventory.list_items()

@@ -58,6 +58,33 @@ class GameEngine:
                 print_file("help.txt")
             elif input_text == "commands":
                 print_file("commands.txt")
+            elif input_text == "exit":
+                print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
+                print("::> ", end="")
+                response = input()
+                if response == "yes":
+                    print("")
+                    break
+                print("\nResuming game.")
+            elif input_text == "new game":
+                print("\nAre you sure you want to play a new game? (\"yes\" to confirm)")
+                print("::> ", end="")
+                response = input()
+                if response == "yes":
+                    print("\nExiting current game...\n")
+                    self.load_world()
+                else:
+                    print("\nResuming game.")
+            elif input_text == "restart":
+                print("Are you sure you want to play a new game? (\"yes\" to confirm)")
+                print("::> ", end="")
+                response = input()
+                if response == "yes":
+                    print("\nRestarting current game...")
+                    filename = self.game_world.get_filename()
+                    self.load_world_from_file(filename)
+                else:
+                    print("\nResuming game.")
             else:
                 commands = input_text.split(' ')
 
@@ -175,7 +202,7 @@ class GameEngine:
                             print("\nThere is no " + item_name + " in your inventory.")
                     else:
                         print("Specify a target item")
-                    
+
                 elif commands[0] == "open":
                     if len(commands) > 1:
                         item_name = commands[1]
@@ -293,7 +320,7 @@ class GameEngine:
                                         print(character.get_phrase_two())
                                         reward = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
-                                        print(character.get_name() + " gives you the " + reward.get_name())  
+                                        print(character.get_name() + " gives you the " + reward.get_name())
                                     else:
                                         print(character.get_phrase_one())
                                 else:

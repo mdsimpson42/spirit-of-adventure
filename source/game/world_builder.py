@@ -21,8 +21,8 @@ class WorldBuilder:
     def load_world(self, filename):
         """ Load World from filename"""
 
-        filename = "games/"+filename
-        with open(filename, encoding="utf-8") as file:
+        full_filename = "games/"+filename
+        with open(full_filename, encoding="utf-8") as file:
             data = json.load(file)
 
             world_name = data["title"]
@@ -83,7 +83,7 @@ class WorldBuilder:
 
                 room_2.add_connection(connection["direction"], new_connection)
 
-            new_world.set_text(world_name, world_description)
+            new_world.set_text(world_name, filename, world_description)
             new_world.final_setup()
 
         return new_world
