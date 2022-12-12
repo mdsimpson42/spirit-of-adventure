@@ -55,18 +55,46 @@
                             [
                                 {
                                     "id": 17,
-                                    "name": "Study Key",
-                                    "description": "A golden key",
+                                    "name": "Contract",
+                                    "description": "The Butler's contact with his Master.",
                                     "moveable": true
                                 }
                             ]
+                    }
+                ],
+            "characters":
+                [
+                    {
+                        "id": 1,
+                        "name": "Rat",
+                        "description": "A small, brown rat is scurring around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
+                        "phrase_one": "Squeak"
                     }
                 ]
         },
         {
             "id": 5,
             "name" : "Corridor (North)",
-            "description": "You are at the north end of a long corridor"
+            "description": "You are at the north end of a long corridor",
+            "characters": 
+                [
+                    {
+                        "id": 2,
+                        "name": "Butler",
+                        "description": "A fussy looking man who really doesn't look like he wants to be here.",
+                        "phrase_one": "Hello there",
+                        "phrase_two": "You found the thing, here, have this",
+                        "phrase_three": "Thanks for your help",
+                        "required_item": 17,
+                        "reward":
+                            {
+                                "id": 18,
+                                "name": "Study Key",
+                                "description": "A golden key.",
+                                "moveable": true
+                            }
+                    }
+                ]
         },
         {
             "id": 6,
@@ -114,7 +142,7 @@
             "name": "Study Door",
             "description": "A sturdy wooden door",
             "locked": true,
-            "key_id": 17,
+            "key_id": 18,
             "room_1": 5,
             "direction": "north",
             "room_2": 6

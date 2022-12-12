@@ -4,11 +4,12 @@ from os import listdir
 
 from source.game.game_world import GameWorld
 from source.game.world_builder import WorldBuilder
-from source.utilities.string_utils import string_to_int
 from source.entities.connection import Connection
 from source.entities.container import Container
 from source.entities.door import Door
+from source.entities.npc import NPC
 
+from source.utilities.string_utils import string_to_int
 from source.utilities.string_utils import get_opposite
 
 MY_PATH = "games"
@@ -64,7 +65,7 @@ class GameEngine:
 
                         if isinstance(connection, Door):
                             if connection.is_locked():
-                                print("The " + connection.get_name() +" is locked")
+                                print("\nThe " + connection.get_name() +" is locked")
                                 key = self.game_world.inventory.contains(connection.get_key_id())
                                 if key is not None:
                                     print("... but you have the " + key.get_name() + ", so you unlock it")
@@ -122,6 +123,11 @@ class GameEngine:
                     item = self.game_world.inventory.contains(item_name)
                     if item is not None:
                         print(item.get_description())
+                        continue
+
+                    character = self.game_world.current_room.contains_character(item_name)
+                    if character is not None:
+                        print(character.get_description())
                         continue
 
                     print("\nThere is no " + item_name + " nearby.")
@@ -256,6 +262,44 @@ class GameEngine:
                                 print("You don't need to unlock the " + item_name)
                     else:
                         print("Specify a target item")
+
+                elif commands[0] == "talk":
+
+                    if "to" in commands:
+                        commands.remove("to")
+                    if "the" in commands:
+                        commands.remove("the")
+
+                    if len(commands) > 1:
+                        item_name = commands[1]
+
+                        if len(commands) > 2:
+                            for i in range (2, len(commands)):
+                                item_name += " " + commands[i]
+
+                        character: NPC
+                        character = self.game_world.current_room.contains_character(item_name)
+                        if character is not None:
+                            if character.gives_reward():
+                                if not character.has_given_reward():
+                                    item = self.game_world.inventory.contains(character.get_required_item())
+                                    if item is not None:
+                                        print("\nYou give the " + item.get_name() + " to " + character.get_name())
+                                        print(character.get_phrase_two())
+                                        reward = character.remove_reward_item()
+                                        self.game_world.inventory.add_item(reward)
+                                        print(character.get_name() + " gives you the " + reward.get_name())  
+                                    else:
+                                        print(character.get_phrase_one())
+                                else:
+                                    print(character.get_phrase_three())
+                            else:
+                                print(character.get_phrase_one())
+                            continue
+
+                        print("There is no " + item_name + " to talk to.")
+                    else:
+                        print("Who do you want to talk to?")
                 else:
                     print("\"" + input_text + "\" is not a valid command.")
 

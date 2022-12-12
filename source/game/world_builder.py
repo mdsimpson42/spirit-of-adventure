@@ -8,6 +8,7 @@ from source.entities.connection import Connection
 from source.entities.door import Door
 from source.entities.item import Item
 from source.entities.container import Container
+from source.entities.npc import NPC
 
 from source.utilities.string_utils import get_opposite
 
@@ -46,6 +47,16 @@ class WorldBuilder:
                             new_container.add_item(item)
 
                         new_room.add_item(new_container)
+
+                if "characters" in location:
+                    for character in location["characters"]:
+                        new_character = NPC(**character)
+
+                        if "reward" in character:
+                            item = Item(**character["reward"])
+                            new_character.add_reward(item)
+
+                        new_room.add_character(new_character)
 
                 new_world.add_room(new_room)
 

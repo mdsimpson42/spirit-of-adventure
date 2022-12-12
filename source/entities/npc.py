@@ -10,27 +10,45 @@ class NPC(Object):
         super().__init__(**params)
 
         self.phrase_one = params["phrase_one"]
-        self.phrase_two = params["phrase_two"]
-        self.phrase_three = params["phrase_three"]
 
-        self.required_item = params["required_item"]
-        self.reward = params["reward"]
+        if "phrase_two" in params:
+            self.phrase_two = params["phrase_two"]
+        else:
+            self.phrase_two = None
+
+        if "phrase_three" in params:
+            self.phrase_three = params["phrase_three"]
+        else:
+            self.phrase_three = None
+
+        if "required_item" in params:
+            self.required_item = params["required_item"]
+        else:
+            self.required_item = None
+
+        self.reward_item = None
+        self.has_reward = False
 
     def get_phrase_one(self):
         """ The phrase spoken when you interact with them without the required item """
-        return self.phrase_one
+        return "\"" + self.phrase_one + ",\" says " + self.name
 
     def get_phrase_two(self):
         """ The phrase spoken when you have the required item """
-        return self.phrase_two
+        return "\"" + self.phrase_two + ",\" says " + self.name
 
     def get_phrase_three(self):
         """ The phrase said after the reward has been given """
-        return self.phrase_three
+        return "\"" + self.phrase_three + ",\" says " + self.name
 
-    def has_reward_item(self):
+    def add_reward(self, reward):
+        """ The item given to the player as a reward """
+        self.reward_item = reward
+        self.has_reward = True
+
+    def gives_reward(self):
         """ Check if the character has a reward to give """
-        return self.reward is not None
+        return self.has_reward
 
     def get_required_item(self):
         """ The Item required to get the reward """
@@ -38,10 +56,17 @@ class NPC(Object):
 
     def has_given_reward(self):
         """ Have they given their reward? """
-        return self.reward is not None
+        return self.reward_item is None
+
+    def remove_reward_item(self):
+        """ The Item required to get the reward """
+        reward = self.reward_item
+        self.reward_item = None
+        return reward
 
     def get_reward_item(self):
         """ Get their reward Item """
-        reward = self.reward
-        self.reward = None
+        reward = self.reward_item
+        self.reward_item = None
+        self.has_reward = False
         return reward
