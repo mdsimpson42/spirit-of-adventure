@@ -120,6 +120,14 @@ class GameWorld:
         else:
             print("You are not carrying a " + item_name)
 
+    def list_goals(self):
+        """ List all of the player's goals """
+        goal: Goal
+        for goal in self.goals:
+            print(goal.get_name())
+            print(goal.get_description())
+            print("")
+
     def check_goals(self):
         """ Check all of the goals """
         goal: Goal

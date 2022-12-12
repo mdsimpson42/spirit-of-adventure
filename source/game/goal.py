@@ -9,18 +9,19 @@ class Goal(Object):
         super().__init__(**params)
 
         self.complete = False
+        self.completed_text = params["completed_text"]
 
-        if params["wins_game"] is not None:
+        if "wins_game" in params:
             self.wins_game = params["wins_game"]
         else:
             self.wins_game = False
 
-        if params["room_id"] is not None:
+        if "room_id" in params:
             self.room_id = params["room_id"]
         else:
             self.room_id = -1
 
-        if params["item_id"] is not None:
+        if "item_id" in params:
             self.item_id = params["item_id"]
         else:
             self.item_id = -1
@@ -31,6 +32,7 @@ class Goal(Object):
 
     def set_complete(self):
         """ Mark goal as completed. """
+        print(">>> Goal Achieved: " + self.completed_text)
         self.complete = True
 
     def wins_the_game(self):
@@ -39,8 +41,8 @@ class Goal(Object):
 
     def get_room_id(self):
         """ Get Room ID required to beat the goal. """
-        return self.get_room_id
+        return self.room_id
 
     def get_item_id(self):
         """ Get Item ID required to beat the goal. """
-        return self.get_item_id
+        return self.item_id

@@ -147,5 +147,30 @@
             "direction": "north",
             "room_2": 6
         }
+    ],
+    "goals": 
+    [
+        {
+            "id": 1,
+            "name": "Enter the House",
+            "description": "You must find a way into the Manor House",
+            "completed_text": "Congratulations, you have entered the Manor House.",
+            "room_id": 2
+        },
+        {
+            "id": 2,
+            "name": "Get the Study Key",
+            "description": "Persuade someone to let you into his master's study",
+            "completed_text": "Congratulations, you have the Study Key.",
+            "item_id": 18
+        },
+        {
+            "id": 3,
+            "name": "Reach the study",
+            "description": "Discover a way to enter the master's study to discover his secrets",
+            "completed_text": "Congratulations, you have made it into the Study.",
+            "room_id": 6,
+            "wins_game": true
+        }
     ]
 }

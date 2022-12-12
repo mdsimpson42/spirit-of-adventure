@@ -3,6 +3,7 @@
 import json
 
 from source.game.game_world import GameWorld
+from source.game.goal import Goal
 from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
@@ -82,6 +83,10 @@ class WorldBuilder:
                     new_connection = Door(**connection)
 
                 room_2.add_connection(connection["direction"], new_connection)
+
+            for goal in data["goals"]:
+                new_goal = Goal(**goal)
+                new_world.add_goal(new_goal)
 
             new_world.set_text(world_name, filename, world_description)
             new_world.final_setup()
