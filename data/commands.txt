@@ -1,0 +1,25 @@
+########           Spirit of Adventure :: Commands           ########
+
+Game Commands:
+   "move"/"go"                    - move around (i.e. "go north")
+   "examine"/"inspect"/"look at"  - look around (i.e. "examine room")
+   "look around"                  - examine the current room
+   "where am i?"                  - find out what room you are in
+   "where can i go?"              - find out route out of the room
+   "what is here?"                - find out the contents of the room
+	
+Item Commands:
+   "inventory"            - list contents of inventory	
+   "take"/"pickup"        - pickup an item (i.e. "take pen")
+   "drop"                 - remove an item (i.e. "drop pen")
+   "use"                  - use an item (i.e. "use pen")
+   "open"                 - open a door or a chest (i.e. "open box")
+	
+Character Commands:
+   "talk"/"talk to"	      - interact with .. (i.e. "talk bob")
+	
+Application Commands:
+   "commands"             - full commands list (this list!)
+   "restart"              - restart the game
+   "new game"             - exit the current game and start a new one
+   "quit"/"exit"          - exit game

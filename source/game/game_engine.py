@@ -11,6 +11,7 @@ from source.entities.npc import NPC
 
 from source.utilities.string_utils import string_to_int
 from source.utilities.string_utils import get_opposite
+from source.utilities.file_utils import print_file
 
 MY_PATH = "games"
 
@@ -53,6 +54,10 @@ class GameEngine:
                     self.game_world.inventory.list_items()
                 else:
                     print("\nYour inventory is empty.")
+            elif input_text == "help":
+                print_file("help.txt")
+            elif input_text == "commands":
+                print_file("commands.txt")
             else:
                 commands = input_text.split(' ')
 
