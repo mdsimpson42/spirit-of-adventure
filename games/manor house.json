@@ -6,7 +6,7 @@
         {
             "id": 1,
             "name" : "Manor Gardens",
-            "description": "You are outside of a large manor house. It looks a bit dilapedated"
+            "description": "You are outside of a large manor house. It looks a bit dilapidated"
         },
         {
             "id": 2,
@@ -16,7 +16,7 @@
         {
             "id": 3,
             "name" : "Games Room",
-            "description": "You are outside of a large manor house. It looks a bit dilapedated",
+            "description": "An old games room, which smells of must and mould",
             "items": 
                 [
                     {
@@ -34,7 +34,7 @@
                     {
                         "id": 3,
                         "name": "silver key",
-                        "description": "A silver key with a fleur-de-lis on the handle",
+                        "description": "A silver key with a Fleur-de-lis on the handle",
                         "moveable": true
                     }
                 ]
@@ -42,13 +42,13 @@
         {
             "id": 4,
             "name" : "Library",
-            "description": "You in the library. It smells mouldy.",
+            "description": "You in the library. It smells of mouldy old books",
             "containers": 
                 [
                     {
                         "id": 1,
                         "name": "Large Chest",
-                        "description": "A large, locked chest. A fleur-de-lis is engraved upon the lock",
+                        "description": "A large, locked chest. A Fleur-de-lis is engraved upon the lock",
                         "locked": true,
                         "key_id": 3,
                         "items": 
@@ -56,7 +56,7 @@
                                 {
                                     "id": 17,
                                     "name": "Contract",
-                                    "description": "The Butler's contact with his Master.",
+                                    "description": "The Butler's contact with his Master",
                                     "moveable": true
                                 }
                             ]
@@ -67,7 +67,7 @@
                     {
                         "id": 1,
                         "name": "Rat",
-                        "description": "A small, brown rat is scurring around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
+                        "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
                         "phrase_one": "Squeak"
                     }
                 ]
