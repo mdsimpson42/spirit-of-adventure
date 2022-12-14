@@ -1,4 +1,4 @@
-""" A Lockalble is an object (such as a Container or Door) that is opened with a key """
+""" A Lockable is an object (such as a Container or Door) that is opened with a key """
 
 from source.entities.openable import Openable
 
@@ -15,6 +15,7 @@ class Lockable(Openable):
 
         if "key_id" in params:
             self.key_id = params["key_id"]
+            self.locked = True
         else:
             self.key_id = False
 
