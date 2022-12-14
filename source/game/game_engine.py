@@ -18,7 +18,7 @@ MY_PATH = "games"
 class GameEngine:
     """ The Game Engine """
     def __init__(self):
-        """ Constructior """
+        """ Constructor """
         self.game_world: GameWorld = None
         self.running = True
 
@@ -29,7 +29,7 @@ class GameEngine:
         while not loaded:
             if filename is None:
                 success = self.load_world()
-                if success == False:
+                if success is False:
                     return
                 loaded = True
             else:
@@ -60,7 +60,7 @@ class GameEngine:
 
             elif input_text == "commands":
                 print_file("commands.txt")
-                
+
             elif input_text == "exit":
                 print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
                 print("::> ", end="")
@@ -164,11 +164,13 @@ class GameEngine:
 
                     item = self.game_world.inventory.contains(item_name)
                     if item is not None:
+                        print("")
                         print(item.get_description())
                         continue
 
                     character = self.game_world.current_room.contains_character(item_name)
                     if character is not None:
+                        print("")
                         print(character.get_description())
                         continue
 
@@ -245,7 +247,7 @@ class GameEngine:
                         if door is not None:
                             if isinstance(door, Door):
                                 if door.is_locked():
-                                    print(item_name + " is locked.")
+                                    print("\nThe " + item_name + " is locked.")
                                     key = self.game_world.inventory.contains(door.get_key_id())
                                     if key is not None:
                                         print("... but you have the " + key.get_name() + ", so you unlock it")
@@ -423,7 +425,7 @@ class GameEngine:
                         break
                 else:
                     print("\nGame not found - Please check your spelling!\n")
-        
+
         return True
 
     def target_error(self):
@@ -432,5 +434,5 @@ class GameEngine:
         print("i.e. \"move north\", not just \"move\"")
 
     def print_file(self, filename):
-        """ Print the cotentts of a (help) file """
-        print("Prining: " + filename)
+        """ Print the contents of a (help) file """
+        print("Printing: " + filename)

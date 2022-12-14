@@ -1,4 +1,4 @@
-""" An object that can be openend (but which does not require a key) """
+""" An object that can be opened (but which does not require a key) """
 
 from source.entities.object import Object
 

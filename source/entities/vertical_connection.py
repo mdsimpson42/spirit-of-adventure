@@ -1,4 +1,4 @@
-""" A class to represnet a vertical connection - a hatch, ladder or rope """
+""" A class to represent a vertical connection - a hatch, ladder or rope """
 
 from source.entities.connection import Connection
 

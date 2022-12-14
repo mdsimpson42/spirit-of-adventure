@@ -40,7 +40,7 @@ class GameWorld:
         self.goals.append(goal)
 
     def final_setup(self):
-        """ Final Setup Step once world is consturcted. """
+        """ Final Setup Step once world is constructed. """
         self.current_room = self.rooms[0]
 
     def get_name(self):
