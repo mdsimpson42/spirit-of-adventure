@@ -21,6 +21,7 @@ class GameEngine:
         """ Constructor """
         self.game_world: GameWorld = None
         self.running = True
+        self.quit = False
 
     def run(self, filename):
         """ Run the game - (optional) pass filename from command line parameters """
@@ -66,6 +67,7 @@ class GameEngine:
                 print("::> ", end="")
                 response = input()
                 if response == "yes":
+                    self.quit = True
                     print("")
                     break
                 print("\nResuming game.")
@@ -347,12 +349,15 @@ class GameEngine:
                 else:
                     print("\"" + input_text + "\" is not a valid command.")
 
-        print("\n#####################\n")
-        print("   Congratulations")
-        print("\n#####################\n")
-        print(f"You have completed {self.game_world.get_name()}. You will now return to the main menu.\n")
-        input("Press any key to continue...")
-        self.run(None)
+        if (self.quit is not True):
+            print("\n#####################\n")
+            print("   Congratulations")
+            print("\n#####################\n")
+            print(f"You have completed {self.game_world.get_name()}. You will now return to the main menu.\n")
+            input("Press any key to continue...")
+            self.run(None)
+        else:
+            pass
 
     def load_world_from_file(self, filename):
         """ Load the game world from the specified filename"""
