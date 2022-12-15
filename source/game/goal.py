@@ -11,10 +11,10 @@ class Goal(Object):
         self.complete = False
         self.completed_text = params["completed_text"]
 
-        if "wins_game" in params:
-            self.wins_game = params["wins_game"]
+        if "result" in params:
+            self.result = params["result"]
         else:
-            self.wins_game = False
+            self.result = "continue"
 
         if "room_id" in params:
             self.room_id = params["room_id"]
@@ -32,12 +32,23 @@ class Goal(Object):
 
     def set_complete(self):
         """ Mark goal as completed. """
-        print(">>> Goal Achieved: " + self.completed_text)
+        if self.result == "win":
+            status = "Goal Achieved"
+        elif self.result == "fail":
+            status = "Goal Failed"
+        else:
+            status = "Goal Achieved"
+
+        print(f"\n>>> {status}: {self.completed_text}")
         self.complete = True
 
-    def wins_the_game(self):
-        """ Does beating the goal win the game? """
-        return self.wins_game
+    def ends_the_game(self):
+        """ Does beating the goal end the game? """
+        return self.result != "continue"
+
+    def get_result(self):
+        """ What happens when you achieve this goal """
+        return self.result
 
     def get_room_id(self):
         """ Get Room ID required to beat the goal. """

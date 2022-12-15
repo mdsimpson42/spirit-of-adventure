@@ -199,7 +199,7 @@
             "completed_text": "Well done, you have made it out of the dungeon. Oh, and you are armed!. In Chapter Two, you will make your way through the rest of the castle",
             "room_id": 6,
             "item_id": 6,
-            "wins_game": true
+            "result": "win"
         }
     ]
 }

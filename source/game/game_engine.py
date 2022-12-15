@@ -37,7 +37,8 @@ class GameEngine:
                 self.load_world_from_file(filename)
                 loaded = True
 
-        while self.game_world.check_goals():
+        status = "continue"
+        while status == "continue":
 
             print("\n::> Enter a command: ", end="")
             input_text = input()
@@ -73,7 +74,7 @@ class GameEngine:
                 print("\nResuming game.")
 
             elif input_text == "new game":
-                print("\nAre you sure you want to play a new game? (\"yes\" to confirm)")
+                print("\nAre you sure you want to play a new game? (\"yes\" to confirm)\n")
                 print("::> ", end="")
                 response = input()
                 if response == "yes":
@@ -83,7 +84,7 @@ class GameEngine:
                     print("\nResuming game.")
 
             elif input_text == "restart":
-                print("Are you sure you want to play a new game? (\"yes\" to confirm)")
+                print("\nAre you sure you want to restart the current game? (\"yes\" to confirm)\n")
                 print("::> ", end="")
                 response = input()
                 if response == "yes":
@@ -349,13 +350,42 @@ class GameEngine:
                 else:
                     print("\"" + input_text + "\" is not a valid command.")
 
-        if (self.quit is not True):
-            print("\n#####################\n")
-            print("   Congratulations")
-            print("\n#####################\n")
-            print(f"You have completed {self.game_world.get_name()}. You will now return to the main menu.\n")
-            input("Press any key to continue...")
-            self.run(None)
+            status = self.game_world.check_goals()
+
+        if self.quit is not True:
+            if status == "win":
+                print("\n#####################\n")
+                print("   Congratulations")
+                print("\n#####################\n")
+                print(f"You have completed {self.game_world.get_name()}.")
+                print("You will now return to the main menu.\n")
+                input("Press any key to continue...")
+                self.run(None)
+            else:
+                print("\n*********************\n")
+                print("       Oh No!")
+                print("\n*********************\n")
+                print(f"You have failed to complete {self.game_world.get_name()}.")
+                print("Would you like to restart, pick a new game or quit?\n")
+
+                while True:
+                    print("::> ", end="")
+                    input_text = input()
+
+                    if input_text == "exit":
+                        print("")
+                        break
+                    elif input_text == "new game":
+                        print("\nExiting current game...\n")
+                        self.run(None)
+                        break
+                    elif input_text == "restart":
+                        print("\nRestarting current game...")
+                        filename = self.game_world.get_filename()
+                        self.run(filename)
+                        break
+                    else:
+                        print("You may choose: \"exit\", \"new game\" or \"restart\"")
         else:
             pass
 

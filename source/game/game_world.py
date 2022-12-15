@@ -136,20 +136,20 @@ class GameWorld:
                 if goal.get_item_id() is not -1 and goal.get_room_id() is not -1:
                     if self.inventory.contains(goal.get_item_id()) and self.current_room.get_object_id() == goal.get_room_id():
                         goal.set_complete()
-                        if goal.wins_the_game():
-                            return False
+                        if goal.ends_the_game():
+                            return goal.get_result()
                 elif goal.get_item_id() is -1:
                     if self.current_room.get_object_id() == goal.get_room_id():
                         goal.set_complete()
-                        if goal.wins_the_game():
-                            return False
+                        if goal.ends_the_game():
+                            return goal.get_result()
                 elif goal.get_room_id() is -1:
                     if self.inventory.contains(goal.get_item_id()):
                         goal.set_complete()
-                        if goal.wins_the_game():
-                            return False
+                        if goal.ends_the_game():
+                            return goal.get_result()
 
-        return True
+        return "continue"
 
     def talk_to(self, character_name):
         """ Talk to a character """

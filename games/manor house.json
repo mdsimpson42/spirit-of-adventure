@@ -170,7 +170,7 @@
             "description": "Discover a way to enter the master's study to discover his secrets",
             "completed_text": "Congratulations, you have made it into the Study.",
             "room_id": 6,
-            "wins_game": true
+            "result": "win"
         }
     ]
 }
