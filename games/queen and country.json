@@ -1,0 +1,234 @@
+{
+    "title": "Queen and Country",
+    "description": "You are Alex Jones, The Agency's finest agent. Your latest mission is to investigate the apartment of Dr Tay Kova, a former Soviet scientist. The agency has received information linking him to the kidnapping of some of the worlds top chemical experts. You must find out what this dastardly devil has been up to.",
+    "goals": 
+    [
+        {
+            "id": 101,
+            "name": "Break into the Lab",
+            "description": "You must find a way into the Dr. Kova's lab",
+            "completed_text": "Congratulations, you have discovered how to get into the doctor's lab",
+            "item_id": 505
+        },
+        {
+            "id": 102,
+            "name": "What is he up to?",
+            "description": "Keep exploring until you uncover his devilish plan",
+            "completed_text": "You have the sample of the virus. Now see if you can find an antidote, then get out of there",
+            "item_id": 506,
+            "room_id": 206
+        },
+        {
+            "id": 103,
+            "name": "Thwart his plan",
+            "description": "You've uncovered the Dr's secret plan, you must not find a way to stop him",
+            "completed_text": "You've got the antidote, now get out of there!",
+            "item_id": 507
+        },
+        {
+            "id": 104,
+            "name": "Get Out",
+            "description": "You've uncovered the Dr's secret plan, now it's time to get out of there",
+            "completed_text": "You made it out with the virus and the antidote. Once again you have saved the day, Agent Jones.",
+            "room_id": 201,
+            "item_id": 507,
+            "result": "win"
+        },
+        {
+            "id": 105,
+            "name": "That was silly",
+            "description": "You've uncovered the Dr's secret plan, now it's time to get out of there",
+            "completed_text": "You nearly make it out, but you are spotted by one of the doctor's henchmen. GAME OVER",
+            "room_id": 207,
+            "result": "fail"
+        }
+    ],
+    "locations":
+    [
+        {
+            "id": 201,
+            "name" : "Closet",
+            "description": "A small utility room, full of random cleaning an maintenance stuff",
+            "items":
+                [
+                    {
+                        "id": 501,
+                        "name": "Crowbar",
+                        "description": "A red and silver crowbar, slightly rusty. Gordon Freeman would be proud",
+                        "moveable": true
+                    }
+                ]
+        },
+        {
+            "id": 202,
+            "name" : "Corridor",
+            "description": "A long corridor with the apartment entrance on one side, and the lift doors on the other"
+        },
+        {
+            "id": 203,
+            "name" : "Hallway",
+            "description": "The main corridor of the apartment is lined with many doors. Some are not of interest to you",
+            "items": 
+                [
+                    {
+                        "id": 502,
+                        "name": "Spare key",
+                        "description": "This looks like a spare key to the front door. This will lead to a less smelly exit!",
+                        "moveable": true
+                    }
+                ]
+        },
+        {
+            "id": 204,
+            "name" : "Lounge",
+            "description": "This must be where the evil doctor relaxes",
+            "containers": 
+                [
+                    {
+                        "id": 402,
+                        "name": "Small Portrait",
+                        "description": "A portrait of the doctor, standing proudly with his pet dog. You wonder what the dog is called? The frame of the picture seems to be loose...",
+                        "locked": false,
+                        "items": 
+                            [
+                                {
+                                    "id": 503,
+                                    "name": "Password",
+                                    "description": "You made a note of the fact that the doctor is very fond of his pet dog, 'Charlie'",
+                                    "moveable": true
+                                }
+                            ]
+                    }
+                ],
+            "items":
+                [
+                    {
+                        "id": 509,
+                        "name": "Large Portrait",
+                        "description": "There is a somewhat cliched portrait of the man himself on the wall over the fireplace",
+                        "moveable": false
+                    }
+                ]
+        },
+        {
+            "id": 205,
+            "name" : "Study",
+            "description": "This room could be the place where the doctor does all his plotting, planning and, possibly, scheming!",
+            "containers": 
+                [
+                    {
+                        "id": 401,
+                        "name": "Computer",
+                        "description": "A very shiny computer with lots of flashing lights and buttons. It's asking for a password.",
+                        "locked": true,
+                        "key_id": 503,
+                        "items": 
+                            [
+                                {
+                                    "id": 505,
+                                    "name": "Key Code",
+                                    "description": "You made a note of the four-digit code you found on the doctor's computer",
+                                    "moveable": true
+                                }
+                            ]
+                    }
+                ]
+        },
+        {
+            "id": 206,
+            "name" : "The Lab",
+            "description": "A big room full of test tubes and bubbling bottles",
+            "items": 
+                [
+                    {
+                        "id": 504,
+                        "name": "Deadly Virus",
+                        "description": "A bottle of a green fluid. It glows a bit. 'Handle with care'",
+                        "moveable": true
+                    },
+                    {
+                        "id": 506,
+                        "name": "Acid",
+                        "description": "A bottle of highly corrosive acid",
+                        "moveable": true
+                    },
+                    {
+                        "id": 507,
+                        "name": "antidote",
+                        "description": "A bottle of blue fluid. This one doesn't glow",
+                        "moveable": true
+                    }
+                ]
+        },
+        {
+            "id": 207,
+            "name" : "Lift",
+            "description": "The lift goes down to the main lobby of the building"
+        }
+    ],
+    "connections":
+    [
+        {
+            "id": 301,
+            "name": "Closet Door",
+            "description": "The door to the maintenance closet",
+            "room_1": 201,
+            "direction": "west",
+            "room_2": 202
+        },
+        {
+            "id": 302,
+            "name": "Apartment Entrance",
+            "description": "A red-painted door",
+            "room_1": 202,
+            "direction": "south",
+            "room_2": 203,
+            "locked": true,
+            "key_id": 502
+        },
+        {
+            "id": 303,
+            "name": "Garbage panel",
+            "description": "This is the garbage chute. Presumably there is another panel like this inside the apartment. You cannot move it with brute force however...",
+            "room_1": 202,
+            "direction": "west",
+            "room_2": 203,
+            "locked": true,
+            "key_id": 501
+        },
+        {
+            "id": 304,
+            "name": "Lounge Door",
+            "description": "This door leads into the lounge - hence the name!",
+            "room_1": 203,
+            "direction": "west",
+            "room_2": 204
+        },
+        {
+            "id": 305,
+            "name": "Study Door",
+            "description": "This door leads into the study",
+            "room_1": 203,
+            "direction": "south",
+            "room_2": 205
+        },
+        {
+            "id": 306,
+            "name": "Sealed Door",
+            "description": "This door is protected by a keypad entry system",
+            "locked": true,
+            "key_id": 505,
+            "room_1": 205,
+            "direction": "south",
+            "room_2": 206
+        },
+        {
+            "id": 307,
+            "name": "Lift Doors",
+            "description": "This is the lift, which does down to the lobby",
+            "room_1": 202,
+            "direction": "north",
+            "room_2": 207
+        }
+    ]
+}
