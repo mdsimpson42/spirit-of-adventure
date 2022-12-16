@@ -98,6 +98,18 @@ class GameEngine:
                 print("\nYour goals are:")
                 print(self.game_world.list_goals())
 
+            elif input_text == "where am i?":
+                print(f"\nYou are in the {self.game_world.current_room.get_name()}")
+
+            elif input_text == "who am i?":                                 #TODO Character Bio
+                print("\nHow am I supposed to know?")
+
+            elif input_text == "where can i go?":
+                print(self.game_world.current_room.list_connections())
+
+            elif input_text in ("who is here?", "who else is here?"):       #TODO Command aliases
+                print(self.game_world.current_room.list_characters())
+
             else:
                 commands = input_text.split(' ')
 
