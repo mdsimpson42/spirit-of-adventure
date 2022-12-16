@@ -375,17 +375,17 @@ class GameEngine:
                     if input_text == "exit":
                         print("")
                         break
-                    elif input_text == "new game":
+                    if input_text == "new game":
                         print("\nExiting current game...\n")
                         self.run(None)
                         break
-                    elif input_text == "restart":
+                    if input_text == "restart":
                         print("\nRestarting current game...")
                         filename = self.game_world.get_filename()
                         self.run(filename)
                         break
-                    else:
-                        print("You may choose: \"exit\", \"new game\" or \"restart\"")
+
+                    print("You may choose: \"exit\", \"new game\" or \"restart\"")
         else:
             pass
 
