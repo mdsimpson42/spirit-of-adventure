@@ -84,7 +84,7 @@ class GameEngine:
                     print("\nResuming game.")
 
             elif input_text == "restart":
-                print("\nAre you sure you want to restart the current game? (\"yes\" to confirm)\n")
+                print("\nAre you sure you want to restart the game? (\"yes\" to confirm)\n")
                 print("::> ", end="")
                 response = input()
                 if response == "yes":
