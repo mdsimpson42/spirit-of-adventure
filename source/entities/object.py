@@ -5,8 +5,13 @@ class Object:
 
     def __init__(self, **params):
         self.object_id = params["id"]
-        self.name = params["name"]
+        self.display_name = params["name"]
         self.description = params["description"]
+
+        name = params["name"].lower().split(' ')
+        if "the" in name:
+            name.remove("the")
+        self.name = " ".join(name)
 
     def __str__(self):
         return f"{self.name} ({self.description})"
@@ -16,8 +21,12 @@ class Object:
         return self.object_id
 
     def get_name(self):
-        """ Get Object Name """
+        """ Get Object "Game" Name - i.e. the simplified name used for searching """
         return self.name
+
+    def get_display_name(self):
+        """ Get Object Display Name - the full name that is printed to the console """
+        return self.display_name
 
     def get_description(self):
         """ Get Object Description """

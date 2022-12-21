@@ -27,7 +27,7 @@ class Room(Object):
         print("")
         for connection in self.connections:
             direction = connection["direction"]
-            room_name = connection["connection"].get_name()
+            room_name = connection["connection"].get_display_name()
             print ("- To the " + direction + " is the " + room_name)
         print("")
 
@@ -81,7 +81,7 @@ class Room(Object):
         if len(self.items) != 0:
             print("The room contains:")
             for item in self.items:
-                print("- " + item.get_name())
+                print("- " + item.get_display_name())
             print("")
         else:
             print("There are no items here")
@@ -95,7 +95,7 @@ class Room(Object):
         if len(self.characters) != 0:
             print("In the room with you are:")
             for character in self.characters:
-                print("- " + character.get_name())
+                print("- " + character.get_display_name())
         else:
             print("There is no-one else nearby")
 
@@ -124,7 +124,7 @@ class Room(Object):
                                 item_name = character.get_required_item()
                                 print(character_name + " notices that you have the " + item_name)
                                 print(" and says: " + character.get_phrase_two)
-                                print(" and gives you the " + character.get_reward_item().get_name())
+                                print(" and gives you the " + character.get_reward_item().get_display_name())
                             else:
                                 print("You don't have the required item yet")
                     else:
@@ -144,27 +144,27 @@ class Room(Object):
         for character in self.characters:
             if character.get_required_item() == item.get_object_id():
                 if character.has_given_reward():
-                    print("You use the " + item + " on " + character.get_name())
+                    print("You use the " + item + " on " + character.get_display_name())
                     print("But they are no longer interested")
                 else:
-                    print("You use the " + item + " on " + character.get_name())
-                    print(character.get_name() + " says: \"" + character.get_phrase_two())
-                    print(character.get_name() + " gives you the " + character.get_reward_item.get_name())
+                    print("You use the " + item + " on " + character.get_display_name())
+                    print(character.get_display_name() + " says: \"" + character.get_phrase_two())
+                    print(character.get_display_name() + " gives you the " + character.get_reward_item.get_display_name())
                 success = True
                 break
 
         if success is False:
-            print("You cannot use the " + item.get_name() + " here.")
+            print("You cannot use the " + item.get_display_name() + " here.")
 
     def unlock_door(self, item: Item, door: Connection):
         """ Attempt to unlock the door with an item """
         if door.get_key_id() == item.get_object_id():
             if door.is_locked():
                 door.unlock()
-                print("\nYou use the " + item.get_name() + " to unlock the " + door.get_name())
+                print("\nYou use the " + item.get_display_name() + " to unlock the " + door.get_display_name())
                 return True
 
-            print("You have already unlocked the " + door.get_name())
+            print("You have already unlocked the " + door.get_display_name())
             return True
         return False
 

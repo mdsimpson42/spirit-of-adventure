@@ -42,6 +42,7 @@ class GameEngine:
 
             print("\n::> Enter a command: ", end="")
             input_text = input()
+            input_text = input_text.lower()
 
             if input_text == "":
                 print("Please enter a command")
@@ -114,84 +115,94 @@ class GameEngine:
                 commands = input_text.split(' ')
 
                 if commands[0] == "go":
-                    direction = commands[1]
-                    connection: Connection
-                    connection = self.game_world.get_current_room().get_connection(direction)
-                    if connection is not None:
-                        go_on = False
+                    if len(commands) > 1:
+                        direction = commands[1]
+                        connection: Connection
+                        connection = self.game_world.get_current_room().get_connection(direction)
+                        if connection is not None:
+                            go_on = False
 
-                        if isinstance(connection, Door):
-                            if connection.is_locked():
-                                print("\nThe " + connection.get_name() +" is locked")
-                                key = self.game_world.inventory.contains(connection.get_key_id())
-                                if key is not None:
-                                    print("... but you have the " + key.get_name() + ", so you unlock it")
-                                    connection.unlock(key.get_object_id())
-                                    connection.set_open()
+                            if isinstance(connection, Door):
+                                if connection.is_locked():
+                                    print("\nThe " + connection.get_display_name() +" is locked")
+                                    key = self.game_world.inventory.contains(connection.get_key_id())
+                                    if key is not None:
+                                        print("... but you have the " + key.get_display_name() + ", so you unlock it")
+                                        connection.unlock(key.get_object_id())
+                                        connection.set_open()
 
-                                    go_on = True
+                                        go_on = True
+                                    else:
+                                        print("You do not have the required item to open it.")
                                 else:
-                                    print("You do not have the required item to open it.")
+                                    go_on = True
                             else:
                                 go_on = True
+
+                            if go_on:
+                                self.game_world.set_current_room(connection.get_destination())
+                                destination = self.game_world.get_current_room().get_display_name()
+
+                                enter_direction = get_opposite(direction)
+                                self.game_world.get_current_room().enter_from(enter_direction)
+
+                                print("\nYou move " + direction + " through the " + connection.get_display_name() + ", into the " + destination)
+
                         else:
-                            go_on = True
-
-                        if go_on:
-                            self.game_world.set_current_room(connection.get_destination())
-                            destination = self.game_world.get_current_room().get_name()
-
-                            enter_direction = get_opposite(direction)
-                            self.game_world.get_current_room().enter_from(enter_direction)
-
-                            print("\nYou move " + direction + " through the " + connection.get_name() + ", into the " + destination)
-
+                            print("\nYou cannot go " + direction)
                     else:
-                        print("\nYou cannot go " + direction)
+                        print("\nPlease specify a direction.")
 
                 elif commands[0] == "examine":
-                    item_name = commands[1]
+                    if "the" in commands:
+                        commands.remove("the")
+                    
+                    if len(commands) > 1:
+                        item_name = commands[1]
 
-                    if len(commands) > 2:
-                        for i in range (2, len(commands)):
-                            item_name += " " + commands[i]
+                        if len(commands) > 2:
+                            for i in range (2, len(commands)):
+                                item_name += " " + commands[i]
 
-                    item = self.game_world.current_room.contains_item(item_name)
-                    if item is not None:
-                        print(item.get_description())
-                        if isinstance(item, Container):
-                            if item.is_open():
-                                item.list_contents()
-                        continue
+                        item = self.game_world.current_room.contains_item(item_name)
+                        if item is not None:
+                            print("\n"+item.get_description())
+                            if isinstance(item, Container):
+                                if item.is_open():
+                                    item.list_contents()
+                            continue
 
-                    door: Connection
-                    door = self.game_world.current_room.get_connection_by_name(item_name)
-                    if door is not None:
-                        print("\nTo the " + door.get_direction() + " is the " + door.get_name())
-                        print(door.get_description())
+                        door: Connection
+                        door = self.game_world.current_room.get_connection_by_name(item_name)
+                        if door is not None:
+                            print("\nTo the " + door.get_direction() + " is the " + door.get_display_name())
+                            print(door.get_description())
 
-                        if isinstance(door, Door):
-                            if door.is_open():
-                                destination = door.get_destination()
-                                print("It leads to " + self.game_world.get_room(destination).get_name())
+                            if isinstance(door, Door):
+                                if door.is_open():
+                                    destination = door.get_destination()
+                                    print("It leads to " + self.game_world.get_room(destination).get_display_name())
 
-                        continue
+                            continue
 
-                    item = self.game_world.inventory.contains(item_name)
-                    if item is not None:
-                        print("")
-                        print(item.get_description())
-                        continue
+                        item = self.game_world.inventory.contains(item_name)
+                        if item is not None:
+                            print("\n" + item.get_description())
+                            continue
 
-                    character = self.game_world.current_room.contains_character(item_name)
-                    if character is not None:
-                        print("")
-                        print(character.get_description())
-                        continue
+                        character = self.game_world.current_room.contains_character(item_name)
+                        if character is not None:
+                            print("\n" + character.get_description())
+                            continue
 
-                    print("\nThere is no " + item_name + " nearby.")
+                        print("\nThere is no " + item_name + " nearby.")
+                    else:
+                        print("\nPlease specify a target.")
 
                 elif commands[0] == "take":
+                    if "the" in commands:
+                        commands.remove("the")
+
                     if len(commands) > 1:
                         item_name = commands[1]
 
@@ -204,15 +215,18 @@ class GameEngine:
                             if item.is_moveable():
                                 self.game_world.inventory.add_item(item)
                                 self.game_world.current_room.remove_item(item_name)
-                                print("\nYou pick up the " + item.get_name())
+                                print("\nYou pick up the " + item.get_display_name())
                             else:
                                 print("\nYou cannot pick up the " + item_name)
                         else:
                             print("\nThere is no " + item_name + " nearby.")
                     else:
-                        print("Specify a target item")
+                        print("\nSpecify a target item")
 
                 elif commands[0] == "drop":
+                    if "the" in commands:
+                        commands.remove("the")
+
                     if len(commands) > 1:
                         item_name = commands[1]
 
@@ -220,17 +234,23 @@ class GameEngine:
                             for i in range (2, len(commands)):
                                 item_name += " " + commands[i]
 
+                        if "the" in commands:
+                            commands.remove("the")
+
                         item = self.game_world.inventory.contains(item_name)
                         if item is not None:
                             self.game_world.inventory.remove_item(item_name)
                             self.game_world.current_room.add_item(item)
-                            print("\nYou drop up the " + item.get_name())
+                            print("\nYou drop up the " + item.get_display_name())
                         else:
                             print("\nThere is no " + item_name + " in your inventory.")
                     else:
-                        print("\nSpecify a target item\n")
+                        print("\nSpecify a target item")
 
                 elif commands[0] == "use":
+                    if "the" in commands:
+                        commands.remove("the")
+
                     if len(commands) > 1:
                         item_name = commands[1]
 
@@ -247,7 +267,7 @@ class GameEngine:
                                 if isinstance(door, Door) and door.is_locked():
                                     if item.get_object_id() == door.get_key_id():
                                         door.unlock(door.get_key_id())
-                                        print(f"\nYou use the {item_name} to open {door.get_name()}")
+                                        print(f"\nYou use the {item_name} to open {door.get_display_name()}")
                                         used = True
                                         break
                             for container in self.game_world.current_room.items:
@@ -263,9 +283,12 @@ class GameEngine:
                             print(f"\nYou are not carrying a {item_name}")
 
                     else:
-                        print("\nSpecify a target item\n")
+                        print("\nSpecify a target item")
 
                 elif commands[0] == "open":
+                    if "the" in commands:
+                        commands.remove("the")
+
                     if len(commands) > 1:
                         item_name = commands[1]
 
@@ -281,7 +304,7 @@ class GameEngine:
 
                                     key = self.game_world.inventory.contains(item.get_key_id())
                                     if key is not None:
-                                        print("... but you have the " + key.get_name() + ", so you unlock it")
+                                        print("... but you have the " + key.get_display_name() + ", so you unlock it")
                                         item.unlock(key.get_object_id())
                                         item.set_open()
                                     else:
@@ -300,14 +323,14 @@ class GameEngine:
                                     print("\nThe " + item_name + " is locked.")
                                     key = self.game_world.inventory.contains(door.get_key_id())
                                     if key is not None:
-                                        print("... but you have the " + key.get_name() + ", so you unlock it")
+                                        print("... but you have the " + key.get_display_name() + ", so you unlock it")
                                         door.unlock(key.get_object_id())
                                         door.set_open()
                                     else:
                                         print("You do not have the required item to open it.")
                                 else:
                                     destination = door.get_destination()
-                                    destination = self.game_world.get_room(destination).get_name()
+                                    destination = self.game_world.get_room(destination).get_display_name()
                                     if door.is_open():
                                         print("\nThe " + item_name + " is open. It leads to " + destination)
                                     else:
@@ -315,10 +338,13 @@ class GameEngine:
                             else:
                                 print("You do not need to open the " + item_name)
                     else:
-                        print("Specify a target item")
+                        print("\nSpecify a target item")
 
                 elif commands[0] == "unlock":
-                    if len(commands) > 1:
+                    if "the" in commands:
+                        commands.remove("the")
+
+                    if len(commands) > 1:        
                         item_name = commands[1]
 
                         if len(commands) > 2:
@@ -331,7 +357,7 @@ class GameEngine:
                                 if item.is_locked():
                                     key = self.game_world.inventory.contains(item.get_key_id())
                                     if key is not None:
-                                        print("\nYou use the " + key.get_name() + " to unlock the " + item_name)
+                                        print("\nYou use the " + key.get_display_name() + " to unlock the " + item_name)
                                         item.unlock(key.get_object_id())
                                     else:
                                         print("\nYou do not have the required item to open the " + item_name)
@@ -346,7 +372,7 @@ class GameEngine:
                                 if door.is_locked():
                                     key = self.game_world.inventory.contains(door.get_key_id())
                                     if key is not None:
-                                        print("\nYou use the " + key.get_name() + " to unlock the " + item_name)
+                                        print("\nYou use the " + key.get_display_name() + " to unlock the " + item_name)
                                         door.unlock(key.get_object_id())
                                     else:
                                         print("You do not have the required item to open the " + item_name)
@@ -355,7 +381,7 @@ class GameEngine:
                             else:
                                 print("You don't need to unlock the " + item_name)
                     else:
-                        print("Specify a target item")
+                        print("\nSpecify a target item")
 
                 elif commands[0] == "talk":
 
@@ -378,11 +404,11 @@ class GameEngine:
                                 if not character.has_given_reward():
                                     item = self.game_world.inventory.contains(character.get_required_item())
                                     if item is not None:
-                                        print("\nYou give the " + item.get_name() + " to " + character.get_name())
+                                        print("\nYou give the " + item.get_display_name() + " to " + character.get_display_name())
                                         print(character.get_phrase_two())
                                         reward = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
-                                        print(character.get_name() + " gives you the " + reward.get_name())
+                                        print(character.get_display_name() + " gives you the " + reward.get_display_name())
                                     else:
                                         print(character.get_phrase_one())
                                 else:
@@ -452,7 +478,7 @@ class GameEngine:
         print(decorator_string+"\n")
 
         print(self.game_world.get_description())
-        print("You begin your adventure in " + self.game_world.get_current_room().get_name() + ".")
+        print("You begin your adventure in " + self.game_world.get_current_room().get_display_name() + ".")
         print("\nHINT: A good first move might be to \"Look Around\"!")
 
     def load_world(self):
