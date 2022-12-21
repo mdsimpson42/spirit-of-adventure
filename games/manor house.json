@@ -51,6 +51,7 @@
                         "description": "A large, locked chest. A Fleur-de-lis is engraved upon the lock",
                         "locked": true,
                         "key_id": 3,
+                        "moveable": false,
                         "items": 
                             [
                                 {
