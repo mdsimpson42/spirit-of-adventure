@@ -44,14 +44,16 @@ class GameEngine:
             input_text = input()
             input_text = input_text.lower()
 
-            if input_text == "":
-                print("Please enter a command")
+            input_text = input_text.replace('?', '')
 
-            elif input_text == "look around":
+            if input_text == "":
+                print("\nPlease enter a command")
+
+            elif input_text in ("look around", "examine room"):
                 print("")
                 self.game_world.examine_current_room()
 
-            elif input_text == "inventory":
+            elif input_text in ("inventory", "what am i carrying", "what's in my inventory", "what do i have"):
                 if self.game_world.inventory_size() > 0:
                     print("\nYour inventory contains:")
                     self.game_world.inventory.list_items()
@@ -64,7 +66,7 @@ class GameEngine:
             elif input_text == "commands":
                 print_file("commands.txt")
 
-            elif input_text == "exit":
+            elif input_text in ("exit", "quit"):
                 print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
                 print("::> ", end="")
                 response = input()
@@ -84,7 +86,7 @@ class GameEngine:
                 else:
                     print("\nResuming game.")
 
-            elif input_text == "restart":
+            elif input_text in ("restart", "reset", "start again"):
                 print("\nAre you sure you want to restart the game? (\"yes\" to confirm)\n")
                 print("::> ", end="")
                 response = input()
@@ -95,26 +97,26 @@ class GameEngine:
                 else:
                     print("\nResuming game.")
 
-            elif input_text == "goals":
+            elif input_text in ("goals", "what do i do", "what do i need to do"):
                 print("\nYour goals are:")
                 print(self.game_world.list_goals())
 
-            elif input_text == "where am i?":
+            elif input_text in ("where am i", "what room am i in"):
                 print(f"\nYou are in the {self.game_world.current_room.get_name()}")
 
-            elif input_text == "who am i?":                                 #TODO Character Bio
+            elif input_text == "who am i":                                 #TODO Character Bio
                 print("\nHow am I supposed to know?")
 
-            elif input_text == "where can i go?":
+            elif input_text == "where can i go":
                 print(self.game_world.current_room.list_connections())
 
-            elif input_text in ("who is here?", "who else is here?"):       #TODO Command aliases
+            elif input_text in ("who is here", "who else is here"):
                 print(self.game_world.current_room.list_characters())
 
             else:
                 commands = input_text.split(' ')
 
-                if commands[0] == "go":
+                if commands[0] in ("go", "move", "walk"):
                     if len(commands) > 1:
                         direction = commands[1]
                         connection: Connection
@@ -153,10 +155,12 @@ class GameEngine:
                     else:
                         print("\nPlease specify a direction.")
 
-                elif commands[0] == "examine":
+                elif commands[0] in ("examine", "inspect", "look"):
                     if "the" in commands:
                         commands.remove("the")
-                    
+                    if "at" in commands:
+                        commands.remove("at")
+
                     if len(commands) > 1:
                         item_name = commands[1]
 
@@ -199,9 +203,11 @@ class GameEngine:
                     else:
                         print("\nPlease specify a target.")
 
-                elif commands[0] == "take":
+                elif commands[0] in ("take", "grab", "pick"):
                     if "the" in commands:
                         commands.remove("the")
+                    if "up" in commands:
+                        commands.remove("up")
 
                     if len(commands) > 1:
                         item_name = commands[1]
@@ -223,9 +229,11 @@ class GameEngine:
                     else:
                         print("\nSpecify a target item")
 
-                elif commands[0] == "drop":
+                elif commands[0] in ("drop", "discard", "put"):
                     if "the" in commands:
                         commands.remove("the")
+                    if "down" in commands:
+                        commands.remove("down")
 
                     if len(commands) > 1:
                         item_name = commands[1]
@@ -344,7 +352,7 @@ class GameEngine:
                     if "the" in commands:
                         commands.remove("the")
 
-                    if len(commands) > 1:        
+                    if len(commands) > 1:
                         item_name = commands[1]
 
                         if len(commands) > 2:
