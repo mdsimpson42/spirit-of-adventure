@@ -93,10 +93,10 @@ class GameWorld:
                   "in the current room or in your inventory")
 
     def use_item(self, item_name):
-        """ Use an item in teh current room / your inventory """
+        """ Use an item in the current room / your inventory """
         if self.inventory.contains(item_name) is not None:
             item = self.inventory.contains(item_name)
-            self.current_room.use_item(item, self.inventory)
+            self.current_room.use_item(item)
         else:
             print("You are not carrying a " + item_name)
 

@@ -130,7 +130,7 @@ class Room(Object):
                     else:
                         print(character_name + " says: " + character.get_phrase_one())
 
-    def use_item(self, item: Item, inventory: Inventory):
+    def use_item(self, item: Item):
         """ Attempt to use the specified item """
         success = False
 
