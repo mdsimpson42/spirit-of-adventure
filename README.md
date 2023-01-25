@@ -18,6 +18,10 @@ I originally built the engine in C++ during my MSc course. I felt that I could d
 
 A full list of features, commands etc. will be available on the wiki, once the original features of the C++ game have been reimplemented and the repository goes public.
 
+## Defining a Game World
+
+Game worlds are defined in JSON files, stored in the 'games' folder. Too see full instructions, [click here](docs/defining-the-game-world.md) and to see an example game world, [click here](docs/template-world.json).
+
 ## Development Progress
 
 The project is still in its early stages. There are a number of milestones to accomplish.
