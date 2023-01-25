@@ -1,7 +1,8 @@
 # Defining a Game World
 
-In this document,  
-To see [template world](template-world.json)
+This document describes how to define a game world for the Spirit of Adventure engine.   
+
+There is also Here's an example [template world](template-world.json), or you can look at the [existing game files](../games/).
 
 ## The Game World
 
