@@ -49,7 +49,7 @@ class GameEngine:
             if input_text == "":
                 print("\nPlease enter a command")
 
-            elif input_text in ("look around", "examine room"):
+            elif input_text in ("look around", "examine room", "inspect room"):
                 print("")
                 self.game_world.examine_current_room()
 
