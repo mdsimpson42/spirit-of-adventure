@@ -42,8 +42,8 @@ class GameEngine:
 
             print("\n::> Enter a command: ", end="")
             input_text = input()
+            input_text = " ".join(input_text.split())
             input_text = input_text.lower()
-
             input_text = input_text.replace('?', '')
 
             if input_text == "":
