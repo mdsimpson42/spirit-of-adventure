@@ -41,10 +41,10 @@ class GameEngine:
         while status == "continue":
 
             print("\n::> Enter a command: ", end="")
-            input_text = input()
-            input_text = " ".join(input_text.split())
-            input_text = input_text.lower()
-            input_text = input_text.replace('?', '')
+            input_text = input()                                                       # get input
+            input_text = ''.join(e for e in input_text if e.isalnum() or e == ' ')     # remove special characters
+            input_text = " ".join(input_text.split())                                  # remove extraneous spaces
+            input_text = input_text.lower()                                            # to lower case
 
             if input_text == "":
                 print("\nPlease enter a command")
