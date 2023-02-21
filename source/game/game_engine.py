@@ -12,6 +12,7 @@ from source.entities.npc import NPC
 from source.utilities.string_utils import string_to_int
 from source.utilities.string_utils import get_opposite
 from source.utilities.file_utils import print_file
+from source.utilities.string_utils import print_line
 
 MY_PATH = "games"
 
@@ -485,7 +486,7 @@ class GameEngine:
         print("\n   Welcome to " + world_name + "\n")
         print(decorator_string+"\n")
 
-        print(self.game_world.get_description())
+        print_line(self.game_world.get_description())
         print("You begin your adventure in " + self.game_world.get_current_room().get_display_name() + ".")
         print("\nHINT: A good first move might be to \"Look Around\"!")
 

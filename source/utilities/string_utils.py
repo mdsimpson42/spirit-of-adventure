@@ -1,5 +1,7 @@
 """ Useful methods for manipulating strings """
 
+MAX_CHARS_PER_LINE = 80
+
 def string_to_int(text):
     """ Test if a string can be converted to an int """
     try:
@@ -27,3 +29,42 @@ def get_opposite(direction):
         result = None
 
     return result
+
+def print_line(text):
+    """ Print text strings to screen and wrap at a certain number of characters """
+    num_chars = len(text)
+
+    if num_chars <= MAX_CHARS_PER_LINE:
+        print(text)
+    else:
+        text_str = text
+        string_end = False
+        start_index = 0
+
+        while not string_end:
+            substring_length = MAX_CHARS_PER_LINE
+            end_index = start_index + MAX_CHARS_PER_LINE
+
+            if end_index > num_chars:
+                end_index = num_chars
+                string_end = True
+            else:
+                while end_index > 0 and text_str[end_index] != ' ' and text_str[end_index] != '\n':
+                    end_index -= 1
+                    substring_length -= 1
+
+                if end_index == 0:
+                    string_end = True
+                    print(text)
+
+                end_index += 1
+                substring_length += 1
+
+            substring = text_str[start_index:start_index+substring_length]
+
+            if string_end:
+                substring += "\n"
+
+            print(substring)
+
+            start_index = end_index
