@@ -3,11 +3,12 @@
 from os import listdir
 
 from source.game.game_world import GameWorld
-from source.game.world_builder import WorldBuilder
 from source.entities.connection import Connection
 from source.entities.container import Container
 from source.entities.door import Door
 from source.entities.npc import NPC
+
+from source.game.world_builder import load_world
 
 from source.utilities.string_utils import string_to_int
 from source.utilities.string_utils import get_opposite
@@ -477,8 +478,7 @@ class GameEngine:
 
     def load_world_from_file(self, filename):
         """ Load the game world from the specified filename"""
-        world_builder = WorldBuilder()
-        self.game_world = world_builder.load_world(filename)
+        self.game_world = load_world(filename)
         world_name = self.game_world.get_name()
 
         print("")
