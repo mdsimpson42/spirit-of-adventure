@@ -134,7 +134,8 @@ class GameWorld:
         for goal in self.goals:
             if not goal.is_complete():
                 if goal.get_item_id() is not -1 and goal.get_room_id() is not -1:
-                    if self.inventory.contains(goal.get_item_id()) and self.current_room.get_object_id() == goal.get_room_id():
+                    if (self.inventory.contains(goal.get_item_id())
+                        and self.current_room.get_object_id() == goal.get_room_id()):
                         goal.set_complete()
                         if goal.ends_the_game():
                             return goal.get_result()

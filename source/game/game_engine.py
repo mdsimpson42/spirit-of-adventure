@@ -105,7 +105,7 @@ class GameEngine:
             elif input_text in ("where am i", "what room am i in"):
                 print(f"\nYou are in the {self.game_world.current_room.get_name()}")
 
-            elif input_text == "who am i":                                 #TODO Character Bio
+            elif input_text == "who am i":
                 print("\nHow am I supposed to know?")
 
             elif input_text == "where can i go":
@@ -149,7 +149,8 @@ class GameEngine:
                                 enter_direction = get_opposite(direction)
                                 self.game_world.get_current_room().enter_from(enter_direction)
 
-                                print("\nYou move " + direction + " through the " + connection.get_display_name() + ", into the " + destination)
+                                print("\nYou move " + direction + " through the " +
+                                      connection.get_display_name() + ", into the " + destination)
 
                         else:
                             print("\nYou cannot go " + direction)
@@ -413,11 +414,14 @@ class GameEngine:
                                 if not character.has_given_reward():
                                     item = self.game_world.inventory.contains(character.get_required_item())
                                     if item is not None:
-                                        print("\nYou give the " + item.get_display_name() + " to " + character.get_display_name())
+                                        print("\nYou give the " + item.get_display_name() +
+                                              " to " + character.get_display_name())
+
                                         print(character.get_phrase_two())
                                         reward = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
-                                        print(character.get_display_name() + " gives you the " + reward.get_display_name())
+                                        print(character.get_display_name() +
+                                              " gives you the " + reward.get_display_name())
                                     else:
                                         print(character.get_phrase_one())
                                 else:
