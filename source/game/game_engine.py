@@ -8,7 +8,7 @@ from source.entities.container import Container
 from source.entities.door import Door
 from source.entities.npc import NPC
 
-from source.game.world_builder import load_world
+from source.utilities.world_builder import load_world
 
 from source.utilities.string_utils import string_to_int
 from source.utilities.string_utils import get_opposite
