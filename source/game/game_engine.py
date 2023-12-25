@@ -7,6 +7,7 @@ from source.entities.connection import Connection
 from source.entities.container import Container
 from source.entities.door import Door
 from source.entities.npc import NPC
+from source.entities.item import Item
 
 from source.utilities.world_builder import load_world
 
@@ -412,21 +413,20 @@ class GameEngine:
                             for i in range (2, len(commands)):
                                 item_name += " " + commands[i]
 
-                        character: NPC
-                        character = self.game_world.current_room.contains_character(item_name)
+                        character: NPC = self.game_world.current_room.contains_character(item_name)
                         if character is not None:
                             if character.gives_reward():
                                 if not character.has_given_reward():
                                     item = self.game_world.inventory.contains(character.get_required_item())
                                     if item is not None:
-                                        print(f"""\nYou give the {item.get_display_name()}
-                                              to {character.get_display_name()}.""")
+                                        print((f"\nYou give the {item.get_display_name()}"
+                                               f" to {character.get_display_name()}."))
 
                                         print(character.get_phrase_two())
-                                        reward = character.remove_reward_item()
+                                        reward: Item = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
-                                        print(f"""{character.get_display_name()}
-                                              gives you the {reward.get_display_name()}.""")
+                                        print((f"{character.get_display_name()}" 
+                                               f"gives you the {reward.get_display_name()}."))
                                     else:
                                         print(character.get_phrase_one())
                                 else:
