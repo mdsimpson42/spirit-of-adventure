@@ -228,7 +228,11 @@ class GameEngine:
                             else:
                                 print(f"\nYou cannot pick up the {item_name}.")
                         else:
-                            print(f"\nThere is no {item_name} nearby.")
+                            character = self.game_world.current_room.contains_character(item_name)
+                            if character is not None:
+                                print(f"\nYou cannot pick up the {item_name}.")
+                            else:
+                                print(f"\nThere is no {item_name} nearby.")
                     else:
                         print("\nPlease specify a target item.")
 
