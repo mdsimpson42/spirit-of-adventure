@@ -3,6 +3,7 @@
 from source.game.inventory import Inventory
 from source.game.goal import Goal
 from source.entities.room import Room
+from source.utilities.string_utils import print_line
 
 class GameWorld:
     """ The Game World """
@@ -68,8 +69,8 @@ class GameWorld:
 
     def examine_current_room(self):
         """ Examine the current room """
-        print("You are in the " + self.current_room.get_name())
-        print(self.current_room.get_description())
+        print(f"You are in the {self.current_room.get_name()}.")
+        print_line(self.current_room.get_description())
         self.current_room.list_connections()
         self.current_room.list_items()
         self.current_room.list_characters()
@@ -89,8 +90,7 @@ class GameWorld:
         elif self.current_room.contains(item_name) is not None:
             print(self.current_room.contains(item_name).get_description())
         else:
-            print("\nThere is no " + item_name +
-                  "in the current room or in your inventory")
+            print(f"\nThere is no {item_name} in the current room or in your inventory.")
 
     def use_item(self, item_name):
         """ Use an item in the current room / your inventory """
@@ -98,7 +98,7 @@ class GameWorld:
             item = self.inventory.contains(item_name)
             self.current_room.use_item(item)
         else:
-            print("You are not carrying a " + item_name)
+            print(f"You are not carrying a {item_name}.")
 
     def pick_up(self, item_name):
         """ Try to pick up an item """
@@ -106,40 +106,39 @@ class GameWorld:
             if self.current_room.contains(item_name).is_moveable():
                 self.inventory.add_item(
                     self.current_room.remove_item(item_name))
-                print("\nYou pick up the " + item_name)
+                print(f"\nYou pick up the {item_name}.")
             else:
-                print("\nYou cannot pick up the " + item_name)
+                print(f"\nYou cannot pick up the {item_name}.")
         else:
-            print("\nThere is no " + item_name + " nearby")
+            print(f"\nThere is no {item_name}.")
 
     def drop(self, item_name):
         """ Try to drop an item """
         if self.inventory.contains(item_name):
             self.current_room.add_object(self.inventory.remove_item(item_name))
-            print("You drop the" + item_name)
+            print(f"You drop the {item_name}.")
         else:
-            print("You are not carrying a " + item_name)
+            print(f"You are not carrying a {item_name}.")
 
     def list_goals(self):
         """ List all of the player's goals """
         goal: Goal
         for goal in self.goals:
-            print(goal.get_name())
-            print(goal.get_description())
-            print("")
+            print(f"\n{goal.get_goal_id()} - {goal.get_display_name()}")
+            print(f"{goal.get_description()}")
 
     def check_goals(self):
         """ Check all of the goals """
         goal: Goal
         for goal in self.goals:
             if not goal.is_complete():
-                if goal.get_item_id() is not -1 and goal.get_room_id() is not -1:
+                if goal.get_item_id() != -1 and goal.get_room_id() != -1:
                     if (self.inventory.contains(goal.get_item_id())
                         and self.current_room.get_object_id() == goal.get_room_id()):
                         goal.set_complete()
                         if goal.ends_the_game():
                             return goal.get_result()
-                elif goal.get_item_id() is -1:
+                elif goal.get_item_id() == -1:
                     if self.current_room.get_object_id() == goal.get_room_id():
                         goal.set_complete()
                         if goal.ends_the_game():

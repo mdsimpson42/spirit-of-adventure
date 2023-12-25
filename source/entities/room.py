@@ -7,8 +7,6 @@ from source.entities.connection import Connection
 from source.entities.door import Door
 from source.entities.container import Container
 
-from source.game.inventory import Inventory
-
 class Room(Object):
     """ A room/location in the game world """
 
@@ -24,11 +22,10 @@ class Room(Object):
 
     def list_connections(self):
         """ List all connections leading from the room """
-        print("")
         for connection in self.connections:
             direction = connection["direction"]
             room_name = connection["connection"].get_display_name()
-            print ("- To the " + direction + " is the " + room_name)
+            print (f"- To the {direction} is the {room_name}.")
         print("")
 
     def get_connection(self, direction):
@@ -81,10 +78,13 @@ class Room(Object):
         if len(self.items) != 0:
             print("The room contains:")
             for item in self.items:
-                print("- " + item.get_display_name())
+                if item != self.items[len(self.items)-1]:
+                    print(f"- a {item.get_display_name()},")
+                else:
+                    print(f"- a {item.get_display_name()}.")
             print("")
         else:
-            print("There are no items here")
+            print("There are no items here.\n")
 
     def add_character(self, character):
         """ Add character to the room """
@@ -94,10 +94,15 @@ class Room(Object):
         """ List the characters in the room """
         if len(self.characters) != 0:
             print("In the room with you are:")
+            character: NPC
             for character in self.characters:
-                print("- " + character.get_display_name())
+                print(f"- {character.get_display_name()}", end="")
+                if character != self.characters[len(self.characters)-1]:
+                    print(",")
+                else:
+                    print(".")
         else:
-            print("There is no-one else nearby")
+            print("There is no-one else nearby.")
 
     def contains_character(self, character_name):
         """ Check if the room contains an item """
@@ -107,28 +112,6 @@ class Room(Object):
                 return character
 
         return None
-
-    def talk_to(self, character_name, inventory: Inventory):
-        """ Talk to a character in the room """
-        if len(self.characters) == 0:
-            print("There is no one to talk to")
-        else:
-            character : NPC
-            for character in self.characters:
-                if character_name == character.get_name() or ("the " + character_name) == character.get_name():
-                    if character.has_reward_item():
-                        if character.has_given_reward():
-                            print(character.get_phrase_three())
-                        elif character.get_required_item() != 0:
-                            if inventory.contains(character.get_required_item()):
-                                item_name = character.get_required_item()
-                                print(character_name + " notices that you have the " + item_name)
-                                print(" and says: " + character.get_phrase_two)
-                                print(" and gives you the " + character.get_reward_item().get_display_name())
-                            else:
-                                print("You don't have the required item yet")
-                    else:
-                        print(character_name + " says: " + character.get_phrase_one())
 
     def use_item(self, item: Item):
         """ Attempt to use the specified item """

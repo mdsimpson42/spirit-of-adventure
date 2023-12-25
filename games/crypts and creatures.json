@@ -1,24 +1,24 @@
 {
     "title": "Crypts and Creatures",
-    "description": "You are a loyal servant of the king, who has been captured by the king's evil brother. You must escape your captors and make it back to the king to warn him about his brother's evil plans",
+    "description": "You are a loyal servant of the king, who has been captured by the king's evil brother. You must escape your captors and make it back to the king to warn him about his brother's evil plans.",
     "locations":
     [
         {
             "id": 1,
             "name" : "The Cell",
-            "description": "The cell is a small damp chamber, with dull brick walls and very poor lighting. The only light comes from a barred window, which is too small - and too high up - to provide a viable means of escape",
+            "description": "The cell is a small damp chamber, with dull brick walls and very poor lighting. The only light comes from a barred window, which is too small (and too high up) to provide a viable means of escape.",
             "items": 
                 [
                     {
                         "id": 1,
                         "name": "Femur",
-                        "description": "A human femur, probably belonging to the cell's previous occupant",
+                        "description": "A human femur, probably belonging to the cell's previous occupant.",
                         "moveable": true
                     },
                     {
                         "id": 2,
                         "name": "Skeleton",
-                        "description": "The remains of one of one of the cell's previous occupants. It looks like its been here for some time",
+                        "description": "The remains of one of one of the cell's previous occupants. It looks like its been here for some time.",
                         "moveable": false
                     }
                 ],
@@ -27,7 +27,7 @@
                     {
                         "id": 1,
                         "name": "Rat",
-                        "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
+                        "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you.",
                         "phrase_one": "Squeak"
                     }
                 ]
@@ -35,13 +35,13 @@
         {
             "id": 2,
             "name" : "Corridor",
-            "description": "The main corridor of the dungeon is long and narrow, lined with barred cells like the one you escaped from",
+            "description": "The main corridor of the dungeon is long and narrow, lined with barred cells like the one you escaped from.",
             "characters":
                 [
                     {
                         "id": 2,
                         "name": "Shaggy Dog",
-                        "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry",
+                        "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry.",
                         "phrase_one": "Grrrrrr",
                         "phrase_two": "Grrrrrr",
                         "phrase_three": "Grrrrrr",
@@ -50,7 +50,7 @@
                             {
                                 "id": 4,
                                 "name": "Keyring",
-                                "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon",
+                                "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon.",
                                 "moveable": true
                             }
                     }
@@ -59,19 +59,19 @@
         {
             "id": 3,
             "name" : "Empty Cell",
-            "description": "This cell has obviously been empty for some time. Well, I say empty... once again, the skeletal remnants of a former occupant lies slumped against one of the damp walls",
+            "description": "This cell has obviously been empty for some time. Well, I say empty... once again, the skeletal remnants of a former occupant lies slumped against one of the damp walls.",
             "items": 
                 [
                     {
                         "id": 3,
                         "name": "Big Bone",
-                        "description": "It is unclear what this bone is or where it came from, but it is intact",
+                        "description": "It is unclear what this bone is or where it came from, but it is intact.",
                         "moveable": true
                     },
                     {
                         "id": 5,
                         "name": "Canteen",
-                        "description": "A water canteen, presumably belonging to the cell's former occupant",
+                        "description": "A water canteen, presumably belonging to the cell's former occupant.",
                         "moveable": true
                     }
                 ]
@@ -85,16 +85,16 @@
                     {
                         "id": 3,
                         "name": "The Keymaster",
-                        "description": "A slightly dishevelled old man, who appears to have been down here for quite some time",
-                        "phrase_one": "'Aaagh' - he appears to be parched",
-                        "phrase_two": "Ah, thank you, kind stranger. Here, take this",
-                        "phrase_three": "Thanks again",
+                        "description": "A slightly dishevelled old man, who appears to have been down here for quite some time.",
+                        "phrase_one": "'Aaagh' - he appears to be parched.",
+                        "phrase_two": "Ah, thank you, kind stranger. Here, take this,",
+                        "phrase_three": "Thanks again!",
                         "required_item": 5,
                         "reward":
                             {
                                 "id": 8,
                                 "name": "Stone Key",
-                                "description": "An odd shaped piece of stone, which the keymaster said would be useful to you",
+                                "description": "An odd shaped piece of stone, which The Keymaster said would be useful to you.",
                                 "moveable": true
                             }
                     }
@@ -103,13 +103,13 @@
         {
             "id": 5,
             "name" : "Staircase",
-            "description": "A damp, stone staircase winds up to a locked door. Light flickers from the sputtering torches lining the walls",
+            "description": "A damp, stone staircase winds up to a locked door. Light flickers from the sputtering torches lining the walls.",
             "containers": 
                 [
                     {
                         "id": 9,
                         "name": "Loose Stone",
-                        "description": "A stone on the wall seems to be loose, but you can't seem to move it with brute force",
+                        "description": "A stone on the wall seems to be loose, but you can't seem to move it with brute force.",
                         "locked": true,
                         "key_id": 8,
                         "items": 
@@ -117,13 +117,13 @@
                                 {
                                     "id": 6,
                                     "name": "Sword",
-                                    "description": "An old, but still sharp, sword",
+                                    "description": "An old, but still sharp, sword.",
                                     "moveable": true
                                 },
                                 {
                                     "id": 7,
                                     "name": "Large Key",
-                                    "description": "The key is very large, and seems to be made of iron",
+                                    "description": "The key is very large, and seems to be made of iron.",
                                     "moveable": true
                                 }
                             ]
@@ -133,7 +133,7 @@
         {
             "id": 6,
             "name" : "Entrance",
-            "description": "This is the entrance to this wing of the dungeon. Beyond you can hear the footsteps of guards in the corridor outside"
+            "description": "This is the entrance to this wing of the dungeon. Beyond you can hear the footsteps of guards in the corridor outside."
         }
     ],
     "connections":
@@ -141,7 +141,7 @@
         {
             "id": 1,
             "name": "Cell Door",
-            "description": "The door to your cell is very old and rusty",
+            "description": "The door to your cell is very old and rusty.",
             "room_1": 1,
             "direction": "north",
             "room_2": 2,
@@ -150,7 +150,7 @@
         {
             "id": 2,
             "name": "Empty Cell Door",
-            "description": "This door leads to an empty cell",
+            "description": "This door leads to an empty cell.",
             "room_1": 3,
             "direction": "west",
             "room_2": 2
@@ -158,7 +158,7 @@
         {
             "id": 3,
             "name": "Occupied Cell Door",
-            "description": "You can hear noises coming from within the cell",
+            "description": "You can hear noises coming from within the cell.",
             "room_1": 2,
             "direction": "north",
             "room_2": 4,
@@ -167,7 +167,7 @@
         {
             "id": 4,
             "name": "Archway",
-            "description": "Beyond the arch is a stone staircase",
+            "description": "Beyond the arch is a stone staircase.",
             "no_door": true,
             "room_1": 2,
             "direction": "west",
@@ -176,7 +176,7 @@
         {
             "id": 5,
             "name": "Heavy Door",
-            "description": "This looks like the main dungeon entrance, the key hole is enormous",
+            "description": "This looks like the main dungeon entrance, the key hole is enormous.",
             "key_id": 7,
             "room_1": 5,
             "direction": "north",
@@ -188,15 +188,15 @@
         {
             "id": 1,
             "name": "Escape the Cell",
-            "description": "You must find a to get out of your cell",
+            "description": "You must find a way to get out of your cell.",
             "completed_text": "Congratulations, you have made it out of your cell. Now you just need to find a way out of the dungeon...",
             "room_id": 2
         },
         {
             "id": 2,
             "name": "Escape the Dungeon",
-            "description": "Explore the dungeon to discover its secrets and find a way to escape",
-            "completed_text": "Well done, you have made it out of the dungeon. Oh, and you are armed!. In Chapter Two, you will make your way through the rest of the castle",
+            "description": "Explore the dungeon to discover its secrets and find a way to escape.",
+            "completed_text": "Well done, you have made it out of the dungeon. Oh, and you are armed!. In Chapter Two, you will make your way through the rest of the castle.",
             "room_id": 6,
             "item_id": 6,
             "result": "win"

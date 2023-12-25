@@ -1,7 +1,7 @@
 """ A Non-Player Character (NPC) who may be interacted with """
 
 from source.entities.object import Object
-#from source.entities.item import Item
+from source.entities.item import Item
 
 class NPC(Object):
     """ Test """
@@ -31,15 +31,15 @@ class NPC(Object):
 
     def get_phrase_one(self):
         """ The phrase spoken when you interact with them without the required item """
-        return "\"" + self.phrase_one + ",\" says " + self.name
+        return f"\"{self.phrase_one}\" says {self.display_name}."
 
     def get_phrase_two(self):
         """ The phrase spoken when you have the required item """
-        return "\"" + self.phrase_two + ",\" says " + self.name
+        return f"\"{self.phrase_two},\" says {self.display_name}."
 
     def get_phrase_three(self):
         """ The phrase said after the reward has been given """
-        return "\"" + self.phrase_three + ",\" says " + self.name
+        return f"\"{self.phrase_three},\" says {self.name}."
 
     def add_reward(self, reward):
         """ The item given to the player as a reward """
@@ -66,7 +66,7 @@ class NPC(Object):
 
     def get_reward_item(self):
         """ Get their reward Item """
-        reward = self.reward_item
+        reward: Item = self.reward_item
         self.reward_item = None
         self.has_reward = False
         return reward

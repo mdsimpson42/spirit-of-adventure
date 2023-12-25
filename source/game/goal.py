@@ -8,6 +8,7 @@ class Goal(Object):
     def __init__(self, **params):
         super().__init__(**params)
 
+        self.goal_id = params["id"]
         self.complete = False
         self.completed_text = params["completed_text"]
 
@@ -25,6 +26,10 @@ class Goal(Object):
             self.item_id = params["item_id"]
         else:
             self.item_id = -1
+
+    def get_goal_id(self):
+        """ Get goal ID """
+        return self.goal_id
 
     def is_complete(self):
         """ Has the goal been completed? """
