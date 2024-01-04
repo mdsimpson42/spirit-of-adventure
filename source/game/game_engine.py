@@ -425,7 +425,7 @@ class GameEngine:
                                         print(character.get_phrase_two())
                                         reward: Item = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
-                                        print((f"{character.get_display_name()}" 
+                                        print((f"{character.get_display_name()}"
                                                f"gives you the {reward.get_display_name()}."))
                                     else:
                                         print(character.get_phrase_one())
