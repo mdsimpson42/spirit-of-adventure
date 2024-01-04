@@ -290,23 +290,23 @@ class GameEngine:
                                 if isinstance(door, Door) and door.is_locked():
                                     if item.get_object_id() == door.get_key_id():
                                         door.unlock(door.get_key_id())
-                                        print(f"\nYou use the {item_name} to open {door.get_display_name()}")
+                                        print(f"\nYou use the {item_name} to open {door.get_display_name()}.")
                                         used = True
                                         break
                             for container in self.game_world.current_room.items:
                                 if isinstance(container, Container) and container.is_locked():
                                     if item.get_object_id() == container.get_key_id():
                                         container.unlock(container.get_key_id())
-                                        print(f"\nYou use the {item_name} to open {container.get_name}")
+                                        print(f"\nYou use the {item_name} to open {container.get_name}.")
                                         used = True
                                         break
                             if not used:
-                                print(f"\nYou cannot use the {item_name} here")
+                                print(f"\nYou cannot use the {item_name} here.")
                         else:
-                            print(f"\nYou are not carrying a {item_name}")
+                            print(f"\nYou are not carrying a {item_name}.")
 
                     else:
-                        print("\nSpecify a target item")
+                        print("\nSpecify a target item.")
 
                 elif commands[0] == "open":
                     if "the" in commands:
