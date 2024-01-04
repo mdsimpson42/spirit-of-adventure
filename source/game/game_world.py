@@ -12,6 +12,7 @@ class GameWorld:
         self.name = "No Name"
         self.filename = ""
         self.description = "No Description"
+        self.player_description = None
         self.rooms = []
         self.goals = []
         self.current_room: Room = None
@@ -59,6 +60,14 @@ class GameWorld:
     def get_current_room(self):
         """ Get the Current Room """
         return self.current_room
+
+    def get_player_description(self):
+        """ Get the Player Description """
+        return self.player_description
+
+    def set_player_description(self, description):
+        """ Get the Player Description """
+        self.player_description = description
 
     def set_current_room(self, room_id):
         """ Set the Current Room """

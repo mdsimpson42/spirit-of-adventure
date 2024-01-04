@@ -107,8 +107,15 @@ class GameEngine:
             elif input_text in ("where am i", "what room am i in"):
                 print_line(f"\nYou are in the {self.game_world.current_room.get_name()}.")
 
+            elif input_text == "about":
+                print(f"\n{self.game_world.get_description()}")
+
             elif input_text == "who am i":
-                print("\nHow am I supposed to know?")
+                description = self.game_world.get_player_description()
+                if description:
+                    print(f"\n{description}")
+                else:
+                    print("\nHow am I supposed to know?")
 
             elif input_text == "where can i go":
                 print(self.game_world.current_room.list_connections())

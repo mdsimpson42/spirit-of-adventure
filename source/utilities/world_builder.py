@@ -56,10 +56,10 @@ def load_world(filename):
             new_world.add_room(new_room)
 
         for connection in data["connections"]:
-            room_1 = new_world.get_room(connection["room_1"])
-            room_2 = new_world.get_room(connection["room_2"])
+            room_1 = new_world.get_room(connection["room-1"])
+            room_2 = new_world.get_room(connection["room-2"])
 
-            connection["destination"] = connection["room_2"]
+            connection["destination"] = connection["room-2"]
 
             if "no_door" in connection and connection["no_door"] is True:
                 new_connection = Connection(**connection)
@@ -68,7 +68,7 @@ def load_world(filename):
 
             room_1.add_connection(connection["direction"], new_connection)
 
-            connection["destination"] = connection["room_1"]
+            connection["destination"] = connection["room-1"]
             connection["direction"] = get_opposite(connection["direction"])
 
             if "no_door" in connection and connection["no_door"] is True:
@@ -81,6 +81,9 @@ def load_world(filename):
         for goal in data["goals"]:
             new_goal = Goal(**goal)
             new_world.add_goal(new_goal)
+
+        if "player-description" in data:
+            new_world.set_player_description(data["player-description"])
 
         new_world.set_text(world_name, filename, world_description)
         new_world.final_setup()

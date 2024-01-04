@@ -10,20 +10,20 @@ class Goal(Object):
 
         self.goal_id = params["id"]
         self.complete = False
-        self.completed_text = params["completed_text"]
+        self.completed_text = params["completed-text"]
 
         if "result" in params:
             self.result = params["result"]
         else:
             self.result = "continue"
 
-        if "room_id" in params:
-            self.room_id = params["room_id"]
+        if "room-id" in params:
+            self.room_id = params["room-id"]
         else:
             self.room_id = -1
 
-        if "item_id" in params:
-            self.item_id = params["item_id"]
+        if "item-id" in params:
+            self.item_id = params["item-id"]
         else:
             self.item_id = -1
 

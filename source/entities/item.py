@@ -13,8 +13,8 @@ class Item(Object):
         else:
             self.moveable = True
 
-        if "destroyed_on_use" in params:
-            self.destroyed_on_use = params["destroyed_on_use"]
+        if "destroyed-on-use" in params:
+            self.destroyed_on_use = params["destroyed-on-use"]
         else:
             self.destroyed_on_use = False
 

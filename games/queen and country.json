@@ -7,39 +7,39 @@
             "id": 101,
             "name": "Break into the Lab",
             "description": "You must find a way into the Dr. Kova's lab",
-            "completed_text": "Congratulations, you have discovered how to get into the doctor's lab",
-            "item_id": 505
+            "completed-text": "Congratulations, you have discovered how to get into the doctor's lab",
+            "item-id": 505
         },
         {
             "id": 102,
             "name": "What is he up to?",
             "description": "Keep exploring until you uncover his devilish plan",
-            "completed_text": "You have the sample of the virus. Now see if you can find an antidote, then get out of there",
-            "item_id": 506,
-            "room_id": 206
+            "completed-text": "You have the sample of the virus. Now see if you can find an antidote, then get out of there",
+            "item-id": 506,
+            "room-id": 206
         },
         {
             "id": 103,
             "name": "Thwart his plan",
             "description": "You've uncovered the Dr's secret plan, you must not find a way to stop him",
-            "completed_text": "You've got the antidote, now get out of there!",
-            "item_id": 507
+            "completed-text": "You've got the antidote, now get out of there!",
+            "item-id": 507
         },
         {
             "id": 104,
             "name": "Get Out",
             "description": "You've uncovered the Dr's secret plan, now it's time to get out of there",
-            "completed_text": "You made it out with the virus and the antidote. Once again you have saved the day, Agent Jones.",
-            "room_id": 201,
-            "item_id": 507,
+            "completed-text": "You made it out with the virus and the antidote. Once again you have saved the day, Agent Jones.",
+            "room-id": 201,
+            "item-id": 507,
             "result": "win"
         },
         {
             "id": 105,
             "name": "That was silly",
             "description": "You've uncovered the Dr's secret plan, now it's time to get out of there",
-            "completed_text": "You nearly make it out, but you are spotted by one of the doctor's henchmen. GAME OVER",
-            "room_id": 207,
+            "completed-text": "You nearly make it out, but you are spotted by one of the doctor's henchmen. GAME OVER",
+            "room-id": 207,
             "result": "fail"
         }
     ],
@@ -121,7 +121,7 @@
                         "name": "Computer",
                         "description": "A very shiny computer with lots of flashing lights and buttons. It's asking for a password.",
                         "locked": true,
-                        "key_id": 503,
+                        "key-id": 503,
                         "items": 
                             [
                                 {
@@ -172,63 +172,63 @@
             "id": 301,
             "name": "Closet Door",
             "description": "The door to the maintenance closet",
-            "room_1": 201,
+            "room-1": 201,
             "direction": "west",
-            "room_2": 202
+            "room-2": 202
         },
         {
             "id": 302,
             "name": "Apartment Entrance",
             "description": "A red-painted door",
-            "room_1": 202,
+            "room-1": 202,
             "direction": "south",
-            "room_2": 203,
+            "room-2": 203,
             "locked": true,
-            "key_id": 502
+            "key-id": 502
         },
         {
             "id": 303,
             "name": "Garbage panel",
             "description": "This is the garbage chute. Presumably there is another panel like this inside the apartment. You cannot move it with brute force however...",
-            "room_1": 202,
+            "room-1": 202,
             "direction": "west",
-            "room_2": 203,
+            "room-2": 203,
             "locked": true,
-            "key_id": 501
+            "key-id": 501
         },
         {
             "id": 304,
             "name": "Lounge Door",
             "description": "This door leads into the lounge - hence the name!",
-            "room_1": 203,
+            "room-1": 203,
             "direction": "west",
-            "room_2": 204
+            "room-2": 204
         },
         {
             "id": 305,
             "name": "Study Door",
             "description": "This door leads into the study",
-            "room_1": 203,
+            "room-1": 203,
             "direction": "south",
-            "room_2": 205
+            "room-2": 205
         },
         {
             "id": 306,
             "name": "Sealed Door",
             "description": "This door is protected by a keypad entry system",
             "locked": true,
-            "key_id": 505,
-            "room_1": 205,
+            "key-id": 505,
+            "room-1": 205,
             "direction": "south",
-            "room_2": 206
+            "room-2": 206
         },
         {
             "id": 307,
             "name": "Lift Doors",
             "description": "This is the lift, which does down to the lobby",
-            "room_1": 202,
+            "room-1": 202,
             "direction": "north",
-            "room_2": 207
+            "room-2": 207
         }
     ]
 }

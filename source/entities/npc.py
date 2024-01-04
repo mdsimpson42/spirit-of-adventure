@@ -9,20 +9,20 @@ class NPC(Object):
     def __init__(self, **params):
         super().__init__(**params)
 
-        self.phrase_one = params["phrase_one"]
+        self.phrase_one = params["phrase-one"]
 
-        if "phrase_two" in params:
-            self.phrase_two = params["phrase_two"]
+        if "phrase-two" in params:
+            self.phrase_two = params["phrase-two"]
         else:
             self.phrase_two = None
 
-        if "phrase_three" in params:
-            self.phrase_three = params["phrase_three"]
+        if "phrase-three" in params:
+            self.phrase_three = params["phrase-three"]
         else:
             self.phrase_three = None
 
-        if "required_item" in params:
-            self.required_item = params["required_item"]
+        if "required-item" in params:
+            self.required_item = params["required-item"]
         else:
             self.required_item = None
 

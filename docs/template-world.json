@@ -23,9 +23,9 @@
             "id": 1,
             "name": "door",
             "description": "a door",
-            "room_1": 1,
-            "room_2": 2,
-            "key_id": 1
+            "room-1": 1,
+            "room-2": 2,
+            "key-id": 1
         }
     ],
     "objects": [
@@ -33,7 +33,7 @@
             "id": 1,
             "name": "key",
             "description": "a key",
-            "can_pick_up": true
+            "can-pick-up": true
         }
     ]
 }

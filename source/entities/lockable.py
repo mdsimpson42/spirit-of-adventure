@@ -13,8 +13,8 @@ class Lockable(Openable):
         else:
             self.locked = False
 
-        if "key_id" in params:
-            self.key_id = params["key_id"]
+        if "key-id" in params:
+            self.key_id = params["key-id"]
             self.locked = True
         else:
             self.key_id = False
