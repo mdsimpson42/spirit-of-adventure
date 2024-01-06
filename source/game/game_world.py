@@ -78,7 +78,7 @@ class GameWorld:
 
     def examine_current_room(self):
         """ Examine the current room """
-        print(f"You are in the {self.current_room.get_name()}.")
+        print(f"You are in the {self.current_room.get_name()}.\n")
         print_line(self.current_room.get_description())
         self.current_room.list_connections()
         self.current_room.list_items()
