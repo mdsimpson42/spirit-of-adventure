@@ -538,6 +538,9 @@ class GameEngine:
                     idx += 1
 
                 print("\nHINT: You can select games by name or ID.\n")
+            elif input_text == "help":
+                print_file("help.txt")
+                print("")
             elif input_text == "quit":
                 print("\nGoodbye!\n")
                 return False
