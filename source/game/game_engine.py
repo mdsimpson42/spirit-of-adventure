@@ -207,7 +207,7 @@ class GameEngine:
 
                         character = self.game_world.current_room.contains_character(item_name)
                         if character is not None:
-                            print("\n" + character.get_description())
+                            print_line("\n" + character.get_description())
                             continue
 
                         print("\nThere is no " + item_name + " nearby.")
