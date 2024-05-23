@@ -139,7 +139,7 @@ class GameEngine:
                                     print("\nThe " + connection.get_display_name() +" is locked")
                                     key = self.game_world.inventory.contains(connection.get_key_id())
                                     if key is not None:
-                                        print("... but you have the " + key.get_display_name() + ", so you unlock it")
+                                        print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                         connection.unlock(key.get_object_id())
                                         connection.set_open()
 
