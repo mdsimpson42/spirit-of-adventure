@@ -62,9 +62,6 @@ def print_line(text):
 
             substring = text_str[start_index:start_index+substring_length]
 
-            if string_end:
-                substring += "\n"
-
             print(substring)
 
             start_index = end_index

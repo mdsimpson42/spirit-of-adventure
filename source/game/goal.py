@@ -1,6 +1,7 @@
 """ A goal that the player must achieve in the game """
 
 from source.entities.object import Object
+from source.utilities.string_utils import print_line
 
 class Goal(Object):
     """ A Goal that the player must achieve. """
@@ -44,7 +45,7 @@ class Goal(Object):
         else:
             status = "Goal Achieved"
 
-        print(f"\n>>> {status}: {self.completed_text}")
+        print_line(f"\n>>> {status}: {self.completed_text}")
         self.complete = True
 
     def ends_the_game(self):

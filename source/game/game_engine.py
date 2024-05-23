@@ -439,7 +439,7 @@ class GameEngine:
                                         reward: Item = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
                                         print((f"{character.get_display_name()}"
-                                               f"gives you the {reward.get_display_name()}."))
+                                               f" gives you the {reward.get_display_name()}."))
                                     else:
                                         print(character.get_phrase_one())
                                 else:
@@ -508,7 +508,7 @@ class GameEngine:
         print(decorator_string+"\n")
 
         print_line(self.game_world.get_description())
-        print(f"You begin your adventure in {self.game_world.get_current_room().get_display_name()}.")
+        print(f"\nYou begin your adventure in {self.game_world.get_current_room().get_display_name()}.")
         print("\nHINT: A good first move might be to \"Look Around\"!")
 
     def load_world(self):

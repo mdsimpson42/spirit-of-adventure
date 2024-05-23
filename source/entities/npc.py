@@ -31,15 +31,15 @@ class NPC(Object):
 
     def get_phrase_one(self):
         """ The phrase spoken when you interact with them without the required item """
-        return f"\"{self.phrase_one}\" says {self.display_name}."
+        return f"\n\"{self.phrase_one},\" says {self.display_name}."
 
     def get_phrase_two(self):
         """ The phrase spoken when you have the required item """
-        return f"\"{self.phrase_two},\" says {self.display_name}."
+        return f"\n\"{self.phrase_two},\" says {self.display_name}."
 
     def get_phrase_three(self):
         """ The phrase said after the reward has been given """
-        return f"\"{self.phrase_three},\" says {self.name}."
+        return f"\n\"{self.phrase_three},\" says {self.name}."
 
     def add_reward(self, reward):
         """ The item given to the player as a reward """

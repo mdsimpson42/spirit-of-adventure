@@ -22,6 +22,7 @@ class Room(Object):
 
     def list_connections(self):
         """ List all connections leading from the room """
+        print("")
         for connection in self.connections:
             direction = connection["direction"]
             room_name = connection["connection"].get_display_name()
@@ -126,15 +127,14 @@ class Room(Object):
         character: NPC
         for character in self.characters:
             if character.get_required_item() == item.get_object_id():
+                character_name = character.get_display_name()
                 if character.has_given_reward():
-                    print("You use the " + item + " on " + character.get_display_name())
+                    print("You use the " + item + " on " + character_name)
                     print("But they are no longer interested")
                 else:
-                    print("You use the " + item + " on " + character.get_display_name())
-                    print(character.get_display_name() +
-                          " says: \"" + character.get_phrase_two())
-                    print(character.get_display_name() +
-                          " gives you the " + character.get_reward_item.get_display_name())
+                    print("You use the " + item + " on " + character_name)
+                    print(f"{character_name}  says: \"{character.get_phrase_two()}.")
+                    print(f"{character_name} gives you the { character.get_reward_item().get_display_name()}.")
                 success = True
                 break
 
