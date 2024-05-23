@@ -306,6 +306,23 @@ class GameEngine:
                                         print(f"\nYou use the {item_name} to open {container.get_name}.")
                                         used = True
                                         break
+                            for character in self.game_world.current_room.characters:
+                                if character.gives_reward():
+                                    if item.get_object_id() == character.get_required_item():
+                                        if not character.has_given_reward():
+                                            print((f"\nYou give the {item.get_display_name()}"
+                                                f" to {character.get_display_name()}."))
+
+                                            self.game_world.inventory.remove_item(item.get_name())
+
+                                            print(character.get_phrase_two())
+                                            reward: Item = character.remove_reward_item()
+                                            self.game_world.inventory.add_item(reward)
+                                            print((f"{character.get_display_name()}"
+                                                f" gives you the {reward.get_display_name()}."))
+                                            
+                                            used = True
+                                            break
                             if not used:
                                 print(f"\nYou cannot use the {item_name} here.")
                         else:
