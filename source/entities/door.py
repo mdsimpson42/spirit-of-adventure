@@ -9,3 +9,7 @@ class Door(Connection, Lockable):
     def __init__(self, **params):
         Connection.__init__(self, **params)
         Lockable.__init__(self, **params)
+
+    def set_open(self):
+        self.locked = False
+        super().set_open()

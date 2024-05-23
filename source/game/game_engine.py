@@ -158,8 +158,8 @@ class GameEngine:
                                 enter_direction = get_opposite(direction)
                                 self.game_world.get_current_room().enter_from(enter_direction)
 
-                                print("\nYou move " + direction + " through the " +
-                                      connection.get_display_name() + ", into the " + destination)
+                                door_name = connection.get_display_name()
+                                print(f"\nYou move {direction} through the {door_name}, into the {destination}.")
 
                         else:
                             print("\nYou cannot go " + direction)
@@ -190,13 +190,19 @@ class GameEngine:
                         door: Connection
                         door = self.game_world.current_room.get_connection_by_name(item_name)
                         if door is not None:
-                            print("\nTo the " + door.get_direction() + " is the " + door.get_display_name())
+                            print(f"\nTo the {door.get_direction()} is the {door.get_display_name()}.")
                             print(door.get_description())
 
                             if isinstance(door, Door):
                                 if door.is_open():
                                     destination = door.get_destination()
-                                    print("It leads to " + self.game_world.get_room(destination).get_display_name())
+                                    destination_name = self.game_world.get_room(destination).get_display_name()
+                                    print(f"It leads to {destination_name}.")
+                                else:
+                                    if door.get_key_id() and door.is_locked():
+                                        print("It is locked.")
+                                    else:
+                                        print("It is unlocked.")
 
                             continue
 

@@ -160,3 +160,4 @@ class Room(Object):
                 door = connection["connection"]
                 if isinstance(door, Door):
                     door.set_open()
+                    return
