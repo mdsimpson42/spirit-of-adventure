@@ -320,7 +320,7 @@ class GameEngine:
                                             self.game_world.inventory.add_item(reward)
                                             print((f"{character.get_display_name()}"
                                                 f" gives you the {reward.get_display_name()}."))
-                                            
+
                                             used = True
                                             break
                             if not used:
