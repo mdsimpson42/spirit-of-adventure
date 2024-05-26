@@ -26,6 +26,11 @@ class NPC(Object):
         else:
             self.required_item = None
 
+        if "alt-description" in params:
+            self.alt_description = params["alt-description"]
+        else:
+            self.alt_description = None
+
         self.reward_item = None
         self.has_reward = False
 
@@ -70,3 +75,8 @@ class NPC(Object):
         self.reward_item = None
         self.has_reward = False
         return reward
+
+    def get_description(self):
+        if (self.gives_reward() and self.has_given_reward() and self.alt_description):
+            return self.alt_description
+        return self.description

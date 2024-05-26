@@ -43,17 +43,18 @@
                     "id": 2,
                     "name": "Shaggy Dog",
                     "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry.",
+                    "alt-description": "A small, grey shaggy dog is sitting at the end of the corridor. It ignores you and continues to chew the big bone.",
                     "phrase-one": "Grrrrrr",
                     "phrase-two": "Grrrrrr",
                     "phrase-three": "Grrrrrr",
                     "required-item": 3,
                     "reward":
-                        {
-                            "id": 4,
-                            "name": "Keyring",
-                            "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon.",
-                            "moveable": true
-                        }
+                    {
+                        "id": 4,
+                        "name": "Keyring",
+                        "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon.",
+                        "moveable": true
+                    }
                 }
             ]
         },
@@ -92,12 +93,12 @@
                     "phrase-three": "Thanks again!",
                     "required-item": 5,
                     "reward":
-                        {
-                            "id": 8,
-                            "name": "Stone Key",
-                            "description": "An odd shaped piece of stone, which The Keymaster said would be useful to you.",
-                            "moveable": true
-                        }
+                    {
+                        "id": 8,
+                        "name": "Stone Key",
+                        "description": "An odd shaped piece of stone, which The Keymaster said would be useful to you.",
+                        "moveable": true
+                    }
                 }
             ]
         },
@@ -114,20 +115,20 @@
                     "locked": true,
                     "key-id": 8,
                     "items": 
-                        [
-                            {
-                                "id": 6,
-                                "name": "Sword",
-                                "description": "An old, but still sharp, sword.",
-                                "moveable": true
-                            },
-                            {
-                                "id": 7,
-                                "name": "Large Key",
-                                "description": "The key is very large, and seems to be made of iron.",
-                                "moveable": true
-                            }
-                        ]
+                    [
+                        {
+                            "id": 6,
+                            "name": "Sword",
+                            "description": "An old, but still sharp, sword.",
+                            "moveable": true
+                        },
+                        {
+                            "id": 7,
+                            "name": "Large Key",
+                            "description": "The key is very large, and seems to be made of iron.",
+                            "moveable": true
+                        }
+                    ]
                 }
             ]
         },
