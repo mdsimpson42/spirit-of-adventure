@@ -9,17 +9,17 @@ class NPC(Object):
     def __init__(self, **params):
         super().__init__(**params)
 
-        self.phrase_one = params["phrase-one"]
+        self.greeting = params["greeting"]
 
-        if "phrase-two" in params:
-            self.phrase_two = params["phrase-two"]
+        if "reward-phrase" in params:
+            self.reward_phrase = params["reward-phrase"]
         else:
-            self.phrase_two = None
+            self.reward_phrase = None
 
-        if "phrase-three" in params:
-            self.phrase_three = params["phrase-three"]
+        if "post_reward_phrase" in params:
+            self.post_reward_phrase = params["post_reward_phrase"]
         else:
-            self.phrase_three = None
+            self.post_reward_phrase = None
 
         if "required-item" in params:
             self.required_item = params["required-item"]
@@ -34,17 +34,17 @@ class NPC(Object):
         self.reward_item = None
         self.has_reward = False
 
-    def get_phrase_one(self):
+    def get_greeting(self):
         """ The phrase spoken when you interact with them without the required item """
-        return f"\n\"{self.phrase_one},\" says {self.display_name}."
+        return f"\n\"{self.greeting},\" says {self.display_name}."
 
-    def get_phrase_two(self):
+    def get_reward_phrase(self):
         """ The phrase spoken when you have the required item """
-        return f"\n\"{self.phrase_two},\" says {self.display_name}."
+        return f"\n\"{self.reward_phrase},\" says {self.display_name}."
 
-    def get_phrase_three(self):
+    def get_post_reward_phrase(self):
         """ The phrase said after the reward has been given """
-        return f"\n\"{self.phrase_three},\" says {self.name}."
+        return f"\n\"{self.post_reward_phrase},\" says {self.name}."
 
     def add_reward(self, reward):
         """ The item given to the player as a reward """

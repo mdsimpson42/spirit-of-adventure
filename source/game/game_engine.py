@@ -315,7 +315,7 @@ class GameEngine:
 
                                             self.game_world.inventory.remove_item(item.get_name())
 
-                                            print(character.get_phrase_two())
+                                            print(character.get_reward_phrase())
                                             reward: Item = character.remove_reward_item()
                                             self.game_world.inventory.add_item(reward)
                                             print((f"{character.get_display_name()}"
@@ -453,17 +453,17 @@ class GameEngine:
 
                                         self.game_world.inventory.remove_item(item.get_name())
 
-                                        print(character.get_phrase_two())
+                                        print(character.get_reward_phrase())
                                         reward: Item = character.remove_reward_item()
                                         self.game_world.inventory.add_item(reward)
                                         print((f"{character.get_display_name()}"
                                                f" gives you the {reward.get_display_name()}."))
                                     else:
-                                        print(character.get_phrase_one())
+                                        print(character.get_greeting())
                                 else:
-                                    print(character.get_phrase_three())
+                                    print(character.get_post_reward_phrase())
                             else:
-                                print(character.get_phrase_one())
+                                print(character.get_greeting())
                             continue
 
                         print(f"There is no {item_name} to talk to.")

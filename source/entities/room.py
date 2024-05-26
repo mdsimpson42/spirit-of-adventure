@@ -133,7 +133,7 @@ class Room(Object):
                     print("But they are no longer interested")
                 else:
                     print("You use the " + item + " on " + character_name)
-                    print(f"{character_name}  says: \"{character.get_phrase_two()}.")
+                    print(f"{character_name}  says: \"{character.get_reward_phrase()}.")
                     print(f"{character_name} gives you the { character.get_reward_item().get_display_name()}.")
                 success = True
                 break
