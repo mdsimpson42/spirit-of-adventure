@@ -12,9 +12,9 @@ class Container(Item, Lockable):
 
         self.contents = []
 
-    def add_item(self, item: Item):
-        """ Add an Item to the Container """
-        self.contents.append(item)
+        for item in params["items"]:
+            item = Item(**item)
+            self.contents.append(item)
 
     def list_contents(self):
         """ List the contents of the Container """

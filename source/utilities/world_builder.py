@@ -7,9 +7,6 @@ from source.game.goal import Goal
 from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
-from source.entities.item import Item
-from source.entities.container import Container
-from source.entities.npc import NPC
 
 from source.utilities.string_utils import get_opposite
 
@@ -27,32 +24,6 @@ def load_world(filename):
 
         for location in data["locations"]:
             new_room = Room(**location)
-
-            if "items" in location:
-                for item in location["items"]:
-                    item = Item(**item)
-                    new_room.add_item(item)
-
-            if "containers" in location:
-                for container in location["containers"]:
-                    new_container = Container(**container)
-
-                    for item in container["items"]:
-                        item = Item(**item)
-                        new_container.add_item(item)
-
-                    new_room.add_item(new_container)
-
-            if "characters" in location:
-                for character in location["characters"]:
-                    new_character = NPC(**character)
-
-                    if "reward" in character:
-                        item = Item(**character["reward"])
-                        new_character.add_reward(item)
-
-                    new_room.add_character(new_character)
-
             new_world.add_room(new_room)
 
         for connection in data["connections"]:

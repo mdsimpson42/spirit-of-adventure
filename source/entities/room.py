@@ -16,6 +16,21 @@ class Room(Object):
         self.characters = []
         self.connections  = []
 
+        if "items" in params:
+            for item in params["items"]:
+                item = Item(**item)
+                self.items.append(item)
+
+        if "containers" in params:
+            for container in params["containers"]:
+                new_container = Container(**container)
+                self.items.append(new_container)
+
+        if "characters" in params:
+            for character in params["characters"]:
+                new_character = NPC(**character)
+                self.characters.append(new_character)
+
     def add_connection(self, direction: str, connection: Connection):
         """ Add Connection """
         self.connections.append({ "direction": direction, "connection": connection })

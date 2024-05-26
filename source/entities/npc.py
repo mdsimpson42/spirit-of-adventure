@@ -31,8 +31,12 @@ class NPC(Object):
         else:
             self.alt_description = None
 
-        self.reward_item = None
-        self.has_reward = False
+        if "reward" in params:
+            self.reward_item = Item(**params["reward"])
+            self.has_reward = True
+        else:
+            self.reward_item = None
+            self.has_reward = False
 
     def get_greeting(self):
         """ The phrase spoken when you interact with them without the required item """
@@ -45,11 +49,6 @@ class NPC(Object):
     def get_post_reward_phrase(self):
         """ The phrase said after the reward has been given """
         return f"\n\"{self.post_reward_phrase},\" says {self.name}."
-
-    def add_reward(self, reward):
-        """ The item given to the player as a reward """
-        self.reward_item = reward
-        self.has_reward = True
 
     def gives_reward(self):
         """ Check if the character has a reward to give """
