@@ -451,6 +451,8 @@ class GameEngine:
                                     if item is not None:
                                         print((f"\nYou give the {item.get_display_name()}"
                                                f" to {character.get_display_name()}."))
+                                        
+                                        self.game_world.inventory.remove_item(item.get_name())
 
                                         print(character.get_phrase_two())
                                         reward: Item = character.remove_reward_item()
