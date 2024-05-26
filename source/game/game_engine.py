@@ -327,7 +327,6 @@ class GameEngine:
                                 print(f"\nYou cannot use the {item_name} here.")
                         else:
                             print(f"\nYou are not carrying a {item_name}.")
-
                     else:
                         print("\nSpecify a target item.")
 
