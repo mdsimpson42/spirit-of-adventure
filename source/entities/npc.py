@@ -48,7 +48,7 @@ class NPC(Object):
 
     def get_post_reward_phrase(self):
         """ The phrase said after the reward has been given """
-        return f"\n\"{self.post_reward_phrase},\" says {self.name}."
+        return f"\n\"{self.post_reward_phrase},\" says {self.get_name()}."
 
     def gives_reward(self):
         """ Check if the character has a reward to give """
