@@ -142,6 +142,9 @@ class GameEngine:
                                         print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                         connection.unlock(key.get_object_id())
                                         connection.set_open()
+                                        if key.is_destroyed_on_use():
+                                            print(f"The {key.get_name()} is destroyed in the process.")
+                                            self.game_world.inventory.remove_item(key.get_name())
 
                                         go_on = True
                                     else:
@@ -297,6 +300,9 @@ class GameEngine:
                                     if item.get_object_id() == door.get_key_id():
                                         door.unlock(door.get_key_id())
                                         print(f"\nYou use the {item_name} to open {door.get_display_name()}.")
+                                        if item.is_destroyed_on_use():
+                                            print(f"The {item_name} is destroyed in the process.")
+                                            self.game_world.inventory.remove_item(item.get_name())
                                         used = True
                                         break
                             for container in self.game_world.current_room.items:
@@ -304,6 +310,9 @@ class GameEngine:
                                     if item.get_object_id() == container.get_key_id():
                                         container.unlock(container.get_key_id())
                                         print(f"\nYou use the {item_name} to open {container.get_name}.")
+                                        if item.is_destroyed_on_use():
+                                            print(f"The {item_name} is destroyed in the process.")
+                                            self.game_world.inventory.remove_item(item.get_name())
                                         used = True
                                         break
                             for character in self.game_world.current_room.characters:
@@ -352,6 +361,9 @@ class GameEngine:
                                         print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                         item.unlock(key.get_object_id())
                                         item.set_open()
+                                        if key.is_destroyed_on_use():
+                                            print(f"The {key.get_name()} is destroyed in the process.")
+                                            self.game_world.inventory.remove_item(item.get_name())
                                     else:
                                         print("You do not have the required item to open it.")
                                         item.set_open()
@@ -371,6 +383,9 @@ class GameEngine:
                                         print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                         door.unlock(key.get_object_id())
                                         door.set_open()
+                                        if key.is_destroyed_on_use():
+                                            print(f"The {key.get_name()} is destroyed in the process.")
+                                            self.game_world.inventory.remove_item(item.get_name())
                                     else:
                                         print("You do not have the required item to open it.")
                                 else:

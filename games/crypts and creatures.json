@@ -14,7 +14,8 @@
                     "id": 1,
                     "name": "Femur",
                     "description": "A human femur, probably belonging to the cell's previous occupant.",
-                    "moveable": true
+                    "moveable": true,
+                    "destroyed-on-use": true
                 },
                 {
                     "id": 2,
