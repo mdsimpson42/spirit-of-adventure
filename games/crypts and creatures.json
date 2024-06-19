@@ -49,7 +49,7 @@
                     "alt-description": "A small, grey shaggy dog is sitting at the end of the corridor. It ignores you and continues to chew the big bone.",
                     "greeting": "Grrrrrr",
                     "reward-phrase": "Grrrrrr",
-                    "post_reward_phrase": "Grrrrrr",
+                    "post-reward-phrase": "Grrrrrr",
                     "required-item": 3,
                     "reward":
                     {
@@ -93,7 +93,7 @@
                     "description": "A slightly dishevelled old man, who appears to have been down here for quite some time.",
                     "greeting": "So... thirsty...",
                     "reward-phrase": "Ah, thank you, kind stranger. Here, take this",
-                    "post_reward_phrase": "Thanks again!",
+                    "post-reward-phrase": "Thanks again!",
                     "required-item": 5,
                     "reward":
                     {

@@ -85,7 +85,7 @@
                         "description": "A fussy looking man who really doesn't look like he wants to be here.",
                         "greeting": "Hello there",
                         "reward-phrase": "You found the thing, here, have this",
-                        "post_reward_phrase": "Thanks for your help",
+                        "post-reward-phrase": "Thanks for your help",
                         "required-item": 17,
                         "reward":
                             {

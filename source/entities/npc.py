@@ -16,8 +16,8 @@ class NPC(Object):
         else:
             self.reward_phrase = None
 
-        if "post_reward_phrase" in params:
-            self.post_reward_phrase = params["post_reward_phrase"]
+        if "post-reward-phrase" in params:
+            self.post_reward_phrase = params["post-reward-phrase"]
         else:
             self.post_reward_phrase = None
 
