@@ -42,6 +42,9 @@
                 {
                     "id": 2,
                     "name": "Shaggy Dog",
+                    "alt-names": [
+                        "dog"
+                    ],
                     "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry.",
                     "alt-description": "A small, grey shaggy dog is sitting at the end of the corridor. It ignores you and continues to chew the big bone.",
                     "greeting": "Grrrrrr",

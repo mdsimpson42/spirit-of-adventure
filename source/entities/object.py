@@ -11,10 +11,15 @@ class Object:
         name = params["name"].lower().split(' ')
         if "the" in name:
             name.remove("the")
-        self.name = " ".join(name)
+
+        self.names = []
+        self.names.append(" ".join(name))
+
+        if "alt-names" in params:
+            self.names.extend(params["alt-names"])
 
     def __str__(self):
-        return f"{self.name} ({self.description})"
+        return f"{self.names[0]} ({self.description})"
 
     def get_object_id(self):
         """ Get Object ID """
@@ -22,7 +27,11 @@ class Object:
 
     def get_name(self):
         """ Get Object "Game" Name - i.e. the simplified name used for searching """
-        return self.name
+        return self.names[0]
+
+    def get_alt_names(self):
+        """ Get all object names, including alt-names """
+        return self.names
 
     def get_display_name(self):
         """ Get Object Display Name - the full name that is printed to the console """

@@ -124,7 +124,7 @@ class Room(Object):
         """ Check if the room contains an item """
         character: NPC
         for character in self.characters:
-            if character.get_name() == character_name:
+            if character_name in character.get_alt_names():
                 return character
 
         return None

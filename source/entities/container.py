@@ -19,11 +19,11 @@ class Container(Item, Lockable):
     def list_contents(self):
         """ List the contents of the Container """
         if len(self.contents) != 0:
-            print("The " + self.name + " contains:")
+            print("The " + self.get_name() + " contains:")
             for item in self.contents:
                 print("- " + item.get_name())
         else:
-            print("The " + self.name + " is empty.")
+            print("The " + self.get_name() + " is empty.")
 
     def contains(self, item_name):
         """ Check if the container holds an item """
