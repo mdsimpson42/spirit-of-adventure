@@ -1,6 +1,14 @@
 {
     "title": "The Manor House",
     "description": "You are investigating an abandoned manor house.",
+    "inventory": [
+        {
+            "id": 18,
+            "name": "Torch",
+            "description": "A battery-powered torch",
+            "moveable": true
+        }
+    ],
     "locations":
     [
         {

@@ -2,6 +2,7 @@
 
 import json
 
+from source.entities.item import Item
 from source.game.game_world import GameWorld
 from source.game.goal import Goal
 from source.entities.room import Room
@@ -15,18 +16,18 @@ def load_world(filename):
 
     full_filename = "games/"+filename
     with open(full_filename, encoding="utf-8") as file:
-        data = json.load(file)
+        params = json.load(file)
 
-        world_name = data["title"]
-        world_description = data["description"]
+        world_name = params["title"]
+        world_description = params["description"]
 
         new_world = GameWorld()
 
-        for location in data["locations"]:
+        for location in params["locations"]:
             new_room = Room(**location)
             new_world.add_room(new_room)
 
-        for connection in data["connections"]:
+        for connection in params["connections"]:
             room_1 = new_world.get_room(connection["room-1"])
             room_2 = new_world.get_room(connection["room-2"])
 
@@ -49,12 +50,17 @@ def load_world(filename):
 
             room_2.add_connection(connection["direction"], new_connection)
 
-        for goal in data["goals"]:
+        for goal in params["goals"]:
             new_goal = Goal(**goal)
             new_world.add_goal(new_goal)
 
-        if "player-description" in data:
-            new_world.set_player_description(data["player-description"])
+        if "player-description" in params:
+            new_world.set_player_description(params["player-description"])
+
+        if "inventory" in params:
+            for item in params["inventory"]:
+                new_object = Item(**item)
+                new_world.inventory.add_item(new_object)
 
         new_world.set_text(world_name, filename, world_description)
         new_world.final_setup()
