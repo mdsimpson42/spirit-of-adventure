@@ -9,13 +9,9 @@ from source.entities.door import Door
 from source.entities.npc import NPC
 from source.entities.item import Item
 from source.game.commands import Commands, get_command
-
 from source.utilities.world_builder import load_world
-
-from source.utilities.string_utils import string_to_int
-from source.utilities.string_utils import get_opposite
+from source.utilities.string_utils import string_to_int, get_opposite, print_line
 from source.utilities.file_utils import print_file
-from source.utilities.string_utils import print_line
 
 GAMES_PATH = "games"
 
