@@ -100,7 +100,7 @@ class GameEngine:
                 self.look_around()
 
             elif command == Commands.INVENTORY:
-                self.game_world.inventory.list_items()
+                self.game_world.get_inventory().list_items()
 
             elif command == Commands.EXIT:
                 self.confirm_quit()
@@ -123,7 +123,7 @@ class GameEngine:
                 print(f"\n{self.game_world.get_description()}")
 
             elif command == Commands.WHO_AM_I:
-                description = self.game_world.get_player_description()
+                description = self.game_world.get_player().get_description()
                 if description:
                     print(f"\n{description}")
                 else:
@@ -146,14 +146,14 @@ class GameEngine:
                         if isinstance(connection, Door):
                             if connection.is_locked():
                                 print("\nThe " + connection.get_display_name() +" is locked")
-                                key = self.game_world.inventory.contains(connection.get_key_id())
+                                key = self.game_world.get_inventory().contains(connection.get_key_id())
                                 if key is not None:
                                     print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                     connection.unlock(key.get_object_id())
                                     connection.set_open()
                                     if key.is_destroyed_on_use():
                                         print(f"The {key.get_name()} is destroyed in the process.")
-                                        self.game_world.inventory.remove_item(key.get_name())
+                                        self.game_world.get_inventory().remove_item(key.get_name())
 
                                     go_on = True
                                 else:
@@ -218,7 +218,7 @@ class GameEngine:
 
                         continue
 
-                    item = self.game_world.inventory.contains(item_name)
+                    item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
                         print("\n" + item.get_description())
                         continue
@@ -248,7 +248,7 @@ class GameEngine:
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
                         if item.is_moveable():
-                            self.game_world.inventory.add_item(item)
+                            self.game_world.get_inventory().add_item(item)
                             self.game_world.current_room.remove_item(item_name)
                             print(f"\nYou pick up the {item.get_display_name()}.")
                         else:
@@ -278,9 +278,9 @@ class GameEngine:
                     if "the" in commands:
                         commands.remove("the")
 
-                    item = self.game_world.inventory.contains(item_name)
+                    item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
-                        self.game_world.inventory.remove_item(item_name)
+                        self.game_world.get_inventory().remove_item(item_name)
                         self.game_world.current_room.add_item(item)
                         print("\nYou drop up the " + item.get_display_name())
                     else:
@@ -301,7 +301,7 @@ class GameEngine:
 
                     used = False
 
-                    item = self.game_world.inventory.contains(item_name)
+                    item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
                         for connection in self.game_world.current_room.connections:
                             door = connection["connection"]
@@ -311,7 +311,7 @@ class GameEngine:
                                     print(f"\nYou use the {item_name} to open {door.get_display_name()}.")
                                     if item.is_destroyed_on_use():
                                         print(f"The {item_name} is destroyed in the process.")
-                                        self.game_world.inventory.remove_item(item.get_name())
+                                        self.game_world.get_inventory().remove_item(item.get_name())
                                     used = True
                                     break
                         for container in self.game_world.current_room.items:
@@ -321,7 +321,7 @@ class GameEngine:
                                     print(f"\nYou use the {item_name} to open {container.get_name}.")
                                     if item.is_destroyed_on_use():
                                         print(f"The {item_name} is destroyed in the process.")
-                                        self.game_world.inventory.remove_item(item.get_name())
+                                        self.game_world.get_inventory().remove_item(item.get_name())
                                     used = True
                                     break
                         for character in self.game_world.current_room.characters:
@@ -331,11 +331,11 @@ class GameEngine:
                                         print((f"\nYou give the {item.get_display_name()}"
                                             f" to {character.get_display_name()}."))
 
-                                        self.game_world.inventory.remove_item(item.get_name())
+                                        self.game_world.get_inventory().remove_item(item.get_name())
 
                                         print(character.get_reward_phrase())
                                         reward: Item = character.remove_reward_item()
-                                        self.game_world.inventory.add_item(reward)
+                                        self.game_world.get_inventory().add_item(reward)
                                         print((f"{character.get_display_name()}"
                                             f" gives you the {reward.get_display_name()}."))
 
@@ -365,14 +365,14 @@ class GameEngine:
                             if item.is_locked():
                                 print("\nThe " + item_name +" is locked.")
 
-                                key = self.game_world.inventory.contains(item.get_key_id())
+                                key = self.game_world.get_inventory().contains(item.get_key_id())
                                 if key is not None:
                                     print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                     item.unlock(key.get_object_id())
                                     item.set_open()
                                     if key.is_destroyed_on_use():
                                         print(f"The {key.get_name()} is destroyed in the process.")
-                                        self.game_world.inventory.remove_item(item.get_name())
+                                        self.game_world.get_inventory().remove_item(item.get_name())
                                 else:
                                     print("You do not have the required item to open it.")
                                     item.set_open()
@@ -387,14 +387,14 @@ class GameEngine:
                         if isinstance(door, Door):
                             if door.is_locked():
                                 print("\nThe " + item_name + " is locked.")
-                                key = self.game_world.inventory.contains(door.get_key_id())
+                                key = self.game_world.get_inventory().contains(door.get_key_id())
                                 if key is not None:
                                     print("... but you have the " + key.get_display_name() + ", so you unlock it.")
                                     door.unlock(key.get_object_id())
                                     door.set_open()
                                     if key.is_destroyed_on_use():
                                         print(f"The {key.get_name()} is destroyed in the process.")
-                                        self.game_world.inventory.remove_item(item.get_name())
+                                        self.game_world.get_inventory().remove_item(item.get_name())
                                 else:
                                     print("You do not have the required item to open it.")
                             else:
@@ -424,7 +424,7 @@ class GameEngine:
                     if item is not None:
                         if isinstance(item, Container):
                             if item.is_locked():
-                                key = self.game_world.inventory.contains(item.get_key_id())
+                                key = self.game_world.get_inventory().contains(item.get_key_id())
                                 if key is not None:
                                     print(f"\nYou use the {key.get_display_name()} to unlock the {item_name}.")
                                     item.unlock(key.get_object_id())
@@ -439,7 +439,7 @@ class GameEngine:
                     if door is not None:
                         if isinstance(door, Door):
                             if door.is_locked():
-                                key = self.game_world.inventory.contains(door.get_key_id())
+                                key = self.game_world.get_inventory().contains(door.get_key_id())
                                 if key is not None:
                                     print(f"\nYou use the {key.get_display_name()} to unlock the {item_name}.")
                                     door.unlock(key.get_object_id())
@@ -470,16 +470,16 @@ class GameEngine:
                     if character is not None:
                         if character.gives_reward():
                             if not character.has_given_reward():
-                                item = self.game_world.inventory.contains(character.get_required_item())
+                                item = self.game_world.get_inventory().contains(character.get_required_item())
                                 if item is not None:
                                     print((f"\nYou give the {item.get_display_name()}"
                                             f" to {character.get_display_name()}."))
 
-                                    self.game_world.inventory.remove_item(item.get_name())
+                                    self.game_world.get_inventory().remove_item(item.get_name())
 
                                     print(character.get_reward_phrase())
                                     reward: Item = character.remove_reward_item()
-                                    self.game_world.inventory.add_item(reward)
+                                    self.game_world.get_inventory().add_item(reward)
                                     print((f"{character.get_display_name()}"
                                             f" gives you the {reward.get_display_name()}."))
                                 else:

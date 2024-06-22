@@ -55,12 +55,12 @@ def load_world(filename):
             new_world.add_goal(new_goal)
 
         if "player-description" in params:
-            new_world.set_player_description(params["player-description"])
+            new_world.get_player().set_description(params["player-description"])
 
         if "inventory" in params:
             for item in params["inventory"]:
                 new_object = Item(**item)
-                new_world.inventory.add_item(new_object)
+                new_world.get_inventory().add_item(new_object)
 
         new_world.final_setup()
 

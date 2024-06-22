@@ -3,6 +3,7 @@
 from source.game.inventory import Inventory
 from source.game.goal import Goal
 from source.entities.room import Room
+from source.game.player import Player
 from source.utilities.string_utils import print_line
 
 class GameWorld:
@@ -12,11 +13,10 @@ class GameWorld:
         self.name = name
         self.filename = filename
         self.description = description
-        self.player_description = None
         self.rooms = []
         self.goals = []
         self.current_room: Room = None
-        self.inventory = Inventory()
+        self.player = Player()
 
     def add_room(self, room):
         """ Add Room """
@@ -55,13 +55,9 @@ class GameWorld:
         """ Get the Current Room """
         return self.current_room
 
-    def get_player_description(self):
+    def get_player(self):
         """ Get the Player Description """
-        return self.player_description
-
-    def set_player_description(self, description):
-        """ Get the Player Description """
-        self.player_description = description
+        return self.player
 
     def set_current_room(self, room_id):
         """ Set the Current Room """
@@ -78,18 +74,14 @@ class GameWorld:
         self.current_room.list_items()
         self.current_room.list_characters()
 
-    def inventory_size(self):
-        """ How many items are in the inventory """
-        return self.inventory.num_items()
-
-    def inventory_contents(self):
-        """ List Inventory Contents """
-        self.inventory.list_items()
+    def get_inventory(self) -> Inventory:
+        """ Get the player's inventory """
+        return self.player.get_inventory()
 
     def examine_item(self, item_name):
         """ Examine an item """
-        if self.inventory.contains(item_name) is not None:
-            print(self.inventory.contains(item_name).get_description())
+        if self.get_inventory().contains(item_name) is not None:
+            print(self.get_inventory().contains(item_name).get_description())
         elif self.current_room.contains(item_name) is not None:
             print(self.current_room.contains(item_name).get_description())
         else:
@@ -97,8 +89,8 @@ class GameWorld:
 
     def use_item(self, item_name):
         """ Use an item in the current room / your inventory """
-        if self.inventory.contains(item_name) is not None:
-            item = self.inventory.contains(item_name)
+        if self.get_inventory().contains(item_name) is not None:
+            item = self.get_inventory().contains(item_name)
             self.current_room.use_item(item)
         else:
             print(f"You are not carrying a {item_name}.")
@@ -107,7 +99,7 @@ class GameWorld:
         """ Try to pick up an item """
         if self.current_room.contains(item_name):
             if self.current_room.contains(item_name).is_moveable():
-                self.inventory.add_item(
+                self.get_inventory().add_item(
                     self.current_room.remove_item(item_name))
                 print(f"\nYou pick up the {item_name}.")
             else:
@@ -117,8 +109,8 @@ class GameWorld:
 
     def drop(self, item_name):
         """ Try to drop an item """
-        if self.inventory.contains(item_name):
-            self.current_room.add_object(self.inventory.remove_item(item_name))
+        if self.get_inventory().contains(item_name):
+            self.current_room.add_object(self.get_inventory().remove_item(item_name))
             print(f"You drop the {item_name}.")
         else:
             print(f"You are not carrying a {item_name}.")
@@ -137,7 +129,7 @@ class GameWorld:
         for goal in self.goals:
             if not goal.is_complete():
                 if goal.get_item_id() != -1 and goal.get_room_id() != -1:
-                    if (self.inventory.contains(goal.get_item_id())
+                    if (self.get_inventory().contains(goal.get_item_id())
                         and self.current_room.get_object_id() == goal.get_room_id()):
                         goal.set_complete()
                         if goal.ends_the_game():
@@ -148,7 +140,7 @@ class GameWorld:
                         if goal.ends_the_game():
                             return goal.get_result()
                 elif goal.get_room_id() is -1:
-                    if self.inventory.contains(goal.get_item_id()):
+                    if self.get_inventory().contains(goal.get_item_id()):
                         goal.set_complete()
                         if goal.ends_the_game():
                             return goal.get_result()
