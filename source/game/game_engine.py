@@ -597,8 +597,7 @@ class GameEngine:
                 if 0 < idx <= len(games):
                     self.load_world_from_file(games[idx-1]+file_type)
                     break
-                else:
-                    print("\nInvalid Game ID - Please enter a number between 1 and "+str(len(games))+".\n")
+                print("\nInvalid Game ID - Please enter a number between 1 and "+str(len(games))+".\n")
             elif input_text=="":
                 pass
             else:
