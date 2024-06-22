@@ -54,8 +54,8 @@ def load_world(filename):
             new_goal = Goal(**goal)
             new_world.add_goal(new_goal)
 
-        if "player-description" in params:
-            new_world.get_player().set_description(params["player-description"])
+        if "player" in params and "description" in params["player"]:
+            new_world.get_player().set_description(params["player"]["description"])
 
         if "inventory" in params:
             for item in params["inventory"]:
