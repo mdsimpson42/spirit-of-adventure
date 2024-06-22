@@ -21,7 +21,7 @@ def load_world(filename):
         world_name = params["title"]
         world_description = params["description"]
 
-        new_world = GameWorld()
+        new_world = GameWorld(world_name, filename, world_description)
 
         for location in params["locations"]:
             new_room = Room(**location)
@@ -62,7 +62,6 @@ def load_world(filename):
                 new_object = Item(**item)
                 new_world.inventory.add_item(new_object)
 
-        new_world.set_text(world_name, filename, world_description)
         new_world.final_setup()
 
     return new_world

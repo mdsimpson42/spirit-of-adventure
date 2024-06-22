@@ -8,21 +8,15 @@ from source.utilities.string_utils import print_line
 class GameWorld:
     """ The Game World """
 
-    def __init__(self):
-        self.name = "No Name"
-        self.filename = ""
-        self.description = "No Description"
+    def __init__(self, name, filename, description):
+        self.name = name
+        self.filename = filename
+        self.description = description
         self.player_description = None
         self.rooms = []
         self.goals = []
         self.current_room: Room = None
         self.inventory = Inventory()
-
-    def set_text(self, name, filename, description):
-        """ Set Name and Description """
-        self.name = name
-        self.filename = filename
-        self.description = description
 
     def add_room(self, room):
         """ Add Room """
@@ -160,7 +154,3 @@ class GameWorld:
                             return goal.get_result()
 
         return "continue"
-
-    def talk_to(self, character_name):
-        """ Talk to a character """
-        self.current_room.talk_to(character_name, self.inventory)
