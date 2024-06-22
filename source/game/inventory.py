@@ -14,13 +14,19 @@ class Inventory:
 
     def list_items(self):
         """ List all items in the Inventory """
-        item : Item
-        for item in self.items:
-            print(f"- a {item.get_name()}", end="")
-            if item != self.items[len(self.items)-1]:
-                print(",")
-            else:
-                print(".")
+
+        if len(self.items) > 0:
+            print("\nYour inventory contains:")
+
+            item : Item
+            for item in self.items:
+                print(f"- a {item.get_name()}", end="")
+                if item != self.items[len(self.items)-1]:
+                    print(",")
+                else:
+                    print(".")
+        else:
+            print("\nYour inventory is empty.")
 
     def num_items(self):
         """ The number of items in the Inventory """

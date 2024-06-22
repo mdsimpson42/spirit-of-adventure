@@ -78,7 +78,7 @@ class GameWorld:
 
     def examine_current_room(self):
         """ Examine the current room """
-        print(f"You are in the {self.current_room.get_name()}.\n")
+        print(f"\nYou are in the {self.current_room.get_name()}.\n")
         print_line(self.current_room.get_description())
         self.current_room.list_connections()
         self.current_room.list_items()
@@ -131,6 +131,7 @@ class GameWorld:
 
     def list_goals(self):
         """ List all of the player's goals """
+        print("\nYour goals are:")
         goal: Goal
         for goal in self.goals:
             print(f"\n{goal.get_goal_id()} - {goal.get_display_name()}")
