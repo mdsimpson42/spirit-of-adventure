@@ -8,7 +8,7 @@ from source.entities.container import Container
 from source.entities.door import Door
 from source.entities.npc import NPC
 from source.entities.item import Item
-from source.game.commands import Commands, get_command
+from source.game.commands import Commands, get_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import string_to_int, get_opposite, print_line
 from source.utilities.file_utils import print_file
@@ -539,6 +539,8 @@ class GameEngine:
         """ Load the game world from the specified filename"""
         self.game_world = load_world(filename)
         world_name = self.game_world.get_name()
+
+        load_commands()
 
         print("")
         decorator_string = ""
