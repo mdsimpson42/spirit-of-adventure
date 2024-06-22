@@ -46,6 +46,8 @@ def get_command(input_text: str) -> Commands:
         result = Commands.COMMANDS
     elif input_text in ("restart", "reset", "start again"):
         result = Commands.RESTART
+    elif input_text in ("new game"):
+        result = Commands.NEW_GAME
     elif input_text in ("goals", "what do i do", "what do i need to do"):
         result = Commands.GOALS
     elif input_text in ("where am i", "what room am i in"):
