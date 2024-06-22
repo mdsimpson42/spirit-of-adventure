@@ -2,31 +2,31 @@
 
 from enum import Enum
 
-class Commands(int, Enum):
+class Commands(str, Enum):
     """ Player Commands """
-    INVALID          = 0
-    NONE             = 1
-    LOOK_AROUND      = 8
-    INVENTORY        = 2
-    EXIT             = 3
-    HELP             = 4
-    NEW_GAME         = 5
-    COMMANDS         = 6
-    RESTART          = 7
-    GOALS            = 9
-    LOCATION         = 10
-    ABOUT            = 11
-    WHO_AM_I         = 12
-    LIST_CONNECTIONS = 13
-    LIST_CHARACTERS  = 14
-    MOVE             = 15
-    INSPECT          = 16
-    TAKE             = 17
-    DROP             = 18
-    USE              = 19
-    OPEN             = 20
-    UNLOCK           = 21
-    TALK             = 22
+    INVALID          = "Invalid"
+    NONE             = "None"
+    LOOK_AROUND      = "Look Around"
+    INVENTORY        = "Inventory"
+    EXIT             = "Exit"
+    HELP             = "Help"
+    NEW_GAME         = "New Game"
+    COMMANDS         = "Commands"
+    RESTART          = "Restart"
+    GOALS            = "Goals"
+    LOCATION         = "Location"
+    ABOUT            = "About"
+    WHO_AM_I         = "Who am I?"
+    LIST_CONNECTIONS = "List Connections"
+    LIST_CHARACTERS  = "List Characters"
+    MOVE             = "Move"
+    INSPECT          = "Inspect"
+    TAKE             = "Take"
+    DROP             = "Drop"
+    USE              = "Use"
+    OPEN             = "Open"
+    UNLOCK           = "Unlock"
+    TALK             = "Talk"
 
 def get_command(input_text: str) -> Commands:
     """ Parse the input text and return a Command """
