@@ -17,7 +17,8 @@
                     "name": "Femur",
                     "description": "A human femur, probably belonging to the cell's previous occupant.",
                     "moveable": true,
-                    "destroyed-on-use": true
+                    "destroyed-on-use": true,
+                    "use-text": "You wedge the femur against the rusty hinge and put all your weight onto it. The femur creaks, then the hinge springs out of place and the opens with a clang."
                 },
                 {
                     "id": 2,

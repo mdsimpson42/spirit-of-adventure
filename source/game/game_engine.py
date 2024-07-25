@@ -145,10 +145,15 @@ class GameEngine:
 
                         if isinstance(connection, Door):
                             if connection.is_locked():
-                                print("\nThe " + connection.get_display_name() +" is locked")
+                                print("\nThe " + connection.get_display_name() +" is locked", end='')
                                 key = self.game_world.get_inventory().contains(connection.get_key_id())
                                 if key is not None:
-                                    print("... but you have the " + key.get_display_name() + ", so you unlock it.")
+                                    if key.get_use_text():
+                                        print("... but you have the " + key.get_display_name() + ".")
+                                        print_line(f"\n{key.get_use_text()}")
+                                    else:
+                                        print("... but you have the " + key.get_display_name() + ", so you unlock it.")
+
                                     connection.unlock(key.get_object_id())
                                     connection.set_open()
                                     if key.is_destroyed_on_use():
@@ -308,17 +313,28 @@ class GameEngine:
                             if isinstance(door, Door) and door.is_locked():
                                 if item.get_object_id() == door.get_key_id():
                                     door.unlock(door.get_key_id())
-                                    print(f"\nYou use the {item_name} to open {door.get_display_name()}.")
+
+                                    if item.get_use_text():
+                                        print_line(f"\n{item.get_use_text()}")
+                                    else:
+                                        print(f"\nYou use the {item_name} to open {door.get_display_name()}")
+
                                     if item.is_destroyed_on_use():
                                         print(f"The {item_name} is destroyed in the process.")
                                         self.game_world.get_inventory().remove_item(item.get_name())
                                     used = True
+
                                     break
                         for container in self.game_world.current_room.items:
                             if isinstance(container, Container) and container.is_locked():
                                 if item.get_object_id() == container.get_key_id():
                                     container.unlock(container.get_key_id())
-                                    print(f"\nYou use the {item_name} to open {container.get_name}.")
+
+                                    if item.get_use_text():
+                                        print_line(f"\n{item.get_use_text()}")
+                                    else:
+                                        print(f"\nYou use the {item_name} to open {container.get_name}.")
+
                                     if item.is_destroyed_on_use():
                                         print(f"The {item_name} is destroyed in the process.")
                                         self.game_world.get_inventory().remove_item(item.get_name())
@@ -426,8 +442,11 @@ class GameEngine:
                             if item.is_locked():
                                 key = self.game_world.get_inventory().contains(item.get_key_id())
                                 if key is not None:
-                                    print(f"\nYou use the {key.get_display_name()} to unlock the {item_name}.")
                                     item.unlock(key.get_object_id())
+                                    if item.get_use_text():
+                                        print_line(f"\n{item.get_use_text()}")
+                                    else:
+                                        print(f"\nYou use the {key.get_display_name()} to unlock the {item_name}.")
                                 else:
                                     print(f"\nYou do not have the required item to open the {item_name}.")
                             else:
@@ -441,8 +460,11 @@ class GameEngine:
                             if door.is_locked():
                                 key = self.game_world.get_inventory().contains(door.get_key_id())
                                 if key is not None:
-                                    print(f"\nYou use the {key.get_display_name()} to unlock the {item_name}.")
                                     door.unlock(key.get_object_id())
+                                    if item.get_use_text():
+                                        print_line(f"\n{item.get_use_text()}")
+                                    else:
+                                        print(f"\nYou use the {key.get_display_name()} to unlock the {item_name}.")
                                 else:
                                     print(f"You do not have the required item to open the {item_name}.")
                             else:
