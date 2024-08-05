@@ -2,6 +2,7 @@
 
 from source.game.inventory import Inventory
 from source.game.goal import Goal
+from source.entities.zone import Zone
 from source.entities.room import Room
 from source.game.player import Player
 from source.utilities.string_utils import print_line
@@ -13,21 +14,24 @@ class GameWorld:
         self.name = name
         self.filename = filename
         self.description = description
-        self.rooms = []
+        self.zones = []
         self.goals = []
+        self.current_zone: Zone = None
         self.current_room: Room = None
         self.player = Player()
 
-    def add_room(self, room):
-        """ Add Room """
-        self.rooms.append(room)
+    def add_zone(self, zone):
+        """ Add Zone """
+        self.zones.append(zone)
 
     def get_room(self, room_id):
         """ Get Room by ID """
-        room: Room
-        for room in self.rooms:
-            if room.get_object_id() == room_id:
-                return room
+        zone: Zone
+        for zone in self.zones:
+            room: Room
+            for room in zone.rooms:
+                if room.get_object_id() == room_id:
+                    return room
 
         return None
 
@@ -37,7 +41,8 @@ class GameWorld:
 
     def final_setup(self):
         """ Final Setup Step once world is constructed. """
-        self.current_room = self.rooms[0]
+        self.current_zone = self.zones[0]
+        self.current_room = self.current_zone.rooms[0]
 
     def get_name(self):
         """ Get World Name """
@@ -62,7 +67,7 @@ class GameWorld:
     def set_current_room(self, room_id):
         """ Set the Current Room """
         room: Room
-        for room in self.rooms:
+        for room in self.current_zone.rooms:
             if room.get_object_id() == room_id:
                 self.current_room = room
 

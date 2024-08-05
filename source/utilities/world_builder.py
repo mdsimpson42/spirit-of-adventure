@@ -5,6 +5,7 @@ import json
 from source.entities.item import Item
 from source.game.game_world import GameWorld
 from source.game.goal import Goal
+from source.entities.zone import Zone
 from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
@@ -23,9 +24,14 @@ def load_world(filename):
 
         new_world = GameWorld(world_name, filename, world_description)
 
-        for location in params["locations"]:
-            new_room = Room(**location)
-            new_world.add_room(new_room)
+        for zone in params["zones"]:
+            new_zone = Zone(**zone)
+
+            for location in zone["locations"]:
+                new_room = Room(**location)
+                new_zone.add_room(new_room)
+
+            new_world.add_zone(new_zone)
 
         for connection in params["connections"]:
             room_1 = new_world.get_room(connection["room-1"])

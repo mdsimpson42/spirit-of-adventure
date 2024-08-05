@@ -4,145 +4,152 @@
     "player": {
         "description": "You are a loyal servant of the king."
     },
-    "locations":
-    [
+    "zones": [
         {
             "id": 1,
-            "name" : "The Cell",
-            "description": "The cell is a small damp chamber, with dull brick walls and very poor lighting. The only light comes from a barred window, which is too small (and too high up) to provide a viable means of escape.",
-            "items": 
+            "name": "The Dungeon",
+            "description": "The dungeon of the king's castle.",
+            "locations":
             [
                 {
                     "id": 1,
-                    "name": "Femur",
-                    "description": "A human femur, probably belonging to the cell's previous occupant.",
-                    "moveable": true,
-                    "destroyed-on-use": true,
-                    "use-text": "You wedge the femur against the rusty hinge and put all your weight onto it. The femur creaks, then the hinge springs out of place and the opens with a clang."
-                },
-                {
-                    "id": 2,
-                    "name": "Skeleton",
-                    "description": "The remains of one of one of the cell's previous occupants. It looks like its been here for some time.",
-                    "moveable": false
-                }
-            ],
-            "characters":
-            [
-                {
-                    "id": 1,
-                    "name": "Rat",
-                    "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you.",
-                    "greeting": "Squeak"
-                }
-            ]
-        },
-        {
-            "id": 2,
-            "name" : "Corridor",
-            "description": "The main corridor of the dungeon is long and narrow, lined with barred cells like the one you escaped from.",
-            "characters":
-            [
-                {
-                    "id": 2,
-                    "name": "Shaggy Dog",
-                    "alt-names": [
-                        "dog"
-                    ],
-                    "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry.",
-                    "alt-description": "A small, grey shaggy dog is sitting at the end of the corridor. It ignores you and continues to chew the big bone.",
-                    "greeting": "Grrrrrr",
-                    "reward-phrase": "Grrrrrr",
-                    "post-reward-phrase": "Grrrrrr",
-                    "required-item": 3,
-                    "reward":
-                    {
-                        "id": 4,
-                        "name": "Keyring",
-                        "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon.",
-                        "moveable": true
-                    }
-                }
-            ]
-        },
-        {
-            "id": 3,
-            "name" : "Empty Cell",
-            "description": "This cell has obviously been empty for some time. Well, I say empty... once again, the skeletal remnants of a former occupant lies slumped against one of the damp walls.",
-            "items": 
-            [
-                {
-                    "id": 3,
-                    "name": "Big Bone",
-                    "description": "It is unclear what this bone is or where it came from, but it is intact.",
-                    "moveable": true
-                },
-                {
-                    "id": 5,
-                    "name": "Canteen",
-                    "description": "A water canteen, presumably belonging to the cell's former occupant.",
-                    "moveable": true
-                }
-            ]
-        },
-        {
-            "id": 4,
-            "name" : "Occupied Cell",
-            "description": "The occupant of this cell seems to be in better shape than the others you have encountered so far, but not by much...",
-            "characters": 
-            [
-                {
-                    "id": 3,
-                    "name": "The Keymaster",
-                    "description": "A slightly dishevelled old man, who appears to have been down here for quite some time.",
-                    "greeting": "So... thirsty...",
-                    "reward-phrase": "Ah, thank you, kind stranger. Here, take this",
-                    "post-reward-phrase": "Thanks again!",
-                    "required-item": 5,
-                    "reward":
-                    {
-                        "id": 8,
-                        "name": "Stone Key",
-                        "description": "An odd shaped piece of stone, which The Keymaster said would be useful to you.",
-                        "moveable": true
-                    }
-                }
-            ]
-        },
-        {
-            "id": 5,
-            "name" : "Staircase",
-            "description": "A damp, stone staircase winds up to a locked door. Light flickers from the sputtering torches lining the walls.",
-            "containers": 
-            [
-                {
-                    "id": 9,
-                    "name": "Loose Stone",
-                    "description": "A stone on the wall seems to be loose, but you can't seem to move it with brute force.",
-                    "locked": true,
-                    "key-id": 8,
+                    "name" : "The Cell",
+                    "description": "The cell is a small damp chamber, with dull brick walls and very poor lighting. The only light comes from a barred window, which is too small (and too high up) to provide a viable means of escape.",
                     "items": 
                     [
                         {
-                            "id": 6,
-                            "name": "Sword",
-                            "description": "An old, but still sharp, sword.",
+                            "id": 1,
+                            "name": "Femur",
+                            "description": "A human femur, probably belonging to the cell's previous occupant.",
+                            "moveable": true,
+                            "destroyed-on-use": true,
+                            "use-text": "You wedge the femur against the rusty hinge and put all your weight onto it. The femur creaks, then the hinge springs out of place and the opens with a clang."
+                        },
+                        {
+                            "id": 2,
+                            "name": "Skeleton",
+                            "description": "The remains of one of one of the cell's previous occupants. It looks like its been here for some time.",
+                            "moveable": false
+                        }
+                    ],
+                    "characters":
+                    [
+                        {
+                            "id": 1,
+                            "name": "Rat",
+                            "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you.",
+                            "greeting": "Squeak"
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "name" : "Corridor",
+                    "description": "The main corridor of the dungeon is long and narrow, lined with barred cells like the one you escaped from.",
+                    "characters":
+                    [
+                        {
+                            "id": 2,
+                            "name": "Shaggy Dog",
+                            "alt-names": [
+                                "dog"
+                            ],
+                            "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry.",
+                            "alt-description": "A small, grey shaggy dog is sitting at the end of the corridor. It ignores you and continues to chew the big bone.",
+                            "greeting": "Grrrrrr",
+                            "reward-phrase": "Grrrrrr",
+                            "post-reward-phrase": "Grrrrrr",
+                            "required-item": 3,
+                            "reward":
+                            {
+                                "id": 4,
+                                "name": "Keyring",
+                                "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon.",
+                                "moveable": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "name" : "Empty Cell",
+                    "description": "This cell has obviously been empty for some time. Well, I say empty... once again, the skeletal remnants of a former occupant lies slumped against one of the damp walls.",
+                    "items": 
+                    [
+                        {
+                            "id": 3,
+                            "name": "Big Bone",
+                            "description": "It is unclear what this bone is or where it came from, but it is intact.",
                             "moveable": true
                         },
                         {
-                            "id": 7,
-                            "name": "Large Key",
-                            "description": "The key is very large, and seems to be made of iron.",
+                            "id": 5,
+                            "name": "Canteen",
+                            "description": "A water canteen, presumably belonging to the cell's former occupant.",
                             "moveable": true
                         }
                     ]
+                },
+                {
+                    "id": 4,
+                    "name" : "Occupied Cell",
+                    "description": "The occupant of this cell seems to be in better shape than the others you have encountered so far, but not by much...",
+                    "characters": 
+                    [
+                        {
+                            "id": 3,
+                            "name": "The Keymaster",
+                            "description": "A slightly dishevelled old man, who appears to have been down here for quite some time.",
+                            "greeting": "So... thirsty...",
+                            "reward-phrase": "Ah, thank you, kind stranger. Here, take this",
+                            "post-reward-phrase": "Thanks again!",
+                            "required-item": 5,
+                            "reward":
+                            {
+                                "id": 8,
+                                "name": "Stone Key",
+                                "description": "An odd shaped piece of stone, which The Keymaster said would be useful to you.",
+                                "moveable": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "name" : "Staircase",
+                    "description": "A damp, stone staircase winds up to a locked door. Light flickers from the sputtering torches lining the walls.",
+                    "containers": 
+                    [
+                        {
+                            "id": 9,
+                            "name": "Loose Stone",
+                            "description": "A stone on the wall seems to be loose, but you can't seem to move it with brute force.",
+                            "locked": true,
+                            "key-id": 8,
+                            "items": 
+                            [
+                                {
+                                    "id": 6,
+                                    "name": "Sword",
+                                    "description": "An old, but still sharp, sword.",
+                                    "moveable": true
+                                },
+                                {
+                                    "id": 7,
+                                    "name": "Large Key",
+                                    "description": "The key is very large, and seems to be made of iron.",
+                                    "moveable": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "name" : "Entrance",
+                    "description": "This is the entrance to this wing of the dungeon. Beyond you can hear the footsteps of guards in the corridor outside."
                 }
             ]
-        },
-        {
-            "id": 6,
-            "name" : "Entrance",
-            "description": "This is the entrance to this wing of the dungeon. Beyond you can hear the footsteps of guards in the corridor outside."
         }
     ],
     "connections":
