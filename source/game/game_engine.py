@@ -145,7 +145,7 @@ class GameEngine:
 
                         if isinstance(connection, Door):
                             if connection.is_locked():
-                                print("\nThe " + connection.get_display_name() +" is locked", end='')
+                                print("\nThe " + connection.get_display_name() +" is locked. ", end='')
                                 key = self.game_world.get_inventory().contains(connection.get_key_id())
                                 if key is not None:
                                     if key.get_use_text():
@@ -379,7 +379,7 @@ class GameEngine:
                     if item is not None:
                         if isinstance(item, Container):
                             if item.is_locked():
-                                print("\nThe " + item_name +" is locked.")
+                                print("\nThe " + item_name +" is locked. ")
 
                                 key = self.game_world.get_inventory().contains(item.get_key_id())
                                 if key is not None:
@@ -402,7 +402,7 @@ class GameEngine:
                     if door is not None:
                         if isinstance(door, Door):
                             if door.is_locked():
-                                print("\nThe " + item_name + " is locked.")
+                                print("\nThe " + item_name + " is locked. ")
                                 key = self.game_world.get_inventory().contains(door.get_key_id())
                                 if key is not None:
                                     print("... but you have the " + key.get_display_name() + ", so you unlock it.")
