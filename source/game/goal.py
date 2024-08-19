@@ -45,7 +45,7 @@ class Goal(Object):
         else:
             status = "Goal Achieved"
 
-        print_line(f"\n>>> {status}: {self.completed_text}")
+        print_line(f"\n>>> {status}: {self.completed_text}\n")
         self.complete = True
 
     def ends_the_game(self):

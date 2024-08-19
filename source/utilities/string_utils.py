@@ -1,6 +1,6 @@
 """ Useful methods for manipulating strings """
 
-MAX_CHARS_PER_LINE = 80
+MAX_CHARS_PER_LINE = 70
 
 def string_to_int(text):
     """ Test if a string can be converted to an int """
@@ -35,7 +35,7 @@ def print_line(text):
     num_chars = len(text)
 
     if num_chars <= MAX_CHARS_PER_LINE:
-        print(text)
+        print(text, end='')
     else:
         text_str = text
         string_end = False
@@ -55,13 +55,16 @@ def print_line(text):
 
                 if end_index == 0:
                     string_end = True
-                    print(text)
+                    print(text_str)
 
                 end_index += 1
                 substring_length += 1
 
             substring = text_str[start_index:start_index+substring_length]
 
-            print(substring)
+            if string_end:
+                print(substring, end='')
+            else:
+                print(substring)
 
             start_index = end_index
