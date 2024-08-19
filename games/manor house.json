@@ -9,106 +9,113 @@
             "moveable": true
         }
     ],
-    "locations":
-    [
+    "zones": [
         {
             "id": 1,
-            "name" : "Manor Gardens",
-            "description": "You are outside of a large manor house. It looks a bit dilapidated"
-        },
-        {
-            "id": 2,
-            "name" : "Corridor (South)",
-            "description": "You are at the south end of a long corridor"
-        },
-        {
-            "id": 3,
-            "name" : "Games Room",
-            "description": "An old games room, which smells of must and mould",
-            "items": 
-                [
-                    {
-                        "id": 1,
-                        "name": "Pool Cue",
-                        "description": "An old pool queue",
-                        "moveable": true
-                    },
-                    {
-                        "id": 2,
-                        "name": "Pool Table",
-                        "description": "An old pool table",
-                        "moveable": false
-                    },
-                    {
-                        "id": 3,
-                        "name": "silver key",
-                        "description": "A silver key with a Fleur-de-lis on the handle",
-                        "moveable": true
-                    }
-                ]
-        },
-        {
-            "id": 4,
-            "name" : "Library",
-            "description": "You in the library. It smells of mouldy old books",
-            "containers": 
-                [
-                    {
-                        "id": 1,
-                        "name": "Large Chest",
-                        "description": "A large, locked chest. A Fleur-de-lis is engraved upon the lock",
-                        "locked": true,
-                        "key-id": 3,
-                        "moveable": false,
-                        "items": 
-                            [
-                                {
-                                    "id": 17,
-                                    "name": "Contract",
-                                    "description": "The Butler's contact with his Master",
-                                    "moveable": true
-                                }
-                            ]
-                    }
-                ],
-            "characters":
-                [
-                    {
-                        "id": 1,
-                        "name": "Rat",
-                        "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
-                        "greeting": "Squeak"
-                    }
-                ]
-        },
-        {
-            "id": 5,
-            "name" : "Corridor (North)",
-            "description": "You are at the north end of a long corridor",
-            "characters": 
-                [
-                    {
-                        "id": 2,
-                        "name": "Butler",
-                        "description": "A fussy looking man who really doesn't look like he wants to be here.",
-                        "greeting": "Hello there",
-                        "reward-phrase": "You found the thing, here, have this",
-                        "post-reward-phrase": "Thanks for your help",
-                        "required-item": 17,
-                        "reward":
+            "name": "The Manor House",
+            "description": "An abandoned manor house.",
+            "locations":
+            [
+                {
+                    "id": 1,
+                    "name" : "Manor Gardens",
+                    "description": "You are outside of a large manor house. It looks a bit dilapidated"
+                },
+                {
+                    "id": 2,
+                    "name" : "Corridor (South)",
+                    "description": "You are at the south end of a long corridor"
+                },
+                {
+                    "id": 3,
+                    "name" : "Games Room",
+                    "description": "An old games room, which smells of must and mould",
+                    "items": 
+                        [
                             {
-                                "id": 18,
-                                "name": "Study Key",
-                                "description": "A golden key.",
+                                "id": 1,
+                                "name": "Pool Cue",
+                                "description": "An old pool queue",
+                                "moveable": true
+                            },
+                            {
+                                "id": 2,
+                                "name": "Pool Table",
+                                "description": "An old pool table",
+                                "moveable": false
+                            },
+                            {
+                                "id": 3,
+                                "name": "silver key",
+                                "description": "A silver key with a Fleur-de-lis on the handle",
                                 "moveable": true
                             }
-                    }
-                ]
-        },
-        {
-            "id": 6,
-            "name" : "The Study",
-            "description": "You are in the master's study"
+                        ]
+                },
+                {
+                    "id": 4,
+                    "name" : "Library",
+                    "description": "You in the library. It smells of mouldy old books",
+                    "containers": 
+                        [
+                            {
+                                "id": 1,
+                                "name": "Large Chest",
+                                "description": "A large, locked chest. A Fleur-de-lis is engraved upon the lock",
+                                "locked": true,
+                                "key-id": 3,
+                                "moveable": false,
+                                "items": 
+                                    [
+                                        {
+                                            "id": 17,
+                                            "name": "Contract",
+                                            "description": "The Butler's contact with his Master",
+                                            "moveable": true
+                                        }
+                                    ]
+                            }
+                        ],
+                    "characters":
+                        [
+                            {
+                                "id": 1,
+                                "name": "Rat",
+                                "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
+                                "greeting": "Squeak"
+                            }
+                        ]
+                },
+                {
+                    "id": 5,
+                    "name" : "Corridor (North)",
+                    "description": "You are at the north end of a long corridor",
+                    "characters": 
+                        [
+                            {
+                                "id": 2,
+                                "name": "Butler",
+                                "description": "A fussy looking man who really doesn't look like he wants to be here.",
+                                "greeting": "Hello there",
+                                "reward-phrase": "You found the thing, here, have this",
+                                "post-reward-phrase": "Thanks for your help",
+                                "required-item": 17,
+                                "reward":
+                                    {
+                                        "id": 18,
+                                        "name": "Study Key",
+                                        "description": "A golden key.",
+                                        "moveable": true
+                                    }
+                            }
+                        ]
+                },
+                {
+                    "id": 6,
+                    "name" : "The Study",
+                    "description": "You are in the master's study"
+                }
+            ]
         }
     ],
     "connections":
