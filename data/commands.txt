@@ -23,7 +23,7 @@ Item Commands:
 	
 Character Commands:
 
-   "talk"/"talk to"	      - interact with .. (i.e. "talk bob")
+   "talk"/"talk to"       - interact with .. (i.e. "talk bob")
 	
 Application Commands:
 
