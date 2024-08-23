@@ -70,10 +70,10 @@ class GameEngine:
             if key.get_use_text():
                 print_line(f"\n{key.get_use_text()}\n\n")
             else:
-                print(f"\nYou use the {key.get_name()} to open {lockable.get_display_name()}")
+                print(f"\nYou use the {key.get_display_name()} to open {lockable.get_display_name()}")
 
             if key.is_destroyed_on_use():
-                print(f"The {key.get_name()} is destroyed in the process.")
+                print(f"The {key.get_display_name()} is destroyed in the process.")
                 self.game_world.get_inventory().remove_item(key.get_name())
 
             return True
@@ -493,7 +493,7 @@ class GameEngine:
                                     self.game_world.get_inventory().add_item(reward)
                                     print((f"{character.get_display_name()}"
                                             f" gives you the {reward.get_display_name()}."))
-                                    
+
                                     if character.does_disappear():
                                         self.game_world.get_current_room().remove_character(character.get_name())
                                         print(f"The {character.get_display_name()} leaves.")
