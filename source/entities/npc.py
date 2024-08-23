@@ -38,6 +38,10 @@ class NPC(Object):
             self.reward_item = None
             self.has_reward = False
 
+        self.disappears = False
+        if "disappears" in params:
+            self.disappears = True
+
     def get_greeting(self):
         """ The phrase spoken when you interact with them without the required item """
         return f"\n\"{self.greeting},\" says {self.display_name}."
@@ -79,3 +83,7 @@ class NPC(Object):
         if (self.gives_reward() and self.has_given_reward() and self.alt_description):
             return self.alt_description
         return self.description
+
+    def does_disappear(self):
+        """ Check if the character should disappear after giving you a reward. """
+        return self.disappears

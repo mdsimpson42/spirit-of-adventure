@@ -89,10 +89,21 @@ class Room(Object):
 
         return None
 
+    def remove_character(self, character_name):
+        """ Remove a character from the room """
+        character: NPC
+        for character in self.characters:
+            if character.get_name() == character_name:
+                self.characters.remove(character)
+                return character
+
+        return None
+
     def list_items(self):
         """ List the items in the room """
         if len(self.items) != 0:
             print("The room contains:")
+            item: Object
             for item in self.items:
                 if item != self.items[len(self.items)-1]:
                     print(f"- a {item.get_display_name()},")

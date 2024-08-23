@@ -378,6 +378,10 @@ class GameEngine:
                                         print((f"{character.get_display_name()}"
                                             f" gives you the {reward.get_display_name()}."))
 
+                                        if character.does_disappear():
+                                            self.game_world.get_current_room().remove_character(character.get_name())
+                                            print(f"The {character.get_display_name()} leaves.")
+
                                         used = True
                                         break
                         if not used:
@@ -489,6 +493,10 @@ class GameEngine:
                                     self.game_world.get_inventory().add_item(reward)
                                     print((f"{character.get_display_name()}"
                                             f" gives you the {reward.get_display_name()}."))
+                                    
+                                    if character.does_disappear():
+                                        self.game_world.get_current_room().remove_character(character.get_name())
+                                        print(f"The {character.get_display_name()} leaves.")
                                 else:
                                     print(character.get_greeting())
                             else:

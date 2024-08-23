@@ -104,6 +104,7 @@
                             "reward-phrase": "Ah, thank you, kind stranger. Here, take this",
                             "post-reward-phrase": "Thanks again!",
                             "required-item": 5,
+                            "disappears": true,
                             "reward":
                             {
                                 "id": 8,
