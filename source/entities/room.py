@@ -68,7 +68,7 @@ class Room(Object):
         """ Check if the room contains an item """
         item: Item
         for item in self.items:
-            if item.get_name() == item_name:
+            if item_name in item.get_alt_names():
                 return item
 
             if isinstance(item, Container) and item.is_open():

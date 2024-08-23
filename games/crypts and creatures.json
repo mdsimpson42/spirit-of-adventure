@@ -79,6 +79,7 @@
                         {
                             "id": 3,
                             "name": "Big Bone",
+                            "alt-names": [ "bone" ],
                             "description": "It is unclear what this bone is or where it came from, but it is intact.",
                             "moveable": true
                         },
