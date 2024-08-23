@@ -212,6 +212,8 @@ class GameEngine:
                     commands.remove("the")
                 if "at" in commands:
                     commands.remove("at")
+                if "to" in commands:
+                    commands.remove("to")
 
                 if len(commands) > 1:
                     item_name = commands[1]
@@ -247,6 +249,14 @@ class GameEngine:
 
                         continue
 
+                    direction = commands[1]
+                    connection: Connection
+                    connection = self.game_world.get_current_room().get_connection(direction)
+                    if connection is not None:
+                        print(f"\nTo the {connection.get_direction()} is the {connection.get_display_name()}.")
+                        print(connection.get_description())
+                        continue
+
                     item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
                         print("\n" + item.get_description())
@@ -255,6 +265,16 @@ class GameEngine:
                     character = self.game_world.current_room.contains_character(item_name)
                     if character is not None:
                         print_line("\n" + character.get_description() + "\n")
+                        continue
+
+                    if direction in ["north", "south", "east", "west"]:
+                        print(f"\nThere is nothing of note to the {direction}.")
+                        continue
+                    if direction == "up":
+                        print("\nThere is nothing of note above you.")
+                        continue
+                    if direction == "down":
+                        print("\nThere is nothing of note on the floor.")
                         continue
 
                     print("\nThere is no " + item_name + " nearby.")
