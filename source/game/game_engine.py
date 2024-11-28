@@ -158,7 +158,11 @@ class GameEngine:
                 self.game_world.list_goals()
 
             elif command == Commands.LOCATION:
-                print_line(f"\nYou are in the {self.game_world.current_room.get_name()}.\n")
+                room_name = self.game_world.current_room.get_name()
+                zone_name = self.game_world.current_zone.get_description()
+                first_char = zone_name[0].lower()
+                zone_name = first_char + zone_name[1:len(zone_name)]
+                print_line(f"\nYou are in the {room_name}, in {zone_name}.\n")
 
             elif command == Commands.ABOUT:
                 print(f"\n{self.game_world.get_description()}")
