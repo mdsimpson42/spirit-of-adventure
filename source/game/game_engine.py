@@ -200,7 +200,7 @@ class GameEngine:
                             self.game_world.get_current_room().enter_from(enter_direction)
 
                             door_name = connection.get_display_name()
-                            print(f"\nYou move {direction} through the {door_name}, into the {destination}.")
+                            print(f"You move {direction} through the {door_name}, into the {destination}.")
 
                     else:
                         print("\nYou cannot go " + direction)
