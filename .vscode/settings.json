@@ -3,5 +3,13 @@
         "Fleur",
         "Grrrrrr",
         "Keymaster"
+    ],
+    "json.schemas": [
+        {
+            "fileMatch": [
+                "games/*.json"
+            ],
+            "url": "./docs/game-world.schema.json"
+        }
     ]
 }
