@@ -4,6 +4,7 @@ from typing import Any
 
 from source.entities.object import Object
 
+
 class Connection(Object):
     """ A Connection Between Two Rooms (i.e. a Door). """
 

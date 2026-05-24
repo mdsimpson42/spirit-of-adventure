@@ -5,6 +5,7 @@ from typing import Any
 from source.entities.object import Object
 from source.utilities.string_utils import print_line
 
+
 class Goal(Object):
     """ A Goal that the player must achieve. """
 
@@ -75,7 +76,7 @@ class Goal(Object):
         self.completed_text = completed_text
 
     def set_result(self, result: str) -> None:
-        """ Set goal result behavior. """
+        """ Set goal result behaviour. """
         self.result = result
 
     def set_room_id(self, room_id: int) -> None:

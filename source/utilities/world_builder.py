@@ -11,6 +11,7 @@ from source.entities.connection import Connection
 from source.entities.door import Door
 from source.utilities.string_utils import get_opposite
 
+
 def load_world(filename: str) -> GameWorld:
     """ Load World from filename"""
 

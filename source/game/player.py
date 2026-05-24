@@ -2,6 +2,7 @@
 
 from source.game.inventory import Inventory
 
+
 class Player:
     """ The player character """
 

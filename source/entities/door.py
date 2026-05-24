@@ -5,6 +5,7 @@ from typing import Any
 from source.entities.connection import Connection
 from source.entities.lockable import Lockable
 
+
 class Door(Connection, Lockable):
     """ A Door between two rooms """
 

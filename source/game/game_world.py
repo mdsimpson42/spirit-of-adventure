@@ -7,6 +7,7 @@ from source.entities.room import Room
 from source.game.player import Player
 from source.utilities.string_utils import print_line
 
+
 class GameWorld:
     """ The Game World """
 
@@ -154,7 +155,7 @@ class GameWorld:
         if item is not None:
             if item.is_moveable():
                 removed_item = self.current_room.remove_item(item_name)
-                if removed_item is not None:    
+                if removed_item is not None:
                     self.get_inventory().add_item(removed_item)
                 print(f"\nYou pick up the {item_name}.")
             else:
@@ -186,8 +187,10 @@ class GameWorld:
         for goal in self.goals:
             if not goal.is_complete():
                 if goal.get_item_id() != -1 and goal.get_room_id() != -1:
-                    if (self.get_inventory().contains(goal.get_item_id())
-                        and self.current_room.get_object_id() == goal.get_room_id()):
+                    if (
+                        self.get_inventory().contains(goal.get_item_id())
+                        and self.current_room.get_object_id() == goal.get_room_id()
+                    ):
                         goal.set_complete()
                         if goal.ends_the_game():
                             return goal.get_result()
@@ -196,7 +199,7 @@ class GameWorld:
                         goal.set_complete()
                         if goal.ends_the_game():
                             return goal.get_result()
-                elif goal.get_room_id() is -1:
+                elif goal.get_room_id() == -1:
                     if self.get_inventory().contains(goal.get_item_id()):
                         goal.set_complete()
                         if goal.ends_the_game():

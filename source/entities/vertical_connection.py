@@ -4,6 +4,7 @@ from typing import Any
 
 from source.entities.connection import Connection
 
+
 class VerticalConnection(Connection):
     """ A vertical connection (up/down) """
 

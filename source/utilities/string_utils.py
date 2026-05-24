@@ -2,6 +2,7 @@
 
 MAX_CHARS_PER_LINE = 70
 
+
 def string_to_int(text: str) -> bool:
     """ Test if a string can be converted to an int """
     try:
@@ -9,6 +10,7 @@ def string_to_int(text: str) -> bool:
         return True
     except ValueError:
         return False
+
 
 def get_opposite(direction: str) -> str | None:
     """ Get the opposite of a direction """
@@ -27,6 +29,7 @@ def get_opposite(direction: str) -> str | None:
         result = "up"
 
     return result
+
 
 def print_line(text: str) -> None:
     """ Print text strings to screen and wrap at a

@@ -17,6 +17,7 @@ from source.utilities.file_utils import print_file
 
 GAMES_PATH = "games"
 
+
 class GameEngine:
     """ The Game Engine """
     def __init__(self) -> None:
@@ -96,7 +97,7 @@ class GameEngine:
 
     def unlock(self, lockable: Lockable) -> bool:
         """ Attempt to unlock the lockable item """
-        print("\nThe " + lockable.get_display_name() +" is locked.", end='')
+        print("\nThe " + lockable.get_display_name() + " is locked.", end='')
         key = self.game_world.get_inventory().contains(lockable.get_key_id())
         if key is not None:
             if key.get_use_text():
@@ -238,7 +239,7 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
                     item = self.game_world.current_room.contains_item(item_name)
@@ -313,7 +314,7 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
                     item = self.game_world.current_room.contains_item(item_name)
@@ -344,7 +345,7 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
                     if "the" in commands:
@@ -354,7 +355,7 @@ class GameEngine:
                     if item is not None:
                         self.game_world.get_inventory().remove_item(item_name)
                         self.game_world.current_room.add_item(item)
-                        print("\nYou drop up the " + item.get_display_name())
+                        print("\nYou drop the " + item.get_display_name())
                     else:
                         print("\nThere is no " + item_name + " in your inventory.")
                 else:
@@ -368,7 +369,7 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
                     used = False
@@ -391,8 +392,9 @@ class GameEngine:
                             if character.gives_reward():
                                 if item.get_object_id() == character.get_required_item():
                                     if not character.has_given_reward():
-                                        print((f"\nYou give the {item.get_display_name()}"
-                                            f" to {character.get_display_name()}."))
+                                        item_name = item.get_display_name()
+                                        character_name = character.get_display_name()
+                                        print((f"\nYou give the {item_name} to {character_name}."))
 
                                         self.game_world.get_inventory().remove_item(item.get_name())
 
@@ -400,12 +402,11 @@ class GameEngine:
                                         reward_item: Item | None = character.remove_reward_item()
                                         if reward_item is not None:
                                             self.game_world.get_inventory().add_item(reward_item)
-                                            print((f"{character.get_display_name()}"
-                                                f" gives you the {reward_item.get_display_name()}."))
+                                            print((f"{character_name} gives you the {reward_item.get_display_name()}."))
 
                                         if character.does_disappear():
                                             self.game_world.get_current_room().remove_character(character.get_name())
-                                            print(f"The {character.get_display_name()} leaves.")
+                                            print(f"The {character_name} leaves.")
 
                                         used = True
                                         break
@@ -424,7 +425,7 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
                     item = self.game_world.current_room.contains_item(item_name)
@@ -467,7 +468,7 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
                     item = self.game_world.current_room.contains_item(item_name)
@@ -503,10 +504,10 @@ class GameEngine:
                     item_name = commands[1]
 
                     if len(commands) > 2:
-                        for i in range (2, len(commands)):
+                        for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
-                    character: NPC| None
+                    character: NPC | None
                     character = self.game_world.current_room.contains_character(item_name)
                     if character is not None:
                         if character.gives_reward():
@@ -515,8 +516,7 @@ class GameEngine:
                                 if required_item_id is not None:
                                     item = self.game_world.get_inventory().contains(required_item_id)
                                     if item is not None:
-                                        print((f"\nYou give the {item.get_display_name()}"
-                                                f" to {character.get_display_name()}."))
+                                        print((f"\nYou give the {item_name} to {character_name}."))
 
                                         self.game_world.get_inventory().remove_item(item.get_name())
 
@@ -524,12 +524,11 @@ class GameEngine:
                                         reward = character.remove_reward_item()
                                         if reward is not None:
                                             self.game_world.get_inventory().add_item(reward)
-                                            print((f"{character.get_display_name()}"
-                                                f" gives you the {reward.get_display_name()}."))
+                                            print((f"{character_name} gives you the {reward.get_display_name()}."))
 
                                         if character.does_disappear():
                                             self.game_world.get_current_room().remove_character(character.get_name())
-                                            print(f"The {character.get_display_name()} leaves.")
+                                            print(f"The {character_name} leaves.")
                                 else:
                                     print(character.get_greeting())
                             else:
@@ -592,7 +591,7 @@ class GameEngine:
         print("")
         decorator_string = ""
         for _ in range(0, len(world_name) + 18):
-            decorator_string+="~"
+            decorator_string += "~"
 
         print(decorator_string)
         print("\n   Welcome to " + world_name + "\n")
@@ -647,7 +646,7 @@ class GameEngine:
                     self.load_world_from_file(games[idx-1]+file_type)
                     break
                 print("\nInvalid Game ID - Please enter a number between 1 and "+str(len(games))+".\n")
-            elif input_text=="":
+            elif input_text == "":
                 pass
             else:
                 found: bool = False

@@ -4,6 +4,7 @@ from typing import Any
 
 from source.entities.openable import Openable
 
+
 class Lockable(Openable):
     """ A Lockable Object """
 

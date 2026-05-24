@@ -5,6 +5,7 @@ from typing import Any
 from source.entities.object import Object
 from source.entities.item import Item
 
+
 class NPC(Object):
     """ A non-player character that the player can interact with. """
 
@@ -127,5 +128,5 @@ class NPC(Object):
         self.has_reward = has_reward
 
     def set_disappears(self, disappears: bool) -> None:
-        """ Set disappear behavior. """
+        """ Set disappear behaviour. """
         self.disappears = disappears

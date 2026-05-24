@@ -4,6 +4,7 @@ from typing import Any
 
 from source.entities.object import Object
 
+
 class Item(Object):
     """ An Item """
 

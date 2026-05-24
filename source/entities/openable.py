@@ -4,6 +4,7 @@ from typing import Any
 
 from source.entities.object import Object
 
+
 class Openable(Object):
     """ A class to represent an object that can be opened, such as a Container or Door. """
 

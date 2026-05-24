@@ -5,6 +5,7 @@ from typing import Any
 from source.entities.object import Object
 from source.entities.room import Room
 
+
 class Zone(Object):
     """ A subset of the game world, containing multiple locations/rooms """
 

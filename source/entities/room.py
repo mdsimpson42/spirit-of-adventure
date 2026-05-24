@@ -16,6 +16,7 @@ class RoomConnection(TypedDict):
     direction: str
     connection: Connection
 
+
 class Room(Object):
     """ A room/location in the game world """
 
@@ -42,7 +43,7 @@ class Room(Object):
 
     def add_connection(self, direction: str, connection: Connection) -> None:
         """ Add Connection """
-        self.connections.append({ "direction": direction, "connection": connection })
+        self.connections.append({"direction": direction, "connection": connection})
 
     def list_connections(self) -> None:
         """ List all connections leading from the room """
@@ -50,7 +51,7 @@ class Room(Object):
         for connection in self.connections:
             direction = connection["direction"]
             room_name = connection["connection"].get_display_name()
-            print (f"- To the {direction} is the {room_name}.")
+            print(f"- To the {direction} is the {room_name}.")
         print("")
 
     def get_connection(self, direction: str) -> Connection | None:

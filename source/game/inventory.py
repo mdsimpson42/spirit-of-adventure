@@ -2,6 +2,7 @@
 
 from source.entities.item import Item
 
+
 class Inventory:
     """ The Player's Inventory """
 
@@ -18,7 +19,7 @@ class Inventory:
         if len(self.items) > 0:
             print("\nYour inventory contains:")
 
-            item : Item
+            item: Item
             for item in self.items:
                 print(f"- a {item.get_name()}", end="")
                 if item != self.items[len(self.items)-1]:
@@ -35,12 +36,12 @@ class Inventory:
     def contains(self, search_object: str | int) -> Item | None:
         """ Check if the Inventory contains an Item """
         if isinstance(search_object, str):
-            item : Item
+            item: Item
             for item in self.items:
                 if item.get_name() == search_object:
                     return item
         elif isinstance(search_object, int):
-            item : Item
+            item: Item
             for item in self.items:
                 if item.get_object_id() == search_object:
                     return item

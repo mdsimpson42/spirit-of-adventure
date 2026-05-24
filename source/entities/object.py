@@ -2,6 +2,7 @@
 
 from typing import Any
 
+
 class Object:
     """ The base class for all entities """
 

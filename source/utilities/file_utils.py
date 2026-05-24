@@ -2,6 +2,7 @@
 
 from source.utilities.string_utils import print_line
 
+
 def print_file(filename: str) -> None:
     """ Load a file and print it to the screen"""
     print("")
