@@ -4,11 +4,11 @@ import sys
 
 from source.game.game_engine import GameEngine
 
-def main():
+def main() -> None:
     """ Main Method - Run the Game """
 
     if len(sys.argv) > 1:
-        print ('Argument List:', str(sys.argv))
+        print('Argument List:', str(sys.argv))
         filename = sys.argv[1]
     else:
         filename = None

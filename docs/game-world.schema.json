@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spirit-of-adventure.local/schema/game-world.schema.json",
+  "title": "Spirit of Adventure - Game World",
+  "type": "object",
+  "required": ["title", "description", "zones", "connections", "goals"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "zones": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/zone" }
+    },
+    "connections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/connection" }
+    },
+    "goals": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/goal" }
+    }
+  },
+  "$defs": {
+    "baseObject": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "alt-names": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "item": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "moveable": { "type": "boolean" },
+            "destroyed-on-use": { "type": "boolean" },
+            "use-text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "container": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "required": ["items"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "items": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/item" }
+            },
+            "moveable": { "type": "boolean" },
+            "open": { "type": "boolean" },
+            "locked": { "type": "boolean" },
+            "key-id": { "type": "integer" }
+          }
+        }
+      ]
+    },
+    "npc": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "required": ["greeting"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "greeting": { "type": "string", "minLength": 1 },
+            "reward-phrase": { "type": "string" },
+            "post-reward-phrase": { "type": "string" },
+            "required-item": { "type": "integer" },
+            "alt-description": { "type": "string" },
+            "disappears": { "type": "boolean" },
+            "reward": { "$ref": "#/$defs/item" }
+          }
+        }
+      ]
+    },
+    "room": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "items": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/item" }
+            },
+            "containers": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/container" }
+            },
+            "characters": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/npc" }
+            }
+          }
+        }
+      ]
+    },
+    "zone": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "required": ["locations"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "locations": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/room" }
+            }
+          }
+        }
+      ]
+    },
+    "connection": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "required": ["room-1", "room-2", "direction"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "room-1": { "type": "integer" },
+            "room-2": { "type": "integer" },
+            "direction": {
+              "type": "string",
+              "enum": ["north", "south", "east", "west", "up", "down"]
+            },
+            "open": { "type": "boolean" },
+            "locked": { "type": "boolean" },
+            "key-id": { "type": "integer" },
+            "no-door": { "type": "boolean" },
+            "no_door": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "goal": {
+      "allOf": [
+        { "$ref": "#/$defs/baseObject" },
+        {
+          "type": "object",
+          "required": ["completed-text"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "integer" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "alt-names": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "completed-text": { "type": "string", "minLength": 1 },
+            "room-id": { "type": "integer" },
+            "item-id": { "type": "integer" },
+            "result": { "type": "string", "enum": ["continue", "win", "fail"] }
+          },
+          "anyOf": [
+            { "required": ["room-id"] },
+            { "required": ["item-id"] }
+          ]
+        }
+      ]
+    }
+  }
+}

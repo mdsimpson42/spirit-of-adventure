@@ -3,5 +3,19 @@
         "Fleur",
         "Grrrrrr",
         "Keymaster"
+    ],
+    "flake8.args": [
+        "--config=${workspaceFolder}/.vscode/.flake8"
+    ],
+    "pylint.args": [
+        "--rcfile=${workspaceFolder}/.vscode/.pylintrc"
+    ],
+    "json.schemas": [
+        {
+            "fileMatch": [
+                "games/*.json"
+            ],
+            "url": "./docs/game-world.schema.json"
+        }
     ]
 }

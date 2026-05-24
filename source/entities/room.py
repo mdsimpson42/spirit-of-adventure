@@ -1,20 +1,30 @@
 """ A location within the game """
 
+from typing import Any, TypedDict
+
 from source.entities.object import Object
 from source.entities.item import Item
 from source.entities.npc import NPC
 from source.entities.connection import Connection
 from source.entities.door import Door
+from source.entities.lockable import Lockable
 from source.entities.container import Container
+
+
+class RoomConnection(TypedDict):
+    """ A connection leading from a room to another room """
+    direction: str
+    connection: Connection
+
 
 class Room(Object):
     """ A room/location in the game world """
 
-    def __init__(self, **params):
+    def __init__(self, **params: Any) -> None:
         super().__init__(**params)
-        self.items = []
-        self.characters = []
-        self.connections  = []
+        self.items: list[Item] = []
+        self.characters: list[NPC] = []
+        self.connections: list[RoomConnection] = []
 
         if "items" in params:
             for item in params["items"]:
@@ -31,20 +41,20 @@ class Room(Object):
                 new_character = NPC(**character)
                 self.characters.append(new_character)
 
-    def add_connection(self, direction: str, connection: Connection):
+    def add_connection(self, direction: str, connection: Connection) -> None:
         """ Add Connection """
-        self.connections.append({ "direction": direction, "connection": connection })
+        self.connections.append({"direction": direction, "connection": connection})
 
-    def list_connections(self):
+    def list_connections(self) -> None:
         """ List all connections leading from the room """
         print("")
         for connection in self.connections:
             direction = connection["direction"]
             room_name = connection["connection"].get_display_name()
-            print (f"- To the {direction} is the {room_name}.")
+            print(f"- To the {direction} is the {room_name}.")
         print("")
 
-    def get_connection(self, direction):
+    def get_connection(self, direction: str) -> Connection | None:
         """ Get connection  """
         for connection in self.connections:
             if connection["direction"] == direction:
@@ -52,7 +62,7 @@ class Room(Object):
 
         return None
 
-    def get_connection_by_name(self, name):
+    def get_connection_by_name(self, name: str) -> Connection | None:
         """ Get connection  """
         for connection in self.connections:
             if connection["connection"].get_name() == name:
@@ -60,11 +70,11 @@ class Room(Object):
 
         return None
 
-    def add_item(self, new_item: Item):
+    def add_item(self, new_item: Item) -> None:
         """ Add an Item to the room """
         self.items.append(new_item)
 
-    def contains_item(self, item_name):
+    def contains_item(self, item_name: str) -> Item | None:
         """ Check if the room contains an item """
         item: Item
         for item in self.items:
@@ -76,7 +86,7 @@ class Room(Object):
 
         return None
 
-    def remove_item(self, item_name):
+    def remove_item(self, item_name: str) -> Item | None:
         """ Remove an item from the room """
         item: Item
         for item in self.items:
@@ -89,7 +99,7 @@ class Room(Object):
 
         return None
 
-    def remove_character(self, character_name):
+    def remove_character(self, character_name: str) -> NPC | None:
         """ Remove a character from the room """
         character: NPC
         for character in self.characters:
@@ -99,7 +109,7 @@ class Room(Object):
 
         return None
 
-    def list_items(self):
+    def list_items(self) -> None:
         """ List the items in the room """
         if len(self.items) != 0:
             print("The room contains:")
@@ -113,11 +123,11 @@ class Room(Object):
         else:
             print("There are no items here.\n")
 
-    def add_character(self, character):
+    def add_character(self, character: NPC) -> None:
         """ Add character to the room """
         self.characters.append(character)
 
-    def list_characters(self):
+    def list_characters(self) -> None:
         """ List the characters in the room """
         if len(self.characters) != 0:
             print("In the room with you are:")
@@ -131,7 +141,7 @@ class Room(Object):
         else:
             print("There is no-one else nearby.")
 
-    def contains_character(self, character_name):
+    def contains_character(self, character_name: str) -> NPC | None:
         """ Check if the room contains an item """
         character: NPC
         for character in self.characters:
@@ -140,13 +150,13 @@ class Room(Object):
 
         return None
 
-    def use_item(self, item: Item):
+    def use_item(self, item: Item) -> None:
         """ Attempt to use the specified item """
         success = False
 
-        connection: Connection
-        for connection in self.connections:
-            success = self.unlock_door(item, connection[1])
+        room_connection: RoomConnection
+        for room_connection in self.connections:
+            success = self.unlock_door(item, room_connection["connection"])
             if success:
                 break
 
@@ -155,31 +165,33 @@ class Room(Object):
             if character.get_required_item() == item.get_object_id():
                 character_name = character.get_display_name()
                 if character.has_given_reward():
-                    print("You use the " + item + " on " + character_name)
+                    print("You use the " + item.get_display_name() + " on " + character_name)
                     print("But they are no longer interested")
                 else:
-                    print("You use the " + item + " on " + character_name)
+                    print("You use the " + item.get_display_name() + " on " + character_name)
                     print(f"{character_name}  says: \"{character.get_reward_phrase()}.")
-                    print(f"{character_name} gives you the { character.get_reward_item().get_display_name()}.")
+                    print(f"{character_name} gives you the {character.get_reward_item().get_display_name()}.")
                 success = True
                 break
 
         if success is False:
             print("You cannot use the " + item.get_display_name() + " here.")
 
-    def unlock_door(self, item: Item, door: Connection):
+    def unlock_door(self, item: Item, door: Connection) -> bool:
         """ Attempt to unlock the door with an item """
-        if door.get_key_id() == item.get_object_id():
-            if door.is_locked():
-                door.unlock()
-                print("\nYou use the " + item.get_display_name() + " to unlock the " + door.get_display_name())
-                return True
 
-            print("You have already unlocked the " + door.get_display_name())
-            return True
+        if isinstance(door, Lockable):
+            if door.get_key_id() == item.get_object_id():
+                if door.is_locked():
+                    door.unlock(item.get_object_id())
+                    print("\nYou use the " + item.get_display_name() + " to unlock the " + door.get_display_name())
+                    return True
+
+                print("You have already unlocked the " + door.get_display_name())
+                return True
         return False
 
-    def enter_from(self, direction):
+    def enter_from(self, direction: str) -> None:
         """ Open the door that the player just entered through"""
         for connection in self.connections:
             if connection["direction"] == direction:

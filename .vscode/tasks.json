@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Validate game files (cross refs)",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"source.utilities.game_file_validator",
+				"--all"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate game files (cross refs)",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"source.utilities.game_file_validator",
+				"--all"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate game files (cross refs)",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"source.utilities.game_file_validator",
+				"--all"
+			],
+			"problemMatcher": []
+		}
+	]
+}
