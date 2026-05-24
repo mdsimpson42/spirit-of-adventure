@@ -59,7 +59,7 @@
                     "containers": 
                         [
                             {
-                                "id": 1,
+                                "id": 20,
                                 "name": "Large Chest",
                                 "description": "A large, locked chest. A Fleur-de-lis is engraved upon the lock",
                                 "locked": true,
@@ -102,7 +102,7 @@
                                 "required-item": 17,
                                 "reward":
                                     {
-                                        "id": 18,
+                                        "id": 19,
                                         "name": "Study Key",
                                         "description": "A golden key.",
                                         "moveable": true
@@ -158,7 +158,7 @@
             "name": "Study Door",
             "description": "A sturdy wooden door",
             "locked": true,
-            "key-id": 18,
+            "key-id": 19,
             "room-1": 5,
             "direction": "north",
             "room-2": 6
@@ -178,7 +178,7 @@
             "name": "Get the Study Key",
             "description": "Persuade someone to let you into his master's study",
             "completed-text": "Congratulations, you have the Study Key.",
-            "item-id": 18
+            "item-id": 19
         },
         {
             "id": 3,
