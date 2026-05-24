@@ -9,10 +9,9 @@ from source.entities.zone import Zone
 from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
-
 from source.utilities.string_utils import get_opposite
 
-def load_world(filename):
+def load_world(filename: str) -> GameWorld:
     """ Load World from filename"""
 
     full_filename = "games/"+filename
@@ -36,6 +35,9 @@ def load_world(filename):
         for connection in params["connections"]:
             room_1 = new_world.get_room(connection["room-1"])
             room_2 = new_world.get_room(connection["room-2"])
+
+            if room_1 is None or room_2 is None:
+                continue
 
             connection["destination"] = connection["room-2"]
 
@@ -61,7 +63,8 @@ def load_world(filename):
             new_world.add_goal(new_goal)
 
         if "player" in params and "description" in params["player"]:
-            new_world.get_player().set_description(params["player"]["description"])
+            player_description = params["player"]["description"]
+            new_world.get_player().set_description(player_description)
 
         if "inventory" in params:
             for item in params["inventory"]:

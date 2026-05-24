@@ -5,14 +5,14 @@ from source.entities.item import Item
 class Inventory:
     """ The Player's Inventory """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.items = []
 
-    def add_item(self, item):
+    def add_item(self, item: Item) -> None:
         """ Add Item to Inventory """
         self.items.append(item)
 
-    def list_items(self):
+    def list_items(self) -> None:
         """ List all items in the Inventory """
 
         if len(self.items) > 0:
@@ -28,11 +28,11 @@ class Inventory:
         else:
             print("\nYour inventory is empty.")
 
-    def num_items(self):
+    def num_items(self) -> int:
         """ The number of items in the Inventory """
         return len(self.items)
 
-    def contains(self, search_object):
+    def contains(self, search_object: str | int) -> Item | None:
         """ Check if the Inventory contains an Item """
         if isinstance(search_object, str):
             item : Item
@@ -47,7 +47,7 @@ class Inventory:
 
         return None
 
-    def remove_item(self, item_name):
+    def remove_item(self, item_name: str) -> Item | None:
         """ Remove an item from the inventory """
         item: Item
         for item in self.items:
@@ -56,3 +56,11 @@ class Inventory:
                 return item
 
         return None
+
+    def get_items(self) -> list[Item]:
+        """ Get inventory items. """
+        return self.items
+
+    def set_items(self, items: list[Item]) -> None:
+        """ Replace inventory items. """
+        self.items = items

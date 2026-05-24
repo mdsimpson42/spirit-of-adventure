@@ -31,7 +31,7 @@ class Commands(str, Enum):
     UNLOCK           = "Unlock"
     TALK             = "Talk"
 
-def load_commands():
+def load_commands() -> None:
     """ Loading commands from data/commands.json """
     with open("data/commands.json", encoding="utf-8") as file:
         commands_list.update(json.load(file))

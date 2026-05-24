@@ -10,21 +10,21 @@ from source.utilities.string_utils import print_line
 class GameWorld:
     """ The Game World """
 
-    def __init__(self, name, filename, description):
+    def __init__(self, name: str, filename: str, description: str) -> None:
         self.name = name
         self.filename = filename
         self.description = description
         self.zones = []
         self.goals = []
-        self.current_zone: Zone = None
-        self.current_room: Room = None
+        self.current_zone: Zone
+        self.current_room: Room
         self.player = Player()
 
-    def add_zone(self, zone):
+    def add_zone(self, zone: Zone) -> None:
         """ Add Zone """
         self.zones.append(zone)
 
-    def get_room(self, room_id):
+    def get_room(self, room_id: int) -> Room | None:
         """ Get Room by ID """
         zone: Zone
         for zone in self.zones:
@@ -35,43 +35,87 @@ class GameWorld:
 
         return None
 
-    def add_goal(self, goal):
+    def add_goal(self, goal: Goal) -> None:
         """ Add Goal """
         self.goals.append(goal)
 
-    def final_setup(self):
+    def final_setup(self) -> None:
         """ Final Setup Step once world is constructed. """
         self.current_zone = self.zones[0]
         self.current_room = self.current_zone.rooms[0]
 
-    def get_name(self):
+    def get_name(self) -> str:
         """ Get World Name """
         return self.name
 
-    def get_filename(self):
+    def get_filename(self) -> str:
         """ Get File Name """
         return self.filename
 
-    def get_description(self):
+    def get_description(self) -> str:
         """ Get World Description"""
         return self.description
 
-    def get_current_room(self):
+    def get_current_room(self) -> Room:
         """ Get the Current Room """
         return self.current_room
 
-    def get_player(self):
+    def get_player(self) -> Player:
         """ Get the Player Description """
         return self.player
 
-    def set_current_room(self, room_id):
+    def set_name(self, name: str) -> None:
+        """ Set World Name """
+        self.name = name
+
+    def set_filename(self, filename: str) -> None:
+        """ Set world file name """
+        self.filename = filename
+
+    def set_description(self, description: str) -> None:
+        """ Set world description """
+        self.description = description
+
+    def get_zones(self) -> list[Zone]:
+        """ Get world zones. """
+        return self.zones
+
+    def set_zones(self, zones: list[Zone]) -> None:
+        """ Replace world zones. """
+        self.zones = zones
+
+    def get_goals(self) -> list[Goal]:
+        """ Get world goals. """
+        return self.goals
+
+    def set_goals(self, goals: list[Goal]) -> None:
+        """ Replace world goals. """
+        self.goals = goals
+
+    def get_current_zone(self) -> Zone:
+        """ Get current zone. """
+        return self.current_zone
+
+    def set_current_zone(self, zone: Zone) -> None:
+        """ Set current zone. """
+        self.current_zone = zone
+
+    def set_current_room_obj(self, room: Room) -> None:
+        """ Set current room by object reference. """
+        self.current_room = room
+
+    def set_player(self, player: Player) -> None:
+        """ Set the world player object. """
+        self.player = player
+
+    def set_current_room(self, room_id: int) -> None:
         """ Set the Current Room """
         room: Room
         for room in self.current_zone.rooms:
             if room.get_object_id() == room_id:
                 self.current_room = room
 
-    def examine_current_room(self):
+    def examine_current_room(self) -> None:
         """ Examine the current room """
         print(f"\nYou are in the {self.current_room.get_name()}.\n")
         print_line(self.current_room.get_description()+"\n")
@@ -83,44 +127,52 @@ class GameWorld:
         """ Get the player's inventory """
         return self.player.get_inventory()
 
-    def examine_item(self, item_name):
+    def examine_item(self, item_name: str) -> None:
         """ Examine an item """
-        if self.get_inventory().contains(item_name) is not None:
-            print(self.get_inventory().contains(item_name).get_description())
-        elif self.current_room.contains(item_name) is not None:
-            print(self.current_room.contains(item_name).get_description())
+        inventory_item = self.get_inventory().contains(item_name)
+        room_item = self.current_room.contains_item(item_name)
+
+        if inventory_item is not None:
+            print(inventory_item.get_description())
+        elif room_item is not None:
+            print(room_item.get_description())
         else:
             print(f"\nThere is no {item_name} in the current room or in your inventory.")
 
-    def use_item(self, item_name):
+    def use_item(self, item_name: str) -> None:
         """ Use an item in the current room / your inventory """
         if self.get_inventory().contains(item_name) is not None:
             item = self.get_inventory().contains(item_name)
-            self.current_room.use_item(item)
+            if item is not None:
+                self.current_room.use_item(item)
         else:
             print(f"You are not carrying a {item_name}.")
 
-    def pick_up(self, item_name):
+    def pick_up(self, item_name: str) -> None:
         """ Try to pick up an item """
-        if self.current_room.contains(item_name):
-            if self.current_room.contains(item_name).is_moveable():
-                self.get_inventory().add_item(
-                    self.current_room.remove_item(item_name))
+        item = self.current_room.contains_item(item_name)
+        if item is not None:
+            if item.is_moveable():
+                removed_item = self.current_room.remove_item(item_name)
+                if removed_item is not None:    
+                    self.get_inventory().add_item(removed_item)
                 print(f"\nYou pick up the {item_name}.")
             else:
                 print(f"\nYou cannot pick up the {item_name}.")
         else:
             print(f"\nThere is no {item_name}.")
 
-    def drop(self, item_name):
+    def drop(self, item_name: str) -> None:
         """ Try to drop an item """
-        if self.get_inventory().contains(item_name):
-            self.current_room.add_object(self.get_inventory().remove_item(item_name))
+        item = self.get_inventory().contains(item_name)
+        if item is not None:
+            self.current_room.add_item(item)
+            self.get_inventory().remove_item(item_name)
             print(f"You drop the {item_name}.")
         else:
             print(f"You are not carrying a {item_name}.")
 
-    def list_goals(self):
+    def list_goals(self) -> None:
         """ List all of the player's goals """
         print("\nYour goals are:")
         goal: Goal
@@ -128,7 +180,7 @@ class GameWorld:
             print(f"\n{goal.get_goal_id()} - {goal.get_display_name()}")
             print(f"{goal.get_description()}")
 
-    def check_goals(self):
+    def check_goals(self) -> str:
         """ Check all of the goals """
         goal: Goal
         for goal in self.goals:

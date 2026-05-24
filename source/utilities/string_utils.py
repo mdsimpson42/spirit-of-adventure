@@ -2,7 +2,7 @@
 
 MAX_CHARS_PER_LINE = 70
 
-def string_to_int(text):
+def string_to_int(text: str) -> bool:
     """ Test if a string can be converted to an int """
     try:
         int(text)
@@ -10,7 +10,7 @@ def string_to_int(text):
     except ValueError:
         return False
 
-def get_opposite(direction):
+def get_opposite(direction: str) -> str | None:
     """ Get the opposite of a direction """
     result = None
     if direction == "north":
@@ -25,13 +25,12 @@ def get_opposite(direction):
         result = "down"
     elif direction == "down":
         result = "up"
-    else:
-        result = None
 
     return result
 
-def print_line(text):
-    """ Print text strings to screen and wrap at a certain number of characters """
+def print_line(text: str) -> None:
+    """ Print text strings to screen and wrap at a
+    certain number of characters """
     num_chars = len(text)
 
     if num_chars <= MAX_CHARS_PER_LINE:
@@ -49,7 +48,8 @@ def print_line(text):
                 end_index = num_chars
                 string_end = True
             else:
-                while end_index > 0 and text_str[end_index] != ' ' and text_str[end_index] != '\n':
+                while (end_index > 0 and text_str[end_index] != ' '
+                       and text_str[end_index] != '\n'):
                     end_index -= 1
                     substring_length -= 1
 
