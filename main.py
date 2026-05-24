@@ -4,6 +4,7 @@ import sys
 
 from source.game.game_engine import GameEngine
 
+
 def main() -> None:
     """ Main Method - Run the Game """
 
@@ -15,6 +16,7 @@ def main() -> None:
 
     game_engine = GameEngine()
     game_engine.run(filename)
+
 
 if __name__ == "__main__":
     main()
