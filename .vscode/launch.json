@@ -6,9 +6,9 @@
     "configurations": [
         {
             "name": "Python: main.py (Integrated Terminal)",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/source/main.py",
+            "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal"
         }
     ]
