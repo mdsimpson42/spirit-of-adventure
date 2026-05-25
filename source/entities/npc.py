@@ -34,6 +34,8 @@ class NPC(Object):
         else:
             self.alt_description = None
 
+        self.reward_item: Item | None
+
         if "reward" in params:
             self.reward_item = Item(**params["reward"])
             self.has_reward = True

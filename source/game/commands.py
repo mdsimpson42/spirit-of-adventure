@@ -1,9 +1,7 @@
-""" Commands the player can use """ 
+""" Commands the player can use """
 
 from enum import Enum
 import json
-
-commands_list = {}
 
 
 class Commands(str, Enum):
@@ -31,6 +29,9 @@ class Commands(str, Enum):
     OPEN = "Open"
     UNLOCK = "Unlock"
     TALK = "Talk"
+
+
+commands_list: dict[str, Commands] = {}
 
 
 def load_commands() -> None:

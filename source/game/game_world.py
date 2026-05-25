@@ -15,8 +15,8 @@ class GameWorld:
         self.name = name
         self.filename = filename
         self.description = description
-        self.zones = []
-        self.goals = []
+        self.zones: list[Zone] = []
+        self.goals: list[Goal] = []
         self.current_zone: Zone
         self.current_room: Room
         self.player = Player()
