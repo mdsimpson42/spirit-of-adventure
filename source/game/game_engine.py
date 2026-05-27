@@ -191,10 +191,10 @@ class GameEngine:
                     print("\nHow am I supposed to know?")
 
             elif command == Commands.LIST_CONNECTIONS:
-                print(self.game_world.current_room.list_connections())
+                self.game_world.current_room.list_connections()
 
             elif command == Commands.LIST_CHARACTERS:
-                print(self.game_world.current_room.list_characters())
+                self.game_world.current_room.list_characters()
 
             elif command == Commands.MOVE:
                 if len(commands) > 1:
@@ -258,8 +258,8 @@ class GameEngine:
 
                         if isinstance(door, Door):
                             if door.is_open():
-                                destination = door.get_destination()
-                                destination_room = self.game_world.get_room(destination)
+                                destination_id: int = door.get_destination()
+                                destination_room = self.game_world.get_room(destination_id)
                                 if destination_room is not None:
                                     destination_name = destination_room.get_display_name()
                                     print(f"It leads to {destination_name}.")
@@ -272,7 +272,6 @@ class GameEngine:
                         continue
 
                     direction = commands[1]
-                    connection: Connection | None
                     connection = self.game_world.get_current_room().get_connection(direction)
                     if connection is not None:
                         print(f"\nTo the {connection.get_direction()} is the {connection.get_display_name()}.")
@@ -445,8 +444,8 @@ class GameEngine:
                             if door.is_locked():
                                 self.unlock(door)
                             else:
-                                destination = door.get_destination()
-                                destination_room = self.game_world.get_room(destination)
+                                destination_id = door.get_destination()
+                                destination_room = self.game_world.get_room(destination_id)
                                 if destination_room is not None:
                                     destination = destination_room.get_display_name()
                                 else:
@@ -507,12 +506,12 @@ class GameEngine:
                         for i in range(2, len(commands)):
                             item_name += " " + commands[i]
 
-                    character: NPC | None
-                    character = self.game_world.current_room.contains_character(item_name)
-                    if character is not None:
-                        if character.gives_reward():
-                            if not character.has_given_reward():
-                                required_item_id = character.get_required_item()
+                    npc: NPC | None
+                    npc = self.game_world.current_room.contains_character(item_name)
+                    if npc is not None:
+                        if npc.gives_reward():
+                            if not npc.has_given_reward():
+                                required_item_id = npc.get_required_item()
                                 if required_item_id is not None:
                                     item = self.game_world.get_inventory().contains(required_item_id)
                                     if item is not None:
@@ -520,19 +519,19 @@ class GameEngine:
 
                                         self.game_world.get_inventory().remove_item(item.get_name())
 
-                                        print(character.get_reward_phrase())
-                                        reward = character.remove_reward_item()
+                                        print(npc.get_reward_phrase())
+                                        reward = npc.remove_reward_item()
                                         if reward is not None:
                                             self.game_world.get_inventory().add_item(reward)
                                             print((f"{character_name} gives you the {reward.get_display_name()}."))
 
-                                        if character.does_disappear():
-                                            self.game_world.get_current_room().remove_character(character.get_name())
+                                        if npc.does_disappear():
+                                            self.game_world.get_current_room().remove_character(npc.get_name())
                                             print(f"The {character_name} leaves.")
                                 else:
-                                    print(character.get_greeting())
+                                    print(npc.get_greeting())
                             else:
-                                print(character.get_post_reward_phrase())
+                                print(npc.get_post_reward_phrase())
                         else:
                             print(character.get_greeting())
                     else:

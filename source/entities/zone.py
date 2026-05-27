@@ -11,7 +11,7 @@ class Zone(Object):
 
     def __init__(self, **params: Any) -> None:
         super().__init__(**params)
-        self.rooms = []
+        self.rooms: list[Room] = []
 
     def add_room(self, room: Room) -> None:
         ''' Add a room to the zone '''

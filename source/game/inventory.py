@@ -7,7 +7,7 @@ class Inventory:
     """ The Player's Inventory """
 
     def __init__(self) -> None:
-        self.items = []
+        self.items: list[Item] = []
 
     def add_item(self, item: Item) -> None:
         """ Add Item to Inventory """
@@ -35,14 +35,12 @@ class Inventory:
 
     def contains(self, search_object: str | int) -> Item | None:
         """ Check if the Inventory contains an Item """
-        if isinstance(search_object, str):
-            item: Item
-            for item in self.items:
+        item: Item
+        for item in self.items:
+            if isinstance(search_object, str):
                 if item.get_name() == search_object:
                     return item
-        elif isinstance(search_object, int):
-            item: Item
-            for item in self.items:
+            elif isinstance(search_object, int):
                 if item.get_object_id() == search_object:
                     return item
 
