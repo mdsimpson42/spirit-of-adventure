@@ -18,6 +18,23 @@ achieve their goal(s).
 None - The project currently does not use any non-standard Python libraries. All of the files
 required to load and run the code in VSCode are included.
 
+## Documentation
+
+API documentation is generated from Python docstrings using MkDocs and mkdocstrings.
+
+To build docs locally:
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+The docs site uses markdown files in the `documentation` folder. Generated static files are
+written to the `docs` folder.
+
+On pushes to `main` that include Python or docs changes, GitHub Actions runs
+`.github/workflows/docs.yml` to build and deploy the docs to GitHub Pages.
+
 ## Background
 
 I originally built the engine in C++ during my MSc course. I felt that I could do a better job
