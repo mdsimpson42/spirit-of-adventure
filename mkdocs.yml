@@ -24,3 +24,5 @@ plugins:
 
 nav:
   - Home: index.md
+  - Defining a Game World: defining-the-game-world.md
+  - API Reference: api-reference.md
