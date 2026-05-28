@@ -23,4 +23,4 @@ plugins:
             show_submodules: true
 
 nav:
-  - Home: defining-the-game-world.md
+  - Home: index.md
