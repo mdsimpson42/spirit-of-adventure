@@ -5,17 +5,17 @@
 A Game Engine that can load amd run text adventure games of different genres, using the same
 interface and basic set of commands.
 
-## About
-
-This is a remake of an old Text Adventure Game Engine project. The project was originally written
-during my MSc course. It was originally written in C++, using text files to define the game worlds.
-I am attempting to recreate and improve upon in Python, with game data stored in JSON files.
-
 ## Description
 
 A game world is made up of rooms, connections (doors), containers, items and NPCs. The player must
 use commands, like "go north", "open chest" and "take key" to collect items, explore the world and
 achieve their goal(s).
+
+## About
+
+This is a remake of an old Text Adventure Game Engine project. The project was originally written
+during my MSc course. It was originally written in C++, using text files to define the game worlds.
+I am attempting to recreate and improve upon in Python, with game data stored in JSON files.
 
 ## Documentation
 
@@ -35,18 +35,6 @@ now I've had a few year's software engineering experience, and by using Python a
 of C++ and Text Files. I am also using this project to formally learn Python, so I have stuck to
 all the guidelines and style rules of the language, as enforced by PyLint
 
-## More
-
-A full list of features, commands etc. will be available on the wiki, once the original features
-of the C++ game have been reimplemented and the repository goes public.
-
-## Defining a Game World
-
-Game worlds are defined in JSON files, stored in the 'games' folder. The 'docs' folder contains
-[documentation on how to define a game world](docs/defining-the-game-world.md), as well as a
-[template world](docs/template-world.json) that can be used as a starting point for defining
-new game worlds. Several example game world files are included in the 'games' folder.
-
 ## Development Progress
 
 The project is still in its early stages. There are a number of milestones to accomplish.
@@ -54,9 +42,22 @@ The project is still in its early stages. There are a number of milestones to ac
 - [x] - Begin process of converting code from C++ to Python
 - [x] - Get a very basic first prototype of the application working
 - [x] - Get the full engine with the old example game files.
+- [x] - Improve the documentation of the engine and codebase.
 - [ ] - Improve appearance, capitalisation etc. of input and output from the engine.
 - [ ] - Optimise the engine and improve the way commands are entered into it.
 - [ ] - Make defining games more user-friendly.
-- [ ] - Finish implement in-progress new features, such as Vertical Connections, Chatty Characters.
-- [ ] - Add new features, including: [COMING SOON]
+- [ ] - Finish implement in-progress new features, such as:
+  - Vertical Connections,
+  - Improved interactions,
+  - Item stacks (i.e. for coins, key parts, etc.),
+  - Chatty Characters.
+- [ ] - Add new features, including:
+  - Passwords and code-locks,
+  - Progress saving,
+  - Light and darkness,
+  - Randomised elements,
+  - [MORE COMING SOON]
 - [ ] - Implement a map that shows a preview of the current room using ASCII art.
+
+See the [GitHub Project board](https://github.com/users/mdsimpson42/projects/1) for the
+latest updates on the various updates and features in development.
