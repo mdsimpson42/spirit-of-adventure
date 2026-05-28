@@ -1,0 +1,101 @@
+{
+    "title": "Template World",
+    "genre": "Adventure",
+    "description": "A short description of your game world.",
+    "player": {
+        "description": "An optional player description for the 'who am i' command."
+    },
+    "inventory": [
+        {
+            "id": 100,
+            "name": "Starter Item",
+            "description": "An example item in the player's starting inventory.",
+            "moveable": true
+        }
+    ],
+    "zones": [
+        {
+            "id": 1,
+            "name": "Starting Zone",
+            "description": "The opening area of your game.",
+            "locations": [
+                {
+                    "id": 1,
+                    "name": "Starting Room",
+                    "description": "The player starts here.",
+                    "items": [
+                        {
+                            "id": 1,
+                            "name": "Brass Key",
+                            "description": "A small brass key.",
+                            "moveable": true,
+                            "use-text": "The key clicks in the lock."
+                        }
+                    ],
+                    "containers": [
+                        {
+                            "id": 20,
+                            "name": "Wooden Chest",
+                            "description": "A chest reinforced with iron bands.",
+                            "locked": true,
+                            "key-id": 1,
+                            "moveable": false,
+                            "items": [
+                                {
+                                    "id": 2,
+                                    "name": "Old Note",
+                                    "description": "A note with faded writing.",
+                                    "moveable": true
+                                }
+                            ]
+                        }
+                    ],
+                    "characters": [
+                        {
+                            "id": 30,
+                            "name": "Caretaker",
+                            "description": "A watchful caretaker leans on a broom.",
+                            "greeting": "Mind your step around here.",
+                            "required-item": 2,
+                            "reward-phrase": "Thanks. Take this pass token.",
+                            "post-reward-phrase": "Good luck out there.",
+                            "reward": {
+                                "id": 3,
+                                "name": "Pass Token",
+                                "description": "A stamped brass token.",
+                                "moveable": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "name": "North Hall",
+                    "description": "A wide hall lit by skylights."
+                }
+            ]
+        }
+    ],
+    "connections": [
+        {
+            "id": 10,
+            "name": "Oak Door",
+            "description": "A heavy oak door with a brass lock.",
+            "room-1": 1,
+            "room-2": 2,
+            "direction": "north",
+            "locked": true,
+            "key-id": 3
+        }
+    ],
+    "goals": [
+        {
+            "id": 1,
+            "name": "Reach the Hall",
+            "description": "Find a way into North Hall.",
+            "completed-text": "You unlock the way into North Hall.",
+            "room-id": 2,
+            "result": "win"
+        }
+    ]
+}

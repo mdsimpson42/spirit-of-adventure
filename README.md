@@ -2,16 +2,26 @@
 
 ***Text Adventure Game Engine***
 
-A remake of an old Text Adventure Game Engine project in Python. The aim was not to just create a
-single text adventure game, but to create a Game Engine that could load multiple different games
-specified in JSON (formerly text) files. This way, new games can be created/downloaded and played
-in the engine, using the same interface and set of basic commands.
+A Game Engine that can load amd run text adventure games of different genres, using the same
+interface and basic set of commands.
+
+## About
+
+This is a remake of an old Text Adventure Game Engine project. The project was originally written
+during my MSc course. It was originally written in C++, using text files to define the game worlds.
+I am attempting to recreate and improve upon in Python, with game data stored in JSON files.
 
 ## Description
 
-A game world is made up of rooms, connections(doors), containers, items and NPCs. The player must
+A game world is made up of rooms, connections (doors), containers, items and NPCs. The player must
 use commands, like "go north", "open chest" and "take key" to collect items, explore the world and
 achieve their goal(s).
+
+## Documentation
+
+I have published a [full set of documentation](https://mdsimpson42.github.io/spirit-of-adventure/),
+which describes how to load the engine, how to play play a game, and how to create new game worlds.
+It also includes API documentation generated from Python docstrings using *MkDocs*.
 
 ## Requirements
 
