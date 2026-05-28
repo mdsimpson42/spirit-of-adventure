@@ -30,3 +30,5 @@ nav:
   - Games: games.md
   - Defining a Game World: defining-the-game-world.md
   - API Reference: api-reference.md
+  - Building the Docs: building-the-docs.md
+  - Code Repository: https://github.com/mdsimpson42/spirit-of-adventure
