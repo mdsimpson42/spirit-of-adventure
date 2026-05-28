@@ -1,7 +1,7 @@
 site_name: Spirit of Adventure Docs
 site_description: Documentation for the Spirit of Adventure game engine
 
-docs_dir: documentation
+docs_dir: docs
 site_dir: docs
 
 theme:
