@@ -8,7 +8,7 @@ on:
     paths:
       - "source/**/*.py"
       - "main.py"
-      - "docs/**"
+      - "documentation/**"
       - "mkdocs.yml"
       - "requirements-docs.txt"
       - ".github/workflows/docs.yml"
