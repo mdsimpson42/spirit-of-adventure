@@ -26,9 +26,10 @@ At the prompt, you can:
 
 ```text
 ::> Choose your adventure: games
-1 - crypts and creatures
-2 - manor house
-3 - queen and country
+
+1 - Crypts and Creatures [Fantasy]
+2 - The Manor House [Mystery]
+3 - Queen and Country [Spy Thriller]
 
 ::> Choose your adventure: 1
 ```
