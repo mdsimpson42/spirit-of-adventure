@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - mkdocs-documentation
     paths:
       - "source/**/*.py"
       - "main.py"
