@@ -15,7 +15,7 @@
             "fileMatch": [
                 "games/*.json"
             ],
-            "url": "./docs/game-world.schema.json"
+            "url": "./data/schemas/game-world.schema.json"
         }
     ]
 }
