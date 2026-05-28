@@ -604,9 +604,8 @@ class GameEngine:
     def load_world(self) -> bool:
         """ Ask for input to load the game world """
 
-        print("\n#####################################################################\n")
-        print("          Welcome to the 'Spirit of Adventure' Game Engine           \n")
-        print("#####################################################################")
+        print_file("logo.txt")
+        print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
         print("\nType \"help\" at any point if you get stuck.\n")
 
         print("First, please enter the name of the adventure you would like to play.")
