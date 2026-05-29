@@ -10,7 +10,7 @@ from source.entities.door import Door
 from source.entities.npc import NPC
 from source.entities.item import Item
 from source.entities.lockable import Lockable
-from source.game.commands import Commands, get_command, load_commands
+from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import string_to_int, get_opposite, print_line
 from source.utilities.file_utils import print_file
@@ -136,13 +136,10 @@ class GameEngine:
         while status == "continue":
 
             print("\n::> Enter a command: ", end="")
-            input_text = input()                                                       # get input
-            input_text = ''.join(e for e in input_text if e.isalnum() or e == ' ')     # remove special characters
-            input_text = " ".join(input_text.split())                                  # remove extraneous spaces
-            input_text = input_text.lower()                                            # to lower case
-
-            commands = input_text.split(' ')
-            command = get_command(input_text)
+            input_text = input()
+            parsed_command = parse_command(input_text)
+            input_text = parsed_command.normalized_text
+            command = parsed_command.command
 
             if command == Commands.NONE:
                 print("\nPlease enter a command.")
@@ -197,8 +194,8 @@ class GameEngine:
                 self.game_world.current_room.list_characters()
 
             elif command == Commands.MOVE:
-                if len(commands) > 1:
-                    direction = commands[1]
+                direction = parsed_command.target
+                if direction:
                     connection: Connection | None = self.game_world.get_current_room().get_connection(direction)
                     if connection is not None:
                         go_on = False
@@ -228,19 +225,8 @@ class GameEngine:
                     print("\nPlease specify a direction.")
 
             elif command == Commands.INSPECT:
-                if "the" in commands:
-                    commands.remove("the")
-                if "at" in commands:
-                    commands.remove("at")
-                if "to" in commands:
-                    commands.remove("to")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -271,7 +257,7 @@ class GameEngine:
 
                         continue
 
-                    direction = commands[1]
+                    direction = item_name
                     connection = self.game_world.get_current_room().get_connection(direction)
                     if connection is not None:
                         print(f"\nTo the {connection.get_direction()} is the {connection.get_display_name()}.")
@@ -304,17 +290,8 @@ class GameEngine:
                     print("\nPlease specify a target.")
 
             elif command == Commands.TAKE:
-                if "the" in commands:
-                    commands.remove("the")
-                if "up" in commands:
-                    commands.remove("up")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -335,20 +312,8 @@ class GameEngine:
                     print("\nPlease specify a target item.")
 
             elif command == Commands.DROP:
-                if "the" in commands:
-                    commands.remove("the")
-                if "down" in commands:
-                    commands.remove("down")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
-
-                    if "the" in commands:
-                        commands.remove("the")
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
@@ -361,15 +326,8 @@ class GameEngine:
                     print("\nSpecify a target item")
 
             elif command == Commands.USE:
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     used = False
 
@@ -417,15 +375,8 @@ class GameEngine:
                     print("\nSpecify a target item.")
 
             elif command == Commands.OPEN:
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -460,15 +411,8 @@ class GameEngine:
                     print("\nPlease specify a target item.")
 
             elif command == Commands.UNLOCK:
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -493,18 +437,8 @@ class GameEngine:
                     print("\nSpecify a target item.")
 
             elif command == Commands.TALK:
-
-                if "to" in commands:
-                    commands.remove("to")
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     npc: NPC | None
                     npc = self.game_world.current_room.contains_character(item_name)
@@ -533,7 +467,7 @@ class GameEngine:
                             else:
                                 print(npc.get_post_reward_phrase())
                         else:
-                            print(character.get_greeting())
+                            print(npc.get_greeting())
                     else:
                         print(f"\nThere is no {item_name} to talk to.")
                 else:
