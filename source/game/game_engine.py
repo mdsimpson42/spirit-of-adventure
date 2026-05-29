@@ -26,22 +26,8 @@ class GameEngine:
         self.running: bool = True
         self.quit: bool = False
 
-    def get_game_world(self) -> GameWorld:
-        """ Get loaded game world. """
-        return self.game_world
-
-    def set_game_world(self, game_world: GameWorld) -> None:
-        """ Set loaded game world. """
-        self.game_world = game_world
-
-    def is_running(self) -> bool:
-        """ Get running state. """
-        return self.running
-
     def look_around(self) -> None:
         """ Examine the current room """
-        if self.game_world is None:
-            return
         self.game_world.examine_current_room()
 
     def confirm_quit(self) -> None:
@@ -49,7 +35,7 @@ class GameEngine:
         print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
-        if response == "yes":
+        if response in ("yes", "y"):
             self.quit = True
             print("")
             return
@@ -60,7 +46,7 @@ class GameEngine:
         print("\nAre you sure you want to play a new game? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
-        if response == "yes":
+        if response in ("yes", "y"):
             print("\nExiting current game...\n")
             self.load_world()
         else:
@@ -71,7 +57,7 @@ class GameEngine:
         print("\nAre you sure you want to restart the game? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
-        if response == "yes":
+        if response in ("yes", "y"):
             print("\nRestarting current game...")
             filename = self.game_world.get_filename()
             self.load_world_from_file(filename)
@@ -145,10 +131,8 @@ class GameEngine:
 
         return True
 
-    def run(self, filename: str | None) -> None:
-        """ Run the game - (optional) pass filename from command line parameters """
-
-        # Initial loading sequence.
+    def loading(self, filename: str | None) -> None:
+        """ Initial loading sequence. """
         loaded = False
         while not loaded:
             if filename is None:
@@ -159,6 +143,11 @@ class GameEngine:
             else:
                 self.load_world_from_file(filename)
                 loaded = True
+
+    def run(self, filename: str | None) -> None:
+        """ Run the game - (optional) pass filename from command line parameters """
+
+        self.loading(filename)
 
         # Main game loop
         status = "continue"
@@ -600,4 +589,4 @@ class GameEngine:
     def target_error(self) -> None:
         """ Error message when user doesn't specify a target"""
         print("Please specify a target.")
-        print("i.e. \"move north\", not just \"move\".")
+        print("i.e. \"move north\", not just \"move\" or \"use key\", not just \"use\".")
