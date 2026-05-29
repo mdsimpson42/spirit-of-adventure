@@ -118,9 +118,37 @@ class GameEngine:
         print(" You do not have the required item to open it.")
         return False
 
+    def try_npc_reward_exchange(self, npc: NPC, item: Item) -> bool:
+        """Attempt to trade an item with an NPC that gives rewards."""
+        if not npc.gives_reward() or npc.has_given_reward():
+            return False
+
+        required_item_id = npc.get_required_item()
+        if required_item_id is None or item.get_object_id() != required_item_id:
+            return False
+
+        item_name = item.get_display_name()
+        character_name = npc.get_display_name()
+        print((f"\nYou give the {item_name} to {character_name}."))
+
+        self.game_world.get_inventory().remove_item(item.get_name())
+
+        print(npc.get_reward_phrase())
+        reward_item: Item | None = npc.remove_reward_item()
+        if reward_item is not None:
+            self.game_world.get_inventory().add_item(reward_item)
+            print((f"{character_name} gives you the {reward_item.get_display_name()}."))
+
+        if npc.does_disappear():
+            self.game_world.get_current_room().remove_character(npc.get_name())
+            print(f"The {character_name} leaves.")
+
+        return True
+
     def run(self, filename: str | None) -> None:
         """ Run the game - (optional) pass filename from command line parameters """
 
+        # Initial loading sequence.
         loaded = False
         while not loaded:
             if filename is None:
@@ -132,6 +160,7 @@ class GameEngine:
                 self.load_world_from_file(filename)
                 loaded = True
 
+        # Main game loop
         status = "continue"
         while status == "continue":
 
@@ -346,27 +375,9 @@ class GameEngine:
                                 if used:
                                     break
                         for character in self.game_world.current_room.characters:
-                            if character.gives_reward():
-                                if item.get_object_id() == character.get_required_item():
-                                    if not character.has_given_reward():
-                                        item_name = item.get_display_name()
-                                        character_name = character.get_display_name()
-                                        print((f"\nYou give the {item_name} to {character_name}."))
-
-                                        self.game_world.get_inventory().remove_item(item.get_name())
-
-                                        print(character.get_reward_phrase())
-                                        reward_item: Item | None = character.remove_reward_item()
-                                        if reward_item is not None:
-                                            self.game_world.get_inventory().add_item(reward_item)
-                                            print((f"{character_name} gives you the {reward_item.get_display_name()}."))
-
-                                        if character.does_disappear():
-                                            self.game_world.get_current_room().remove_character(character.get_name())
-                                            print(f"The {character_name} leaves.")
-
-                                        used = True
-                                        break
+                            if self.try_npc_reward_exchange(character, item):
+                                used = True
+                                break
                         if not used:
                             print(f"\nYou cannot use the {item_name} here.")
                     else:
@@ -444,28 +455,18 @@ class GameEngine:
                     npc = self.game_world.current_room.contains_character(item_name)
                     if npc is not None:
                         if npc.gives_reward():
-                            if not npc.has_given_reward():
+                            if npc.has_given_reward():
+                                print(npc.get_post_reward_phrase())
+                            else:
                                 required_item_id = npc.get_required_item()
                                 if required_item_id is not None:
-                                    item = self.game_world.get_inventory().contains(required_item_id)
-                                    if item is not None:
-                                        print((f"\nYou give the {item_name} to {character_name}."))
-
-                                        self.game_world.get_inventory().remove_item(item.get_name())
-
-                                        print(npc.get_reward_phrase())
-                                        reward = npc.remove_reward_item()
-                                        if reward is not None:
-                                            self.game_world.get_inventory().add_item(reward)
-                                            print((f"{character_name} gives you the {reward.get_display_name()}."))
-
-                                        if npc.does_disappear():
-                                            self.game_world.get_current_room().remove_character(npc.get_name())
-                                            print(f"The {character_name} leaves.")
+                                    required_item = self.game_world.get_inventory().contains(required_item_id)
+                                    if required_item is not None:
+                                        self.try_npc_reward_exchange(npc, required_item)
+                                    else:
+                                        print(npc.get_greeting())
                                 else:
                                     print(npc.get_greeting())
-                            else:
-                                print(npc.get_post_reward_phrase())
                         else:
                             print(npc.get_greeting())
                     else:
