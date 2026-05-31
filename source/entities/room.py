@@ -21,6 +21,11 @@ class Room(Object):
     """ A room/location in the game world """
 
     def __init__(self, **params: Any) -> None:
+        """Initialize a room from serialized world data.
+
+        Args:
+            **params (Any): Room fields including items, containers, and characters.
+        """
         super().__init__(**params)
         self.items: list[Item] = []
         self.characters: list[NPC] = []
@@ -42,11 +47,16 @@ class Room(Object):
                 self.characters.append(new_character)
 
     def add_connection(self, direction: str, connection: Connection) -> None:
-        """ Add Connection """
+        """Add an outgoing connection to this room.
+
+        Args:
+            direction (str): Direction keyword used to traverse the connection.
+            connection (Connection): Connection object for that direction.
+        """
         self.connections.append({"direction": direction, "connection": connection})
 
     def list_connections(self) -> None:
-        """ List all connections leading from the room """
+        """Print all outgoing room connections."""
         print("")
         for connection in self.connections:
             direction = connection["direction"]
@@ -55,7 +65,14 @@ class Room(Object):
         print("")
 
     def get_connection(self, direction: str) -> Connection | None:
-        """ Get connection  """
+        """Get a connection by travel direction.
+
+        Args:
+            direction (str): Direction keyword to search.
+
+        Returns:
+            Connection | None: Matching connection or None if no match exists.
+        """
         for connection in self.connections:
             if connection["direction"] == direction:
                 return connection["connection"]
@@ -63,7 +80,14 @@ class Room(Object):
         return None
 
     def get_connection_by_name(self, name: str) -> Connection | None:
-        """ Get connection  """
+        """Get a connection by its simplified object name.
+
+        Args:
+            name (str): Connection object name.
+
+        Returns:
+            Connection | None: Matching connection or None.
+        """
         for connection in self.connections:
             if connection["connection"].get_name() == name:
                 return connection["connection"]
@@ -71,11 +95,22 @@ class Room(Object):
         return None
 
     def add_item(self, new_item: Item) -> None:
-        """ Add an Item to the room """
+        """Add an item to the room.
+
+        Args:
+            new_item (Item): Item instance to add.
+        """
         self.items.append(new_item)
 
     def contains_item(self, item_name: str) -> Item | None:
-        """ Check if the room contains an item """
+        """Find an item by name in the room or open containers.
+
+        Args:
+            item_name (str): Item name or alternate name to search for.
+
+        Returns:
+            Item | None: Matching item if found, otherwise None.
+        """
         item: Item
         for item in self.items:
             if item_name in item.get_alt_names():
@@ -87,7 +122,14 @@ class Room(Object):
         return None
 
     def remove_item(self, item_name: str) -> Item | None:
-        """ Remove an item from the room """
+        """Remove an item from the room or contained containers.
+
+        Args:
+            item_name (str): Simplified item name to remove.
+
+        Returns:
+            Item | None: Removed item if found, otherwise None.
+        """
         item: Item
         for item in self.items:
             if item.get_name() == item_name:
@@ -100,7 +142,14 @@ class Room(Object):
         return None
 
     def remove_character(self, character_name: str) -> NPC | None:
-        """ Remove a character from the room """
+        """Remove a character from the room by name.
+
+        Args:
+            character_name (str): Simplified character name.
+
+        Returns:
+            NPC | None: Removed character if found, otherwise None.
+        """
         character: NPC
         for character in self.characters:
             if character.get_name() == character_name:
@@ -110,7 +159,7 @@ class Room(Object):
         return None
 
     def list_items(self) -> None:
-        """ List the items in the room """
+        """Print the items visible in the room."""
         if len(self.items) != 0:
             print("The room contains:")
             item: Object
@@ -124,11 +173,15 @@ class Room(Object):
             print("There are no items here.\n")
 
     def add_character(self, character: NPC) -> None:
-        """ Add character to the room """
+        """Add a character to this room.
+
+        Args:
+            character (NPC): NPC instance to add.
+        """
         self.characters.append(character)
 
     def list_characters(self) -> None:
-        """ List the characters in the room """
+        """Print all characters currently in the room."""
         if len(self.characters) != 0:
             print("In the room with you are:")
             character: NPC
@@ -142,7 +195,14 @@ class Room(Object):
             print("There is no-one else nearby.")
 
     def contains_character(self, character_name: str) -> NPC | None:
-        """ Check if the room contains an item """
+        """Find a character by name or alternate name.
+
+        Args:
+            character_name (str): Character name to search for.
+
+        Returns:
+            NPC | None: Matching character if found, otherwise None.
+        """
         character: NPC
         for character in self.characters:
             if character_name in character.get_alt_names():
@@ -151,7 +211,11 @@ class Room(Object):
         return None
 
     def use_item(self, item: Item) -> None:
-        """ Attempt to use the specified item """
+        """Attempt to use an item in this room context.
+
+        Args:
+            item (Item): Inventory item to use.
+        """
         success = False
 
         room_connection: RoomConnection
@@ -178,7 +242,15 @@ class Room(Object):
             print("You cannot use the " + item.get_display_name() + " here.")
 
     def unlock_door(self, item: Item, door: Connection) -> bool:
-        """ Attempt to unlock the door with an item """
+        """Attempt to unlock a lockable connection using an item.
+
+        Args:
+            item (Item): Candidate key item.
+            door (Connection): Connection to unlock.
+
+        Returns:
+            bool: True if the connection was unlocked or already unlocked.
+        """
 
         if isinstance(door, Lockable):
             if door.get_key_id() == item.get_object_id():
@@ -192,7 +264,11 @@ class Room(Object):
         return False
 
     def enter_from(self, direction: str) -> None:
-        """ Open the door that the player just entered through"""
+        """Open the door the player just used to enter this room.
+
+        Args:
+            direction (str): Opposite direction of player movement.
+        """
         for connection in self.connections:
             if connection["direction"] == direction:
                 door = connection["connection"]

@@ -10,6 +10,11 @@ class Goal(Object):
     """ A Goal that the player must achieve. """
 
     def __init__(self, **params: Any) -> None:
+        """Initialize a goal from serialized world data.
+
+        Args:
+            **params (Any): Goal fields such as completion requirements and result type.
+        """
         super().__init__(**params)
 
         self.goal_id = params["id"]
@@ -32,15 +37,23 @@ class Goal(Object):
             self.item_id = -1
 
     def get_goal_id(self) -> int:
-        """ Get goal ID """
+        """Get this goal's ID.
+
+        Returns:
+            int: Goal identifier.
+        """
         return self.goal_id
 
     def is_complete(self) -> bool:
-        """ Has the goal been completed? """
+        """Check if the goal has been completed.
+
+        Returns:
+            bool: True if complete.
+        """
         return self.complete
 
     def set_complete(self) -> None:
-        """ Mark goal as completed. """
+        """Mark the goal as complete and print status text."""
         if self.result == "win":
             status = "Goal Achieved"
         elif self.result == "fail":
@@ -52,41 +65,80 @@ class Goal(Object):
         self.complete = True
 
     def ends_the_game(self) -> bool:
-        """ Does beating the goal end the game? """
+        """Determine whether completing this goal ends the game.
+        Returns:
+            bool: True if result is not "continue".
+        """
         return self.result != "continue"
 
     def get_result(self) -> str:
-        """ What happens when you achieve this goal """
+        """Get the result state produced by this goal.
+
+        Returns:
+            str: Goal outcome keyword.
+        """
         return self.result
 
     def get_room_id(self) -> int:
-        """ Get Room ID required to beat the goal. """
+        """Get required room ID for this goal.
+
+        Returns:
+            int: Required room ID, or -1 if not room-based.
+        """
         return self.room_id
 
     def get_item_id(self) -> int:
-        """ Get Item ID required to beat the goal. """
+        """Get required item ID for this goal.
+
+        Returns:
+            int: Required item ID, or -1 if not item-based.
+        """
         return self.item_id
 
     def get_completed_text(self) -> str:
-        """ Get completed goal text. """
+        """Get the completion message text.
+
+        Returns:
+            str: Message printed when the goal completes.
+        """
         return self.completed_text
 
     def set_completed_text(self, completed_text: str) -> None:
-        """ Set completed goal text. """
+        """Set the completion message text.
+
+        Args:
+            completed_text (str): New completion message.
+        """
         self.completed_text = completed_text
 
     def set_result(self, result: str) -> None:
-        """ Set goal result behaviour. """
+        """Set the goal result behavior.
+
+        Args:
+            result (str): Outcome keyword such as continue, win, or fail.
+        """
         self.result = result
 
     def set_room_id(self, room_id: int) -> None:
-        """ Set room requirement id. """
+        """Set the required room ID.
+
+        Args:
+            room_id (int): Required room identifier.
+        """
         self.room_id = room_id
 
     def set_item_id(self, item_id: int) -> None:
-        """ Set item requirement id. """
+        """Set the required item ID.
+
+        Args:
+            item_id (int): Required item identifier.
+        """
         self.item_id = item_id
 
     def set_complete_status(self, complete: bool) -> None:
-        """ Set goal completion state. """
+        """Set goal completion state directly.
+
+        Args:
+            complete (bool): Completion flag.
+        """
         self.complete = complete

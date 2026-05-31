@@ -13,23 +13,44 @@ class Connection(Object):
     """
 
     def __init__(self, **params: Any) -> None:
+        """Initialize a connection.
+
+        Args:
+            **params (Any): Connection fields including destination and direction.
+        """
         super().__init__(**params)
 
-        self.destination = params["destination"]
-        self.direction = params["direction"]
+        self.destination: int = params["destination"]
+        self.direction: str = params["direction"]
 
     def get_destination(self) -> int:
-        """ Get the id of the Room that the connection leads to. """
+        """Get the destination room ID.
+
+        Returns:
+            int: ID of the destination room.
+        """
         return self.destination
 
     def get_direction(self) -> str:
-        """ Get the direction that the connection heads in. """
+        """Get the travel direction for this connection.
+
+        Returns:
+            str: Direction keyword such as north, south, up, or down.
+        """
         return self.direction
 
     def set_destination(self, destination: int) -> None:
-        """ Set destination room id. """
+        """Set the destination room ID.
+
+        Args:
+            destination (int): Target room ID.
+        """
         self.destination = destination
 
     def set_direction(self, direction: str) -> None:
-        """ Set connection direction. """
+        """Set the direction used to traverse this connection.
+
+        Args:
+            direction (str): Direction keyword.
+        """
         self.direction = direction

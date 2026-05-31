@@ -61,7 +61,14 @@ command_aliases: list[tuple[str, CommandSpec]] = []
 
 
 def normalize_input(input_text: str) -> str:
-    """Normalize player input for command matching."""
+    """Normalize player input for command matching.
+
+    Args:
+        input_text (str): Raw command input entered by the player.
+
+    Returns:
+        str: Lower-cased alphanumeric input with normalized spacing.
+    """
     filtered_text = ''.join(char for char in input_text if char.isalnum() or char == ' ')
     squashed_text = " ".join(filtered_text.split())
     return squashed_text.lower()
@@ -69,7 +76,16 @@ def normalize_input(input_text: str) -> str:
 
 def extract_targets(argument_words: list[str], prepositions: tuple[str, ...],
                     ) -> tuple[str | None, str | None, str | None]:
-    """Split command arguments into primary and secondary targets when supported."""
+    """Split command arguments into primary and secondary targets.
+
+    Args:
+        argument_words (list[str]): Tokenized argument words after command alias matching.
+        prepositions (tuple[str, ...]): Prepositions that divide primary and secondary targets.
+
+    Returns:
+        tuple[str | None, str | None, str | None]:
+            Primary target, secondary target, and matched preposition.
+    """
     if not argument_words:
         return None, None, None
 
@@ -86,7 +102,7 @@ def extract_targets(argument_words: list[str], prepositions: tuple[str, ...],
 
 
 def load_commands() -> None:
-    """ Loading commands from data/commands.json """
+    """Load command specifications from data/commands.json."""
     with open("data/commands.json", encoding="utf-8") as file:
         commands = json.load(file)
 
@@ -109,7 +125,14 @@ def load_commands() -> None:
 
 
 def parse_command(input_text: str) -> ParsedCommand:
-    """Normalize player input and resolve it to a command with parsed arguments."""
+    """Normalize and parse raw player input into a command structure.
+
+    Args:
+        input_text (str): Raw command text entered by the player.
+
+    Returns:
+        ParsedCommand: Parsed command metadata and target fields.
+    """
     normalized_text = normalize_input(input_text)
 
     if normalized_text == "":
@@ -140,5 +163,12 @@ def parse_command(input_text: str) -> ParsedCommand:
 
 
 def get_command(input_text: str) -> Commands:
-    """ Parse the input text and return a Command """
+    """Parse player input and return only the resolved command enum.
+
+    Args:
+        input_text (str): Raw command text.
+
+    Returns:
+        Commands: Resolved command enum value.
+    """
     return parse_command(input_text).command

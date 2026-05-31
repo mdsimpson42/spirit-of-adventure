@@ -1,10 +1,10 @@
 """ The Game World """
 
-from source.game.inventory import Inventory
+from source.player.inventory import Inventory
 from source.game.goal import Goal
 from source.entities.zone import Zone
 from source.entities.room import Room
-from source.game.player import Player
+from source.player.player import Player
 from source.utilities.string_utils import print_line
 
 
@@ -12,6 +12,16 @@ class GameWorld:
     """ The Game World """
 
     def __init__(self, name: str, filename: str, description: str) -> None:
+        """Initialize game world state.
+
+        Args:
+            name (str): Display title of the game world.
+            filename (str): Source world filename.
+            description (str): Narrative world description.
+
+        Returns:
+            None.
+        """
         self.name = name
         self.filename = filename
         self.description = description
@@ -22,11 +32,25 @@ class GameWorld:
         self.player = Player()
 
     def add_zone(self, zone: Zone) -> None:
-        """ Add Zone """
+        """Add a zone to the world.
+
+        Args:
+            zone (Zone): Zone to append.
+
+        Returns:
+            None.
+        """
         self.zones.append(zone)
 
     def get_room(self, room_id: int) -> Room | None:
-        """ Get Room by ID """
+        """Get a room by object ID across all zones.
+
+        Args:
+            room_id (int): Room object ID.
+
+        Returns:
+            Room | None: Matching room or None if not found.
+        """
         zone: Zone
         for zone in self.zones:
             room: Room
@@ -37,87 +61,227 @@ class GameWorld:
         return None
 
     def add_goal(self, goal: Goal) -> None:
-        """ Add Goal """
+        """Add a goal to the world.
+
+        Args:
+            goal (Goal): Goal to append.
+
+        Returns:
+            None.
+        """
         self.goals.append(goal)
 
     def final_setup(self) -> None:
-        """ Final Setup Step once world is constructed. """
+        """Perform final world initialization after loading.
+
+        Args:
+            None.
+
+        Returns:
+            None.
+        """
         self.current_zone = self.zones[0]
         self.current_room = self.current_zone.rooms[0]
 
     def get_name(self) -> str:
-        """ Get World Name """
+        """Get world name.
+
+        Args:
+            None.
+
+        Returns:
+            str: World title.
+        """
         return self.name
 
     def get_filename(self) -> str:
-        """ Get File Name """
+        """Get source filename for this world.
+
+        Args:
+            None.
+
+        Returns:
+            str: World filename.
+        """
         return self.filename
 
     def get_description(self) -> str:
-        """ Get World Description"""
+        """Get world description text.
+
+        Args:
+            None.
+
+        Returns:
+            str: Narrative description.
+        """
         return self.description
 
     def get_current_room(self) -> Room:
-        """ Get the Current Room """
+        """Get the currently active room.
+
+        Args:
+            None.
+
+        Returns:
+            Room: Current room object.
+        """
         return self.current_room
 
     def get_player(self) -> Player:
-        """ Get the Player Description """
+        """Get the player object.
+
+        Args:
+            None.
+
+        Returns:
+            Player: Player instance for this world.
+        """
         return self.player
 
     def set_name(self, name: str) -> None:
-        """ Set World Name """
+        """Set world name.
+
+        Args:
+            name (str): New world title.
+
+        Returns:
+            None.
+        """
         self.name = name
 
     def set_filename(self, filename: str) -> None:
-        """ Set world file name """
+        """Set source filename for this world.
+
+        Args:
+            filename (str): World filename.
+
+        Returns:
+            None.
+        """
         self.filename = filename
 
     def set_description(self, description: str) -> None:
-        """ Set world description """
+        """Set world description text.
+
+        Args:
+            description (str): New narrative description.
+
+        Returns:
+            None.
+        """
         self.description = description
 
     def get_zones(self) -> list[Zone]:
-        """ Get world zones. """
+        """Get all zones in the world.
+
+        Args:
+            None.
+
+        Returns:
+            list[Zone]: Loaded zones.
+        """
         return self.zones
 
     def set_zones(self, zones: list[Zone]) -> None:
-        """ Replace world zones. """
+        """Replace all zones in the world.
+
+        Args:
+            zones (list[Zone]): New zone list.
+
+        Returns:
+            None.
+        """
         self.zones = zones
 
     def get_goals(self) -> list[Goal]:
-        """ Get world goals. """
+        """Get all goals in the world.
+
+        Args:
+            None.
+
+        Returns:
+            list[Goal]: Goal definitions.
+        """
         return self.goals
 
     def set_goals(self, goals: list[Goal]) -> None:
-        """ Replace world goals. """
+        """Replace world goals.
+
+        Args:
+            goals (list[Goal]): New list of goals.
+
+        Returns:
+            None.
+        """
         self.goals = goals
 
     def get_current_zone(self) -> Zone:
-        """ Get current zone. """
+        """Get current active zone.
+
+        Args:
+            None.
+
+        Returns:
+            Zone: Current zone.
+        """
         return self.current_zone
 
     def set_current_zone(self, zone: Zone) -> None:
-        """ Set current zone. """
+        """Set current active zone.
+
+        Args:
+            zone (Zone): Zone to activate.
+
+        Returns:
+            None.
+        """
         self.current_zone = zone
 
     def set_current_room_obj(self, room: Room) -> None:
-        """ Set current room by object reference. """
+        """Set current room by object reference.
+
+        Args:
+            room (Room): Room object to activate.
+
+        Returns:
+            None.
+        """
         self.current_room = room
 
     def set_player(self, player: Player) -> None:
-        """ Set the world player object. """
+        """Set the world player object.
+
+        Args:
+            player (Player): Player instance.
+
+        Returns:
+            None.
+        """
         self.player = player
 
     def set_current_room(self, room_id: int) -> None:
-        """ Set the Current Room """
+        """Set current room by ID within the current zone.
+
+        Args:
+            room_id (int): Room object ID.
+
+        Returns:
+            None.
+        """
         room: Room
         for room in self.current_zone.rooms:
             if room.get_object_id() == room_id:
                 self.current_room = room
 
     def examine_current_room(self) -> None:
-        """ Examine the current room """
+        """Print details about the current room.
+
+        Args:
+            None.
+
+        Returns:
+            None.
+        """
         print(f"\nYou are in the {self.current_room.get_name()}.\n")
         print_line(self.current_room.get_description()+"\n")
         self.current_room.list_connections()
@@ -125,11 +289,25 @@ class GameWorld:
         self.current_room.list_characters()
 
     def get_inventory(self) -> Inventory:
-        """ Get the player's inventory """
+        """Get the player's inventory.
+
+        Args:
+            None.
+
+        Returns:
+            Inventory: Player inventory object.
+        """
         return self.player.get_inventory()
 
     def examine_item(self, item_name: str) -> None:
-        """ Examine an item """
+        """Print details about an item in room or inventory.
+
+        Args:
+            item_name (str): Item name to inspect.
+
+        Returns:
+            None.
+        """
         inventory_item = self.get_inventory().contains(item_name)
         room_item = self.current_room.contains_item(item_name)
 
@@ -141,7 +319,14 @@ class GameWorld:
             print(f"\nThere is no {item_name} in the current room or in your inventory.")
 
     def use_item(self, item_name: str) -> None:
-        """ Use an item in the current room / your inventory """
+        """Attempt to use an inventory item in the current room.
+
+        Args:
+            item_name (str): Item name to use.
+
+        Returns:
+            None.
+        """
         if self.get_inventory().contains(item_name) is not None:
             item = self.get_inventory().contains(item_name)
             if item is not None:
@@ -150,7 +335,14 @@ class GameWorld:
             print(f"You are not carrying a {item_name}.")
 
     def pick_up(self, item_name: str) -> None:
-        """ Try to pick up an item """
+        """Attempt to pick up an item from the current room.
+
+        Args:
+            item_name (str): Item name to pick up.
+
+        Returns:
+            None.
+        """
         item = self.current_room.contains_item(item_name)
         if item is not None:
             if item.is_moveable():
@@ -164,7 +356,14 @@ class GameWorld:
             print(f"\nThere is no {item_name}.")
 
     def drop(self, item_name: str) -> None:
-        """ Try to drop an item """
+        """Attempt to drop an inventory item into the current room.
+
+        Args:
+            item_name (str): Item name to drop.
+
+        Returns:
+            None.
+        """
         item = self.get_inventory().contains(item_name)
         if item is not None:
             self.current_room.add_item(item)
@@ -174,7 +373,14 @@ class GameWorld:
             print(f"You are not carrying a {item_name}.")
 
     def list_goals(self) -> None:
-        """ List all of the player's goals """
+        """Print all world goals and their descriptions.
+
+        Args:
+            None.
+
+        Returns:
+            None.
+        """
         print("\nYour goals are:")
         goal: Goal
         for goal in self.goals:
@@ -182,7 +388,14 @@ class GameWorld:
             print(f"{goal.get_description()}")
 
     def check_goals(self) -> str:
-        """ Check all of the goals """
+        """Evaluate goals and return the current game status.
+
+        Args:
+            None.
+
+        Returns:
+            str: continue, win, or fail based on completed goals.
+        """
         goal: Goal
         for goal in self.goals:
             if not goal.is_complete():

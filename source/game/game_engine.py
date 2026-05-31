@@ -22,17 +22,17 @@ GAMES_PATH = "games"
 class GameEngine:
     """ The Game Engine """
     def __init__(self) -> None:
-        """ Constructor """
+        """Initialize the game engine."""
         self.game_world: GameWorld
         self.running: bool = True
         self.quit: bool = False
 
     def look_around(self) -> None:
-        """ Examine the current room """
+        """Examine and print details of the current room."""
         self.game_world.examine_current_room()
 
     def confirm_quit(self) -> None:
-        """ Confirm whether the player wants to quit """
+        """ Prompt the player to confirm quitting. """
         print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
@@ -43,7 +43,7 @@ class GameEngine:
         print("\nResuming game.")
 
     def confirm_new_game(self) -> None:
-        """ Confirm if the player wants to play a different game and load if yes """
+        """ Prompt the player to confirm loading a new game. """
         print("\nAre you sure you want to play a new game? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
@@ -54,7 +54,7 @@ class GameEngine:
             print("\nResuming game.")
 
     def confirm_restart(self) -> None:
-        """ Restart the game"""
+        """ Prompt the player to confirm restarting the current game. """
         print("\nAre you sure you want to restart the game? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
@@ -66,9 +66,20 @@ class GameEngine:
             print("\nResuming game.")
 
     def use_key(self, key: Item, lockable: Lockable) -> bool:
-        """ Use a key item to unlock a lockable item """
+        """Attempt to use an item as a key on a lockable object.
+
+        Args:
+            key (Item): Inventory item to use as a key.
+            lockable (Lockable): Lockable object to unlock.
+
+        Returns:
+            bool: True if unlock succeeded, otherwise False.
+        """
         if key.get_object_id() == lockable.get_key_id():
-            lockable.unlock(lockable.get_key_id())
+
+            key_id = lockable.get_key_id()
+            if key_id is not None:
+                lockable.unlock(key_id)
 
             if key.get_use_text():
                 print_line(f"\n{key.get_use_text()}\n\n")
@@ -83,9 +94,21 @@ class GameEngine:
         return False
 
     def unlock(self, lockable: Lockable) -> bool:
-        """ Attempt to unlock the lockable item """
+        """Try to unlock a lockable object using inventory contents.
+
+        Args:
+            lockable (Lockable): Lockable target object.
+
+        Returns:
+            bool: True if unlocked, otherwise False.
+        """
         print("\nThe " + lockable.get_display_name() + " is locked.", end='')
-        key = self.game_world.get_inventory().contains(lockable.get_key_id())
+        key_id = lockable.get_key_id()
+        if key_id is None:
+            print(" It does not seem to have a keyhole.")
+            return False
+
+        key = self.game_world.get_inventory().contains(key_id)
         if key is not None:
             if key.get_use_text():
                 print(".. but you have the " + key.get_display_name() + ".")
@@ -106,7 +129,15 @@ class GameEngine:
         return False
 
     def try_npc_reward_exchange(self, npc: NPC, item: Item) -> bool:
-        """Attempt to trade an item with an NPC that gives rewards."""
+        """Attempt to trade an item with a reward-giving NPC.
+
+        Args:
+            npc (NPC): NPC to interact with.
+            item (Item): Inventory item offered to the NPC.
+
+        Returns:
+            bool: True if the exchange was completed, otherwise False.
+        """
         if not npc.gives_reward() or npc.has_given_reward():
             return False
 
@@ -133,7 +164,11 @@ class GameEngine:
         return True
 
     def loading(self, filename: str | None) -> None:
-        """ Initial loading sequence. """
+        """Run initial world loading sequence.
+
+        Args:
+            filename (str | None): Optional world filename to load directly.
+        """
         loaded = False
         while not loaded:
             if filename is None:
@@ -146,7 +181,11 @@ class GameEngine:
                 loaded = True
 
     def run(self, filename: str | None) -> None:
-        """ Run the game - (optional) pass filename from command line parameters """
+        """Run the game loop for a selected world.
+
+        Args:
+            filename (str | None): Optional world filename passed from CLI.
+        """
 
         self.loading(filename)
 
@@ -506,7 +545,14 @@ class GameEngine:
             pass
 
     def load_world_from_file(self, filename: str) -> None:
-        """ Load the game world from the specified filename"""
+        """Load a world from file and print intro text.
+
+        Args:
+            filename (str): World filename in the games directory.
+
+        Returns:
+            None.
+        """
         self.game_world = load_world(filename)
         world_name = self.game_world.get_name()
 
@@ -526,7 +572,14 @@ class GameEngine:
         print("\nHINT: A good first move might be to \"Look Around\"!")
 
     def load_world(self) -> bool:
-        """ Ask for input to load the game world """
+        """Prompt the player to choose and load a world file.
+
+        Args:
+            None.
+
+        Returns:
+            bool: True if a world was loaded, False if user quit.
+        """
 
         print_file("logo.txt")
         print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
@@ -599,6 +652,13 @@ class GameEngine:
         return True
 
     def target_error(self) -> None:
-        """ Error message when user doesn't specify a target"""
+        """Print standard error for commands missing a target.
+
+        Args:
+            None.
+
+        Returns:
+            None.
+        """
         print("Please specify a target.")
         print("i.e. \"move north\", not just \"move\" or \"use key\", not just \"use\".")
