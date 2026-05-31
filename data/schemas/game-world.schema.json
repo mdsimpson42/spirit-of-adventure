@@ -3,10 +3,11 @@
   "$id": "https://spirit-of-adventure.local/schema/game-world.schema.json",
   "title": "Spirit of Adventure - Game World",
   "type": "object",
-  "required": ["title", "description", "zones", "connections", "goals"],
+  "required": ["title", "genre", "description", "zones", "connections", "goals"],
   "additionalProperties": false,
   "properties": {
     "title": { "type": "string", "minLength": 1 },
+    "genre": { "type": "string", "minLength": 1 },
     "description": { "type": "string", "minLength": 1 },
     "player": {
       "type": "object",

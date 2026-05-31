@@ -1,5 +1,6 @@
 """ The Game Engine """
 
+import json
 from os import listdir
 
 from source.game.game_world import GameWorld
@@ -527,9 +528,8 @@ class GameEngine:
     def load_world(self) -> bool:
         """ Ask for input to load the game world """
 
-        print("\n#####################################################################\n")
-        print("          Welcome to the 'Spirit of Adventure' Game Engine           \n")
-        print("#####################################################################")
+        print_file("logo.txt")
+        print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
         print("\nType \"help\" at any point if you get stuck.\n")
 
         print("First, please enter the name of the adventure you would like to play.")
@@ -542,7 +542,16 @@ class GameEngine:
 
         for file in listdir(GAMES_PATH):
             if file.endswith(file_type):
-                games.append(file[:len(file)-suffix_length])
+                game_name = file[:len(file)-suffix_length]
+
+                with open(GAMES_PATH + "/" + file, encoding="utf-8") as game_file:
+                    game_params = json.load(game_file)
+
+                games.append({
+                    "file_name": game_name,
+                    "title": game_params.get("title", game_name),
+                    "genre": game_params.get("genre")
+                })
 
         while True:
             print("::> Choose your adventure: ", end="")
@@ -553,20 +562,23 @@ class GameEngine:
 
                 idx = 1
                 for game in games:
-                    print(str(idx) + " - " + game)
+                    game_title = game["title"]
+                    game_genre = game.get("genre")
+                    genre_suffix = f" [{game_genre}]" if game_genre else ""
+                    print(str(idx) + " - " + game_title + genre_suffix)
                     idx += 1
 
                 print("\nHINT: You can select games by name or ID.\n")
             elif input_text == "help":
                 print_file("help.txt")
                 print("")
-            elif input_text == "quit":
+            elif input_text == "quit" or input_text == "exit":
                 print("\nGoodbye!\n")
                 return False
             elif string_to_int(input_text):
                 idx = int(input_text)
                 if 0 < idx <= len(games):
-                    self.load_world_from_file(games[idx-1]+file_type)
+                    self.load_world_from_file(games[idx-1]["file_name"] + file_type)
                     break
                 print("\nInvalid Game ID - Please enter a number between 1 and "+str(len(games))+".\n")
             elif input_text == "":
@@ -574,8 +586,8 @@ class GameEngine:
             else:
                 found: bool = False
                 for game in games:
-                    if game == input_text:
-                        self.load_world_from_file(game+file_type)
+                    if input_text in [game["title"], game["file_name"]]:
+                        self.load_world_from_file(game["file_name"] + file_type)
                         found = True
                         break
                 else:
