@@ -1,4 +1,4 @@
-""" A class to represent an Item that the player can interact with """
+""" An Item in the game world that the player can interact with """
 
 from typing import Any
 
@@ -6,7 +6,7 @@ from source.entities.object import Object
 
 
 class Item(Object):
-    """ An Item in the game world that the player can interact with. """
+    """ Base class for all Items in the game world. """
 
     def __init__(self, **params: Any) -> None:
         """Initialize an item from serialized parameters.

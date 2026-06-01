@@ -7,9 +7,9 @@ from source.entities.object import Object
 
 class Connection(Object):
     """
-        A connection between two Rooms (i.e. an archway or portal).
-        The player may see and pass through a Connection.
-        If you want the connection to be closed or locked, use a Door instead.
+        A connection between two Rooms (i.e. an archway or portal). The player may see
+        and pass through a Connection. If you want the connection to be closed or locked,
+        use a Door instead.
     """
 
     def __init__(self, **params: Any) -> None:

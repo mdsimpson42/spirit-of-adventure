@@ -14,13 +14,10 @@ class NPC(Object):
 
         Args:
             **params (Any): NPC fields including dialogue, reward, and behavior flags.
-
-        Returns:
-            None.
         """
         super().__init__(**params)
 
-        self.greeting = params["greeting"]
+        self.greeting: str = params["greeting"]
 
         if "reward-phrase" in params:
             self.reward_phrase: str | None = params["reward-phrase"]
@@ -28,7 +25,7 @@ class NPC(Object):
             self.reward_phrase = None
 
         if "post-reward-phrase" in params:
-            self.post_reward_phrase = params["post-reward-phrase"]
+            self.post_reward_phrase: str | None = params["post-reward-phrase"]
         else:
             self.post_reward_phrase = None
 
@@ -54,7 +51,7 @@ class NPC(Object):
             self.disappears = True
 
     def get_greeting(self) -> str:
-        """Get the greeting spoken when no trade occurs.
+        """ The phrase spoken when you interact with the NPC without the required item
 
         Returns:
             str: Rendered greeting line.
@@ -81,7 +78,7 @@ class NPC(Object):
         """Check whether this NPC can give a reward.
 
         Returns:
-            bool: True if the NPC has a reward mechanic configured.
+            bool: True if the NPC has a reward item mechanic configured.
         """
         return self.has_reward
 
@@ -150,9 +147,6 @@ class NPC(Object):
 
         Args:
             greeting (str): Dialogue line for normal interactions.
-
-        Returns:
-            None.
         """
         self.greeting = greeting
 
@@ -161,9 +155,6 @@ class NPC(Object):
 
         Args:
             reward_phrase (str | None): Reward dialogue, or None to clear.
-
-        Returns:
-            None.
         """
         self.reward_phrase = reward_phrase
 
@@ -172,9 +163,6 @@ class NPC(Object):
 
         Args:
             post_reward_phrase (str | None): Follow-up dialogue, or None to clear.
-
-        Returns:
-            None.
         """
         self.post_reward_phrase = post_reward_phrase
 
@@ -183,17 +171,11 @@ class NPC(Object):
 
         Args:
             required_item (int | None): Item ID required by this NPC, or None.
-
-        Returns:
-            None.
         """
         self.required_item_id = required_item
 
     def get_alt_description(self) -> str | None:
         """Get alternate description text used after reward completion.
-
-        Args:
-            None.
 
         Returns:
             str | None: Alternate description, or None if unset.
@@ -205,9 +187,6 @@ class NPC(Object):
 
         Args:
             alt_description (str | None): Replacement post-reward description, or None.
-
-        Returns:
-            None.
         """
         self.alt_description = alt_description
 
@@ -216,9 +195,6 @@ class NPC(Object):
 
         Args:
             reward_item (Item | None): New reward item, or None.
-
-        Returns:
-            None.
         """
         self.reward_item = reward_item
         self.has_reward = reward_item is not None
@@ -228,9 +204,6 @@ class NPC(Object):
 
         Args:
             has_reward (bool): Whether this NPC should be considered reward-capable.
-
-        Returns:
-            None.
         """
         self.has_reward = has_reward
 
@@ -239,8 +212,5 @@ class NPC(Object):
 
         Args:
             disappears (bool): Disappearance behavior flag.
-
-        Returns:
-            None.
         """
         self.disappears = disappears

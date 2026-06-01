@@ -17,7 +17,7 @@ class Openable(Object):
         super().__init__(**params)
 
         if "open" in params:
-            self.open = params["open"]
+            self.open: bool = params["open"]
         else:
             self.open = False
 

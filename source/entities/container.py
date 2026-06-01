@@ -7,7 +7,7 @@ from source.entities.lockable import Lockable
 
 
 class Container(Item, Lockable):
-    """ A Container that holds Items (e.g a Box or Chest)"""
+    """ A Container that holds Items (e.g a Box or Chest) """
 
     def __init__(self, **params: Any) -> None:
         """Initialize a container and its initial contents.
@@ -18,14 +18,14 @@ class Container(Item, Lockable):
         Item.__init__(self, **params)
         Lockable.__init__(self, **params)
 
-        self.contents = []
+        self.contents: list[Item] = []
 
         for item in params["items"]:
             item = Item(**item)
             self.contents.append(item)
 
     def list_contents(self) -> None:
-        """Print the contents of the container."""
+        """ Print the contents of the container. """
         if len(self.contents) != 0:
             print("The " + self.get_name() + " contains:")
             for item in self.contents:
@@ -50,7 +50,7 @@ class Container(Item, Lockable):
         return None
 
     def remove(self, item_name: str) -> Item | None:
-        """Remove an item from the container by name.
+        """Remove the named an item from the container by name.
 
         Args:
             item_name (str): Name of the item to remove.
@@ -77,7 +77,7 @@ class Container(Item, Lockable):
         return rewards
 
     def get_contents(self) -> list[Item]:
-        """Get current container contents.
+        """Get the current container contents.
 
         Returns:
             list[Item]: All the items currently inside the container.
@@ -85,7 +85,7 @@ class Container(Item, Lockable):
         return self.contents
 
     def set_contents(self, contents: list[Item]) -> None:
-        """Replace container contents.
+        """Replace the container's contents.
 
         Args:
             contents (list[Item]): New list of contained items.

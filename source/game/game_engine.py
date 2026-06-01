@@ -549,9 +549,6 @@ class GameEngine:
 
         Args:
             filename (str): World filename in the games directory.
-
-        Returns:
-            None.
         """
         self.game_world = load_world(filename)
         world_name = self.game_world.get_name()
@@ -573,9 +570,6 @@ class GameEngine:
 
     def load_world(self) -> bool:
         """Prompt the player to choose and load a world file.
-
-        Args:
-            None.
 
         Returns:
             bool: True if a world was loaded, False if user quit.
@@ -652,13 +646,6 @@ class GameEngine:
         return True
 
     def target_error(self) -> None:
-        """Print standard error for commands missing a target.
-
-        Args:
-            None.
-
-        Returns:
-            None.
-        """
+        """ Print standard error for commands missing a target. """
         print("Please specify a target.")
         print("i.e. \"move north\", not just \"move\" or \"use key\", not just \"use\".")

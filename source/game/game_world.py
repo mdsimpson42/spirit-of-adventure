@@ -18,9 +18,6 @@ class GameWorld:
             name (str): Display title of the game world.
             filename (str): Source world filename.
             description (str): Narrative world description.
-
-        Returns:
-            None.
         """
         self.name = name
         self.filename = filename
@@ -36,9 +33,6 @@ class GameWorld:
 
         Args:
             zone (Zone): Zone to append.
-
-        Returns:
-            None.
         """
         self.zones.append(zone)
 
@@ -65,29 +59,16 @@ class GameWorld:
 
         Args:
             goal (Goal): Goal to append.
-
-        Returns:
-            None.
         """
         self.goals.append(goal)
 
     def final_setup(self) -> None:
-        """Perform final world initialization after loading.
-
-        Args:
-            None.
-
-        Returns:
-            None.
-        """
+        """ Perform final world initialization after loading. """
         self.current_zone = self.zones[0]
         self.current_room = self.current_zone.rooms[0]
 
     def get_name(self) -> str:
         """Get world name.
-
-        Args:
-            None.
 
         Returns:
             str: World title.
@@ -97,9 +78,6 @@ class GameWorld:
     def get_filename(self) -> str:
         """Get source filename for this world.
 
-        Args:
-            None.
-
         Returns:
             str: World filename.
         """
@@ -107,9 +85,6 @@ class GameWorld:
 
     def get_description(self) -> str:
         """Get world description text.
-
-        Args:
-            None.
 
         Returns:
             str: Narrative description.
@@ -119,9 +94,6 @@ class GameWorld:
     def get_current_room(self) -> Room:
         """Get the currently active room.
 
-        Args:
-            None.
-
         Returns:
             Room: Current room object.
         """
@@ -129,9 +101,6 @@ class GameWorld:
 
     def get_player(self) -> Player:
         """Get the player object.
-
-        Args:
-            None.
 
         Returns:
             Player: Player instance for this world.
@@ -143,9 +112,6 @@ class GameWorld:
 
         Args:
             name (str): New world title.
-
-        Returns:
-            None.
         """
         self.name = name
 
@@ -154,9 +120,6 @@ class GameWorld:
 
         Args:
             filename (str): World filename.
-
-        Returns:
-            None.
         """
         self.filename = filename
 
@@ -165,17 +128,11 @@ class GameWorld:
 
         Args:
             description (str): New narrative description.
-
-        Returns:
-            None.
         """
         self.description = description
 
     def get_zones(self) -> list[Zone]:
         """Get all zones in the world.
-
-        Args:
-            None.
 
         Returns:
             list[Zone]: Loaded zones.
@@ -187,17 +144,11 @@ class GameWorld:
 
         Args:
             zones (list[Zone]): New zone list.
-
-        Returns:
-            None.
         """
         self.zones = zones
 
     def get_goals(self) -> list[Goal]:
         """Get all goals in the world.
-
-        Args:
-            None.
 
         Returns:
             list[Goal]: Goal definitions.
@@ -209,17 +160,11 @@ class GameWorld:
 
         Args:
             goals (list[Goal]): New list of goals.
-
-        Returns:
-            None.
         """
         self.goals = goals
 
     def get_current_zone(self) -> Zone:
         """Get current active zone.
-
-        Args:
-            None.
 
         Returns:
             Zone: Current zone.
@@ -231,9 +176,6 @@ class GameWorld:
 
         Args:
             zone (Zone): Zone to activate.
-
-        Returns:
-            None.
         """
         self.current_zone = zone
 
@@ -242,9 +184,6 @@ class GameWorld:
 
         Args:
             room (Room): Room object to activate.
-
-        Returns:
-            None.
         """
         self.current_room = room
 
@@ -253,9 +192,6 @@ class GameWorld:
 
         Args:
             player (Player): Player instance.
-
-        Returns:
-            None.
         """
         self.player = player
 
@@ -264,9 +200,6 @@ class GameWorld:
 
         Args:
             room_id (int): Room object ID.
-
-        Returns:
-            None.
         """
         room: Room
         for room in self.current_zone.rooms:
@@ -274,14 +207,7 @@ class GameWorld:
                 self.current_room = room
 
     def examine_current_room(self) -> None:
-        """Print details about the current room.
-
-        Args:
-            None.
-
-        Returns:
-            None.
-        """
+        """ Print details about the current room. """
         print(f"\nYou are in the {self.current_room.get_name()}.\n")
         print_line(self.current_room.get_description()+"\n")
         self.current_room.list_connections()
@@ -290,9 +216,6 @@ class GameWorld:
 
     def get_inventory(self) -> Inventory:
         """Get the player's inventory.
-
-        Args:
-            None.
 
         Returns:
             Inventory: Player inventory object.
@@ -304,9 +227,6 @@ class GameWorld:
 
         Args:
             item_name (str): Item name to inspect.
-
-        Returns:
-            None.
         """
         inventory_item = self.get_inventory().contains(item_name)
         room_item = self.current_room.contains_item(item_name)
@@ -323,9 +243,6 @@ class GameWorld:
 
         Args:
             item_name (str): Item name to use.
-
-        Returns:
-            None.
         """
         if self.get_inventory().contains(item_name) is not None:
             item = self.get_inventory().contains(item_name)
@@ -339,9 +256,6 @@ class GameWorld:
 
         Args:
             item_name (str): Item name to pick up.
-
-        Returns:
-            None.
         """
         item = self.current_room.contains_item(item_name)
         if item is not None:
@@ -360,9 +274,6 @@ class GameWorld:
 
         Args:
             item_name (str): Item name to drop.
-
-        Returns:
-            None.
         """
         item = self.get_inventory().contains(item_name)
         if item is not None:
@@ -373,14 +284,7 @@ class GameWorld:
             print(f"You are not carrying a {item_name}.")
 
     def list_goals(self) -> None:
-        """Print all world goals and their descriptions.
-
-        Args:
-            None.
-
-        Returns:
-            None.
-        """
+        """ Print all world goals and their descriptions. """
         print("\nYour goals are:")
         goal: Goal
         for goal in self.goals:
@@ -389,9 +293,6 @@ class GameWorld:
 
     def check_goals(self) -> str:
         """Evaluate goals and return the current game status.
-
-        Args:
-            None.
 
         Returns:
             str: continue, win, or fail based on completed goals.

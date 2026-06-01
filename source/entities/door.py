@@ -19,6 +19,6 @@ class Door(Connection, Lockable):
         Lockable.__init__(self, **params)
 
     def set_open(self) -> None:
-        """Open the door and clear any locked state. """
+        """ Set the door to open and unlock it. """
         self.locked = False
         super().set_open()
