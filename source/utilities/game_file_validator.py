@@ -13,7 +13,14 @@ from typing import Any
 
 
 def _iter_item_like_nodes(world: dict[str, Any]) -> list[dict[str, Any]]:
-    """Collect all item-like objects that can be referenced by ID."""
+    """Collect all item-like objects that can be referenced by ID.
+
+    Args:
+        world (dict[str, Any]): Parsed world JSON object.
+
+    Returns:
+        list[dict[str, Any]]: Item-like nodes from inventory, rooms, containers, and rewards.
+    """
     nodes: list[dict[str, Any]] = []
 
     for item in world.get("inventory", []):
@@ -53,7 +60,14 @@ def _iter_item_like_nodes(world: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _collect_ids(nodes: list[dict[str, Any]]) -> set[int]:
-    """Collect integer IDs from object nodes."""
+    """Collect integer IDs from object nodes.
+
+    Args:
+        nodes (list[dict[str, Any]]): List of JSON object nodes.
+
+    Returns:
+        set[int]: Distinct integer IDs found in the nodes.
+    """
     ids: set[int] = set()
     for node in nodes:
         node_id = node.get("id")
@@ -63,7 +77,15 @@ def _collect_ids(nodes: list[dict[str, Any]]) -> set[int]:
 
 
 def _find_duplicate_ids(nodes: list[dict[str, Any]], label: str) -> list[str]:
-    """Find duplicate IDs in a list of object nodes."""
+    """Find duplicate IDs in a list of object nodes.
+
+    Args:
+        nodes (list[dict[str, Any]]): List of JSON object nodes.
+        label (str): Label used in error messages.
+
+    Returns:
+        list[str]: Duplicate-ID error messages.
+    """
     counts: dict[int, int] = {}
     for node in nodes:
         node_id = node.get("id")
@@ -76,7 +98,14 @@ def _find_duplicate_ids(nodes: list[dict[str, Any]], label: str) -> list[str]:
 
 
 def validate_world(world: dict[str, Any]) -> list[str]:
-    """Return semantic validation errors for a parsed world dict."""
+    """Validate semantic cross-references in a parsed world object.
+
+    Args:
+        world (dict[str, Any]): Parsed world JSON object.
+
+    Returns:
+        list[str]: Validation error messages. Empty when valid.
+    """
     errors: list[str] = []
 
     zones = [z for z in world.get("zones", []) if isinstance(z, dict)]
@@ -164,7 +193,14 @@ def validate_world(world: dict[str, Any]) -> list[str]:
 
 
 def validate_file(file_path: Path) -> list[str]:
-    """Load and validate one world file."""
+    """Load and validate one world file.
+
+    Args:
+        file_path (Path): Path to a world JSON file.
+
+    Returns:
+        list[str]: Validation error messages. Empty when valid.
+    """
     try:
         with file_path.open("r", encoding="utf-8") as handle:
             world = json.load(handle)
@@ -180,7 +216,14 @@ def validate_file(file_path: Path) -> list[str]:
 
 
 def _discover_game_files(root: Path) -> list[Path]:
-    """Find all game JSON files in the games directory."""
+    """Find all game JSON files in the games directory.
+
+    Args:
+        root (Path): Repository root path.
+
+    Returns:
+        list[Path]: Sorted list of discovered game files.
+    """
     games_dir = root / "games"
     if not games_dir.is_dir():
         return []
@@ -189,7 +232,14 @@ def _discover_game_files(root: Path) -> list[Path]:
 
 
 def main() -> int:
-    """CLI entry point."""
+    """Run validator CLI.
+
+    Args:
+        None.
+
+    Returns:
+        int: Process exit code.
+    """
     parser = argparse.ArgumentParser(
         description="Validate Spirit of Adventure game files for cross-reference integrity."
     )

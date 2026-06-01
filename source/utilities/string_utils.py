@@ -4,7 +4,14 @@ MAX_CHARS_PER_LINE = 70
 
 
 def string_to_int(text: str) -> bool:
-    """ Test if a string can be converted to an int """
+    """Check whether a string can be parsed as an integer.
+
+    Args:
+        text (str): Input string to evaluate.
+
+    Returns:
+        bool: True if conversion to int succeeds, otherwise False.
+    """
     try:
         int(text)
         return True
@@ -13,7 +20,14 @@ def string_to_int(text: str) -> bool:
 
 
 def get_opposite(direction: str) -> str | None:
-    """ Get the opposite of a direction """
+    """Get the opposite cardinal or vertical direction.
+
+    Args:
+        direction (str): Direction keyword.
+
+    Returns:
+        str | None: Opposite direction if known, otherwise None.
+    """
     result = None
     if direction == "north":
         result = "south"
@@ -32,8 +46,14 @@ def get_opposite(direction: str) -> str | None:
 
 
 def print_line(text: str) -> None:
-    """ Print text strings to screen and wrap at a
-    certain number of characters """
+    """Print text with wrapping at the configured line length.
+
+    Args:
+        text (str): Text to print.
+
+    Returns:
+        None.
+    """
     num_chars = len(text)
 
     if num_chars <= MAX_CHARS_PER_LINE:

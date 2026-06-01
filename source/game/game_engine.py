@@ -11,7 +11,7 @@ from source.entities.door import Door
 from source.entities.npc import NPC
 from source.entities.item import Item
 from source.entities.lockable import Lockable
-from source.game.commands import Commands, get_command, load_commands
+from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import string_to_int, get_opposite, print_line
 from source.utilities.file_utils import print_file
@@ -22,57 +22,43 @@ GAMES_PATH = "games"
 class GameEngine:
     """ The Game Engine """
     def __init__(self) -> None:
-        """ Constructor """
+        """Initialize the game engine."""
         self.game_world: GameWorld
         self.running: bool = True
         self.quit: bool = False
 
-    def get_game_world(self) -> GameWorld:
-        """ Get loaded game world. """
-        return self.game_world
-
-    def set_game_world(self, game_world: GameWorld) -> None:
-        """ Set loaded game world. """
-        self.game_world = game_world
-
-    def is_running(self) -> bool:
-        """ Get running state. """
-        return self.running
-
     def look_around(self) -> None:
-        """ Examine the current room """
-        if self.game_world is None:
-            return
+        """Examine and print details of the current room."""
         self.game_world.examine_current_room()
 
     def confirm_quit(self) -> None:
-        """ Confirm whether the player wants to quit """
+        """ Prompt the player to confirm quitting. """
         print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
-        if response == "yes":
+        if response in ("yes", "y"):
             self.quit = True
             print("")
             return
         print("\nResuming game.")
 
     def confirm_new_game(self) -> None:
-        """ Confirm if the player wants to play a different game and load if yes """
+        """ Prompt the player to confirm loading a new game. """
         print("\nAre you sure you want to play a new game? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
-        if response == "yes":
+        if response in ("yes", "y"):
             print("\nExiting current game...\n")
             self.load_world()
         else:
             print("\nResuming game.")
 
     def confirm_restart(self) -> None:
-        """ Restart the game"""
+        """ Prompt the player to confirm restarting the current game. """
         print("\nAre you sure you want to restart the game? (\"yes\" to confirm)\n")
         print("::> ", end="")
         response = input()
-        if response == "yes":
+        if response in ("yes", "y"):
             print("\nRestarting current game...")
             filename = self.game_world.get_filename()
             self.load_world_from_file(filename)
@@ -80,9 +66,20 @@ class GameEngine:
             print("\nResuming game.")
 
     def use_key(self, key: Item, lockable: Lockable) -> bool:
-        """ Use a key item to unlock a lockable item """
+        """Attempt to use an item as a key on a lockable object.
+
+        Args:
+            key (Item): Inventory item to use as a key.
+            lockable (Lockable): Lockable object to unlock.
+
+        Returns:
+            bool: True if unlock succeeded, otherwise False.
+        """
         if key.get_object_id() == lockable.get_key_id():
-            lockable.unlock(lockable.get_key_id())
+
+            key_id = lockable.get_key_id()
+            if key_id is not None:
+                lockable.unlock(key_id)
 
             if key.get_use_text():
                 print_line(f"\n{key.get_use_text()}\n\n")
@@ -97,9 +94,21 @@ class GameEngine:
         return False
 
     def unlock(self, lockable: Lockable) -> bool:
-        """ Attempt to unlock the lockable item """
+        """Try to unlock a lockable object using inventory contents.
+
+        Args:
+            lockable (Lockable): Lockable target object.
+
+        Returns:
+            bool: True if unlocked, otherwise False.
+        """
         print("\nThe " + lockable.get_display_name() + " is locked.", end='')
-        key = self.game_world.get_inventory().contains(lockable.get_key_id())
+        key_id = lockable.get_key_id()
+        if key_id is None:
+            print(" It does not seem to have a keyhole.")
+            return False
+
+        key = self.game_world.get_inventory().contains(key_id)
         if key is not None:
             if key.get_use_text():
                 print(".. but you have the " + key.get_display_name() + ".")
@@ -119,9 +128,47 @@ class GameEngine:
         print(" You do not have the required item to open it.")
         return False
 
-    def run(self, filename: str | None) -> None:
-        """ Run the game - (optional) pass filename from command line parameters """
+    def try_npc_reward_exchange(self, npc: NPC, item: Item) -> bool:
+        """Attempt to trade an item with a reward-giving NPC.
 
+        Args:
+            npc (NPC): NPC to interact with.
+            item (Item): Inventory item offered to the NPC.
+
+        Returns:
+            bool: True if the exchange was completed, otherwise False.
+        """
+        if not npc.gives_reward() or npc.has_given_reward():
+            return False
+
+        required_item_id = npc.get_required_item()
+        if required_item_id is None or item.get_object_id() != required_item_id:
+            return False
+
+        item_name = item.get_display_name()
+        character_name = npc.get_display_name()
+        print((f"\nYou give the {item_name} to {character_name}."))
+
+        self.game_world.get_inventory().remove_item(item.get_name())
+
+        print(npc.get_reward_phrase())
+        reward_item: Item | None = npc.remove_reward_item()
+        if reward_item is not None:
+            self.game_world.get_inventory().add_item(reward_item)
+            print((f"{character_name} gives you the {reward_item.get_display_name()}."))
+
+        if npc.does_disappear():
+            self.game_world.get_current_room().remove_character(npc.get_name())
+            print(f"The {character_name} leaves.")
+
+        return True
+
+    def loading(self, filename: str | None) -> None:
+        """Run initial world loading sequence.
+
+        Args:
+            filename (str | None): Optional world filename to load directly.
+        """
         loaded = False
         while not loaded:
             if filename is None:
@@ -133,17 +180,24 @@ class GameEngine:
                 self.load_world_from_file(filename)
                 loaded = True
 
+    def run(self, filename: str | None) -> None:
+        """Run the game loop for a selected world.
+
+        Args:
+            filename (str | None): Optional world filename passed from CLI.
+        """
+
+        self.loading(filename)
+
+        # Main game loop
         status = "continue"
         while status == "continue":
 
             print("\n::> Enter a command: ", end="")
-            input_text = input()                                                       # get input
-            input_text = ''.join(e for e in input_text if e.isalnum() or e == ' ')     # remove special characters
-            input_text = " ".join(input_text.split())                                  # remove extraneous spaces
-            input_text = input_text.lower()                                            # to lower case
-
-            commands = input_text.split(' ')
-            command = get_command(input_text)
+            input_text = input()
+            parsed_command = parse_command(input_text)
+            input_text = parsed_command.normalized_text
+            command = parsed_command.command
 
             if command == Commands.NONE:
                 print("\nPlease enter a command.")
@@ -198,8 +252,8 @@ class GameEngine:
                 self.game_world.current_room.list_characters()
 
             elif command == Commands.MOVE:
-                if len(commands) > 1:
-                    direction = commands[1]
+                direction = parsed_command.target
+                if direction:
                     connection: Connection | None = self.game_world.get_current_room().get_connection(direction)
                     if connection is not None:
                         go_on = False
@@ -229,19 +283,8 @@ class GameEngine:
                     print("\nPlease specify a direction.")
 
             elif command == Commands.INSPECT:
-                if "the" in commands:
-                    commands.remove("the")
-                if "at" in commands:
-                    commands.remove("at")
-                if "to" in commands:
-                    commands.remove("to")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -272,7 +315,7 @@ class GameEngine:
 
                         continue
 
-                    direction = commands[1]
+                    direction = item_name
                     connection = self.game_world.get_current_room().get_connection(direction)
                     if connection is not None:
                         print(f"\nTo the {connection.get_direction()} is the {connection.get_display_name()}.")
@@ -305,17 +348,8 @@ class GameEngine:
                     print("\nPlease specify a target.")
 
             elif command == Commands.TAKE:
-                if "the" in commands:
-                    commands.remove("the")
-                if "up" in commands:
-                    commands.remove("up")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -336,20 +370,8 @@ class GameEngine:
                     print("\nPlease specify a target item.")
 
             elif command == Commands.DROP:
-                if "the" in commands:
-                    commands.remove("the")
-                if "down" in commands:
-                    commands.remove("down")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
-
-                    if "the" in commands:
-                        commands.remove("the")
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
@@ -362,15 +384,8 @@ class GameEngine:
                     print("\nSpecify a target item")
 
             elif command == Commands.USE:
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     used = False
 
@@ -389,27 +404,9 @@ class GameEngine:
                                 if used:
                                     break
                         for character in self.game_world.current_room.characters:
-                            if character.gives_reward():
-                                if item.get_object_id() == character.get_required_item():
-                                    if not character.has_given_reward():
-                                        item_name = item.get_display_name()
-                                        character_name = character.get_display_name()
-                                        print((f"\nYou give the {item_name} to {character_name}."))
-
-                                        self.game_world.get_inventory().remove_item(item.get_name())
-
-                                        print(character.get_reward_phrase())
-                                        reward_item: Item | None = character.remove_reward_item()
-                                        if reward_item is not None:
-                                            self.game_world.get_inventory().add_item(reward_item)
-                                            print((f"{character_name} gives you the {reward_item.get_display_name()}."))
-
-                                        if character.does_disappear():
-                                            self.game_world.get_current_room().remove_character(character.get_name())
-                                            print(f"The {character_name} leaves.")
-
-                                        used = True
-                                        break
+                            if self.try_npc_reward_exchange(character, item):
+                                used = True
+                                break
                         if not used:
                             print(f"\nYou cannot use the {item_name} here.")
                     else:
@@ -418,15 +415,8 @@ class GameEngine:
                     print("\nSpecify a target item.")
 
             elif command == Commands.OPEN:
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -461,15 +451,8 @@ class GameEngine:
                     print("\nPlease specify a target item.")
 
             elif command == Commands.UNLOCK:
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
@@ -494,47 +477,27 @@ class GameEngine:
                     print("\nSpecify a target item.")
 
             elif command == Commands.TALK:
-
-                if "to" in commands:
-                    commands.remove("to")
-                if "the" in commands:
-                    commands.remove("the")
-
-                if len(commands) > 1:
-                    item_name = commands[1]
-
-                    if len(commands) > 2:
-                        for i in range(2, len(commands)):
-                            item_name += " " + commands[i]
+                item_name = parsed_command.target
+                if item_name:
 
                     npc: NPC | None
                     npc = self.game_world.current_room.contains_character(item_name)
                     if npc is not None:
                         if npc.gives_reward():
-                            if not npc.has_given_reward():
+                            if npc.has_given_reward():
+                                print(npc.get_post_reward_phrase())
+                            else:
                                 required_item_id = npc.get_required_item()
                                 if required_item_id is not None:
-                                    item = self.game_world.get_inventory().contains(required_item_id)
-                                    if item is not None:
-                                        print((f"\nYou give the {item_name} to {character_name}."))
-
-                                        self.game_world.get_inventory().remove_item(item.get_name())
-
-                                        print(npc.get_reward_phrase())
-                                        reward = npc.remove_reward_item()
-                                        if reward is not None:
-                                            self.game_world.get_inventory().add_item(reward)
-                                            print((f"{character_name} gives you the {reward.get_display_name()}."))
-
-                                        if npc.does_disappear():
-                                            self.game_world.get_current_room().remove_character(npc.get_name())
-                                            print(f"The {character_name} leaves.")
+                                    required_item = self.game_world.get_inventory().contains(required_item_id)
+                                    if required_item is not None:
+                                        self.try_npc_reward_exchange(npc, required_item)
+                                    else:
+                                        print(npc.get_greeting())
                                 else:
                                     print(npc.get_greeting())
-                            else:
-                                print(npc.get_post_reward_phrase())
                         else:
-                            print(character.get_greeting())
+                            print(npc.get_greeting())
                     else:
                         print(f"\nThere is no {item_name} to talk to.")
                 else:
@@ -582,7 +545,11 @@ class GameEngine:
             pass
 
     def load_world_from_file(self, filename: str) -> None:
-        """ Load the game world from the specified filename"""
+        """Load a world from file and print intro text.
+
+        Args:
+            filename (str): World filename in the games directory.
+        """
         self.game_world = load_world(filename)
         world_name = self.game_world.get_name()
 
@@ -602,7 +569,11 @@ class GameEngine:
         print("\nHINT: A good first move might be to \"Look Around\"!")
 
     def load_world(self) -> bool:
-        """ Ask for input to load the game world """
+        """Prompt the player to choose and load a world file.
+
+        Returns:
+            bool: True if a world was loaded, False if user quit.
+        """
 
         print_file("logo.txt")
         print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
@@ -675,6 +646,6 @@ class GameEngine:
         return True
 
     def target_error(self) -> None:
-        """ Error message when user doesn't specify a target"""
+        """ Print standard error for commands missing a target. """
         print("Please specify a target.")
-        print("i.e. \"move north\", not just \"move\".")
+        print("i.e. \"move north\", not just \"move\" or \"use key\", not just \"use\".")

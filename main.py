@@ -1,4 +1,4 @@
-""" Spirit of Adventure - Main File """
+""" Spirit of Adventure - Point of entry for the application. """
 
 import sys
 
@@ -6,7 +6,7 @@ from source.game.game_engine import GameEngine
 
 
 def main() -> None:
-    """ Main Method - Run the Game """
+    """ Initialise and run the game engine. """
 
     if len(sys.argv) > 1:
         print('Argument List:', str(sys.argv))

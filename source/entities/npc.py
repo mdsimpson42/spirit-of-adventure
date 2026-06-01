@@ -10,75 +10,113 @@ class NPC(Object):
     """ A non-player character that the player can interact with. """
 
     def __init__(self, **params: Any) -> None:
+        """Initialize an NPC from serialized world data.
+
+        Args:
+            **params (Any): NPC fields including dialogue, reward, and behavior flags.
+        """
         super().__init__(**params)
 
-        self.greeting = params["greeting"]
+        self.greeting: str = params["greeting"]
 
         if "reward-phrase" in params:
-            self.reward_phrase = params["reward-phrase"]
+            self.reward_phrase: str | None = params["reward-phrase"]
         else:
             self.reward_phrase = None
 
         if "post-reward-phrase" in params:
-            self.post_reward_phrase = params["post-reward-phrase"]
+            self.post_reward_phrase: str | None = params["post-reward-phrase"]
         else:
             self.post_reward_phrase = None
 
         if "required-item" in params:
-            self.required_item = params["required-item"]
+            self.required_item_id: int | None = params["required-item"]
         else:
-            self.required_item = None
+            self.required_item_id = None
 
         if "alt-description" in params:
-            self.alt_description = params["alt-description"]
+            self.alt_description: str | None = params["alt-description"]
         else:
             self.alt_description = None
 
-        self.reward_item: Item | None
-
         if "reward" in params:
-            self.reward_item = Item(**params["reward"])
-            self.has_reward = True
+            self.reward_item: Item | None = Item(**params["reward"])
+            self.has_reward: bool = True
         else:
             self.reward_item = None
             self.has_reward = False
 
-        self.disappears = False
+        self.disappears: bool = False
         if "disappears" in params:
             self.disappears = True
 
     def get_greeting(self) -> str:
-        """ The phrase spoken when you interact with them without the required item """
+        """ The phrase spoken when you interact with the NPC without the required item
+
+        Returns:
+            str: Rendered greeting line.
+        """
         return f"\n\"{self.greeting},\" says {self.display_name}."
 
     def get_reward_phrase(self) -> str:
-        """ The phrase spoken when you have the required item """
+        """Get the phrase spoken during a successful reward exchange.
+
+        Returns:
+            str: Rendered reward phrase.
+        """
         return f"\n\"{self.reward_phrase},\" says {self.display_name}."
 
     def get_post_reward_phrase(self) -> str:
-        """ The phrase said after the reward has been given """
+        """Get the phrase spoken after the reward has already been given.
+
+        Returns:
+            str: Rendered post-reward phrase.
+        """
         return f"\n\"{self.post_reward_phrase},\" says {self.get_name()}."
 
     def gives_reward(self) -> bool:
-        """ Check if the character has a reward to give """
+        """Check whether this NPC can give a reward.
+
+        Returns:
+            bool: True if the NPC has a reward item mechanic configured.
+        """
         return self.has_reward
 
     def get_required_item(self) -> int | None:
-        """ The Item required to get the reward """
-        return self.required_item
+        """Get the required item ID for receiving a reward.
+
+        Returns:
+            int | None: Required item ID, or None if no item is required.
+        """
+        return self.required_item_id
 
     def has_given_reward(self) -> bool:
-        """ Have they given their reward? """
+        """Check whether this NPC has already given its reward.
+
+        Returns:
+            bool: True when reward item is no longer available.
+        """
         return self.reward_item is None
 
     def remove_reward_item(self) -> Item | None:
-        """ The Item required to get the reward """
+        """Remove and return the current reward item.
+
+        Returns:
+            Item | None: Reward item if present, otherwise None.
+        """
         reward = self.reward_item
         self.reward_item = None
         return reward
 
     def get_reward_item(self) -> Item:
-        """ Get their reward Item """
+        """Get and consume the reward item.
+
+        Returns:
+            Item: The reward item.
+
+        Raises:
+            ValueError: If no reward item is available.
+        """
         reward = self.reward_item
         if reward is None:
             raise ValueError("No reward item available")
@@ -87,48 +125,92 @@ class NPC(Object):
         return reward
 
     def get_description(self) -> str:
-        """ Get the NPC's description, or alternate description if they have given their reward. """
+        """Get the current NPC description.
+
+        Returns:
+            str: Alternate description after reward completion, else default description.
+        """
         if (self.gives_reward() and self.has_given_reward() and self.alt_description):
             return self.alt_description
         return self.description
 
     def does_disappear(self) -> bool:
-        """ Check if the character should disappear after giving you a reward. """
+        """Check whether the NPC should disappear after rewarding the player.
+
+        Returns:
+            bool: True if the NPC disappears after reward exchange.
+        """
         return self.disappears
 
     def set_greeting(self, greeting: str) -> None:
-        """ Set greeting text. """
+        """Set the default greeting text.
+
+        Args:
+            greeting (str): Dialogue line for normal interactions.
+        """
         self.greeting = greeting
 
     def set_reward_phrase(self, reward_phrase: str | None) -> None:
-        """ Set reward phrase. """
+        """Set the phrase spoken when receiving the required item.
+
+        Args:
+            reward_phrase (str | None): Reward dialogue, or None to clear.
+        """
         self.reward_phrase = reward_phrase
 
     def set_post_reward_phrase(self, post_reward_phrase: str | None) -> None:
-        """ Set post-reward phrase. """
+        """Set dialogue used after the reward has been claimed.
+
+        Args:
+            post_reward_phrase (str | None): Follow-up dialogue, or None to clear.
+        """
         self.post_reward_phrase = post_reward_phrase
 
     def set_required_item(self, required_item: int | None) -> None:
-        """ Set required item id. """
-        self.required_item = required_item
+        """Set the required item ID for reward exchange.
+
+        Args:
+            required_item (int | None): Item ID required by this NPC, or None.
+        """
+        self.required_item_id = required_item
 
     def get_alt_description(self) -> str | None:
-        """ Get alternate description. """
+        """Get alternate description text used after reward completion.
+
+        Returns:
+            str | None: Alternate description, or None if unset.
+        """
         return self.alt_description
 
     def set_alt_description(self, alt_description: str | None) -> None:
-        """ Set alternate description. """
+        """Set alternate description text.
+
+        Args:
+            alt_description (str | None): Replacement post-reward description, or None.
+        """
         self.alt_description = alt_description
 
     def set_reward_item(self, reward_item: Item | None) -> None:
-        """ Set reward item and reward availability state. """
+        """Set reward item and synchronize availability state.
+
+        Args:
+            reward_item (Item | None): New reward item, or None.
+        """
         self.reward_item = reward_item
         self.has_reward = reward_item is not None
 
     def set_has_reward(self, has_reward: bool) -> None:
-        """ Set reward availability. """
+        """Set reward availability flag.
+
+        Args:
+            has_reward (bool): Whether this NPC should be considered reward-capable.
+        """
         self.has_reward = has_reward
 
     def set_disappears(self, disappears: bool) -> None:
-        """ Set disappear behaviour. """
+        """Set whether the NPC disappears after reward exchange.
+
+        Args:
+            disappears (bool): Disappearance behavior flag.
+        """
         self.disappears = disappears

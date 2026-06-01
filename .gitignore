@@ -2,3 +2,4 @@ source/__pycache__/
 source/entities/__pycache__/
 source/game/__pycache__/
 source/utilities/__pycache__/
+*.pyc

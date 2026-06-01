@@ -13,7 +13,14 @@ from source.utilities.string_utils import get_opposite
 
 
 def load_world(filename: str) -> GameWorld:
-    """ Load World from filename"""
+    """Load and construct a game world from a JSON file.
+
+    Args:
+        filename (str): Game world JSON filename inside the games directory.
+
+    Returns:
+        GameWorld: Fully constructed game world instance.
+    """
 
     full_filename = "games/"+filename
     with open(full_filename, encoding="utf-8") as file:

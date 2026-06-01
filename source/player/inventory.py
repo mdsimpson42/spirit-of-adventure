@@ -7,14 +7,19 @@ class Inventory:
     """ The Player's Inventory """
 
     def __init__(self) -> None:
+        """Initialize an empty inventory."""
         self.items: list[Item] = []
 
     def add_item(self, item: Item) -> None:
-        """ Add Item to Inventory """
+        """Add an item to inventory.
+
+        Args:
+              item (Item): Item to add.
+        """
         self.items.append(item)
 
     def list_items(self) -> None:
-        """ List all items in the Inventory """
+        """Print all currently held inventory items."""
 
         if len(self.items) > 0:
             print("\nYour inventory contains:")
@@ -30,11 +35,22 @@ class Inventory:
             print("\nYour inventory is empty.")
 
     def num_items(self) -> int:
-        """ The number of items in the Inventory """
+        """Count the number of items in inventory.
+
+        Returns:
+            int: Number of stored items.
+        """
         return len(self.items)
 
     def contains(self, search_object: str | int) -> Item | None:
-        """ Check if the Inventory contains an Item """
+        """Find an item by name or object ID.
+
+        Args:
+            search_object (str | int): Item name (str) or object ID (int).
+
+        Returns:
+            Item | None: Matching item if found, otherwise None.
+        """
         item: Item
         for item in self.items:
             if isinstance(search_object, str):
@@ -47,7 +63,14 @@ class Inventory:
         return None
 
     def remove_item(self, item_name: str) -> Item | None:
-        """ Remove an item from the inventory """
+        """Remove an item from inventory by simplified name.
+
+        Args:
+            item_name (str): Simplified item name.
+
+        Returns:
+            Item | None: Removed item if found, otherwise None.
+        """
         item: Item
         for item in self.items:
             if item.get_name() == item_name:
@@ -57,9 +80,17 @@ class Inventory:
         return None
 
     def get_items(self) -> list[Item]:
-        """ Get inventory items. """
+        """Get all items currently in inventory.
+
+        Returns:
+            list[Item]: Stored items.
+        """
         return self.items
 
     def set_items(self, items: list[Item]) -> None:
-        """ Replace inventory items. """
+        """Replace inventory contents.
+
+        Args:
+              items (list[Item]): New list of items to store.
+        """
         self.items = items

@@ -1,45 +1,157 @@
-{
-    "look around": "Look Around",
-    "examine room": "Look Around",
-    "inspect room": "Look Around",
-    "inventory": "Inventory",
-    "what am i carrying": "Inventory",
-    "whats in my inventory": "Inventory",
-    "what's in my inventory": "Inventory",
-    "what do i have": "Inventory",
-    "exit": "Exit",
-    "quit": "Exit",
-    "help": "Help",
-    "commands": "Commands",
-    "restart": "Restart",
-    "reset": "Restart",
-    "start again": "Restart",
-    "new game": "New Game",
-    "goals": "Goals",
-    "what do i do": "Goals",
-    "what do i need to do": "Goals",
-    "where am i": "Location",
-    "what room am i in": "Location",
-    "about": "About",
-    "who am i": "Who am I?",
-    "where can i go": "List Connections",
-    "who is here": "List Characters",
-    "who else is here": "List Characters",
-    "go": "Move",
-    "move": "Move",
-    "walk": "Move",
-    "examine": "Inspect",
-    "inspect": "Inspect",
-    "look": "Inspect",
-    "take": "Take",
-    "grab": "Take",
-    "pick": "Take",
-    "drop": "Drop",
-    "discard": "Drop",
-    "put": "Drop",
-    "use": "Use",
-    "open": "Open",
-    "unlock": "Unlock",
-    "talk": "Talk",
-    "approach": "Talk"
-}
+[
+    {
+        "action": "Look Around",
+        "aliases": [
+            "look around",
+            "examine room",
+            "inspect room"
+        ]
+    },
+    {
+        "action": "Inventory",
+        "aliases": [
+            "inventory",
+            "what am i carrying",
+            "whats in my inventory",
+            "what do i have"
+        ]
+    },
+    {
+        "action": "Exit",
+        "aliases": [
+            "exit",
+            "quit"
+        ]
+    },
+    {
+        "action": "Help",
+        "aliases": [
+            "help"
+        ]
+    },
+    {
+        "action": "Commands",
+        "aliases": [
+            "commands"
+        ]
+    },
+    {
+        "action": "Restart",
+        "aliases": [
+            "restart",
+            "reset",
+            "start again"
+        ]
+    },
+    {
+        "action": "New Game",
+        "aliases": [
+            "new game"
+        ]
+    },
+    {
+        "action": "Goals",
+        "aliases": [
+            "goals",
+            "what do i do",
+            "what do i need to do"
+        ]
+    },
+    {
+        "action": "Location",
+        "aliases": [
+            "where am i",
+            "what room am i in"
+        ]
+    },
+    {
+        "action": "About",
+        "aliases": [
+            "about"
+        ]
+    },
+    {
+        "action": "Who am I?",
+        "aliases": [
+            "who am i"
+        ]
+    },
+    {
+        "action": "List Connections",
+        "aliases": [
+            "where can i go"
+        ]
+    },
+    {
+        "action": "List Characters",
+        "aliases": [
+            "who is here", 
+            "who else is here"
+        ]
+    },
+    {
+        "action": "Move",
+        "aliases": [
+            "go",
+            "move",
+            "walk"
+        ]
+    },
+    {
+        "action": "Inspect",
+        "aliases": [
+            "look at",
+            "examine",
+            "inspect",
+            "look"
+        ],
+        "ignore": ["the", "at", "to"]
+    },
+    {
+        "action": "Take",
+        "aliases": [
+            "pick up",
+            "take",
+            "grab",
+            "pick"
+        ],
+        "ignore": ["the", "up"]
+    },
+    {
+        "action": "Drop",
+        "aliases": [
+            "drop",
+            "discard",
+            "put"
+        ],
+        "ignore": ["the", "down"]
+    },
+    {
+        "action": "Use",
+        "aliases": ["use"],
+        "ignore": ["the"],
+        "target_prepositions": ["on", "with"]
+    },
+    {
+        "action": "Open",
+        "aliases": [
+            "open"  
+        ],
+        "ignore": ["the"]
+    },
+    {
+        "action": "Unlock",
+        "aliases": [
+            "unlock"
+        ],
+        "ignore": ["the"]
+    },
+    {
+        "action": "Talk",
+        "aliases": [
+            "talk",
+            "speak"
+        ],
+        "ignore": ["to", "the"]
+    }
+]
