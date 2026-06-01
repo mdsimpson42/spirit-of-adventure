@@ -68,3 +68,15 @@ accomplish.
 
 See the [GitHub Project board](https://github.com/users/mdsimpson42/projects/1) for the
 latest updates on the various updates and features in development.
+
+## Licensing
+
+The source code in this repository is licensed under the
+[MIT License](LICENSE).
+
+Game content (world definitions and related text content) is licensed under the
+[Creative Commons Attribution 4.0 International License](LICENSE-CONTENT).
+
+In this repository, CC BY 4.0 applies to:
+
+- Game World files in `games/`
