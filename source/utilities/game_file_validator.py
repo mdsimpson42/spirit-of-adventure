@@ -234,9 +234,6 @@ def _discover_game_files(root: Path) -> list[Path]:
 def main() -> int:
     """Run validator CLI.
 
-    Args:
-        None.
-
     Returns:
         int: Process exit code.
     """
