@@ -13,7 +13,7 @@ class Item(Object):
 
         Args:
             **params (Any): Item properties such as mobility, use text,
-            and destruction behavior.
+                and destruction behavior.
         """
         super().__init__(**params)
 
