@@ -8,9 +8,6 @@ def print_file(filename: str) -> None:
 
     Args:
         filename (str): Name of the file in the data directory.
-
-    Returns:
-        None.
     """
     print("")
     with open("./data/" + filename, encoding="utf-8") as file:

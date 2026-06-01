@@ -50,9 +50,6 @@ def print_line(text: str) -> None:
 
     Args:
         text (str): Text to print.
-
-    Returns:
-        None.
     """
     num_chars = len(text)
 
