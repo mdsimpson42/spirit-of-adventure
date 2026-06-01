@@ -24,10 +24,11 @@ plugins:
 
 nav:
   - Home: index.md
-  - Getting Started: getting-started.md
-  - Playing the Game: playing-the-game.md
-  - Commands: commands.md
-  - Games: games.md
+  - Playing the Game:
+    - Getting Started: getting-started.md
+    - Playing the Game: playing-the-game.md
+    - Commands: commands.md
+    - Games: games.md
   - Defining a Game World: defining-the-game-world.md
   - API Reference: api-reference.md
   - Building the Docs: building-the-docs.md
