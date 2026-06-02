@@ -5,6 +5,8 @@
 A Game Engine that can load amd run text adventure games of different genres, using the same
 interface and basic set of commands.
 
+- [Full documentation for the game and code](https://mdsimpson42.github.io/spirit-of-adventure/).
+
 ## Description
 
 A game world is made up of rooms, connections(doors), containers, items and
