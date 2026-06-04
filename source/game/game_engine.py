@@ -288,7 +288,7 @@ class GameEngine:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
-                        print("\n"+item.get_description())
+                        print_line(f"\n{item.get_description()}\n")
                         if isinstance(item, Container):
                             if item.is_open():
                                 item.list_contents()
@@ -324,13 +324,13 @@ class GameEngine:
 
                     item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
-                        print("\n" + item.get_description())
+                        print_line(f"\n{item.get_description()}\n")
                         continue
 
                     nearby_character: NPC | None
                     nearby_character = self.game_world.current_room.contains_character(item_name)
                     if nearby_character is not None:
-                        print_line("\n" + nearby_character.get_description() + "\n")
+                        print_line(f"\n{nearby_character.get_description()}\n")
                         continue
 
                     if direction in ["north", "south", "east", "west"]:
