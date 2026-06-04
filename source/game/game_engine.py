@@ -14,9 +14,9 @@ from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import string_to_int, get_opposite, print_line
-from source.utilities.file_utils import print_file
+from source.utilities.file_utils import print_file, get_resource_path
 
-GAMES_PATH = "games"
+GAMES_PATH = get_resource_path("games")
 
 
 class GameEngine:

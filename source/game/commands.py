@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 import json
 
+from source.utilities.file_utils import get_resource_path
+
 
 class Commands(str, Enum):
     """ Player Commands """
@@ -103,7 +105,7 @@ def extract_targets(argument_words: list[str], prepositions: tuple[str, ...],
 
 def load_commands() -> None:
     """Load command specifications from data/commands.json."""
-    with open("data/commands.json", encoding="utf-8") as file:
+    with open(get_resource_path("data", "commands.json"), encoding="utf-8") as file:
         commands = json.load(file)
 
     command_specs.clear()

@@ -10,6 +10,7 @@ from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
 from source.utilities.string_utils import get_opposite
+from source.utilities.file_utils import get_resource_path
 
 
 def load_world(filename: str) -> GameWorld:
@@ -22,7 +23,7 @@ def load_world(filename: str) -> GameWorld:
         GameWorld: Fully constructed game world instance.
     """
 
-    full_filename = "games/"+filename
+    full_filename = get_resource_path("games", filename)
     with open(full_filename, encoding="utf-8") as file:
         params = json.load(file)
 
