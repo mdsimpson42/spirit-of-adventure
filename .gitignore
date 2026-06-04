@@ -3,3 +3,6 @@ source/entities/__pycache__/
 source/game/__pycache__/
 source/utilities/__pycache__/
 *.pyc
+/dist/main
+/build
+/dist/spirit-of-adventure
