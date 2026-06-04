@@ -41,6 +41,16 @@ as well as a [template world](docs/template-world.json) that can be used as a
 starting point for defining new game worlds. Several example game world files
 are included in the 'games' folder.
 
+## Creating the Executable
+
+To create an executable version of the game, which does not require Python or any
+dependencies to be installed to run, you can use PyInstaller.
+
+```bash
+pip install -U pyinstaller
+pyinstaller --clean --noconfirm main.spec
+```
+
 ## Development Progress
 
 The project is still in its early stages. There are a number of milestones to

@@ -14,9 +14,9 @@ from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import string_to_int, get_opposite, print_line
-from source.utilities.file_utils import print_file
+from source.utilities.file_utils import print_file, get_resource_path
 
-GAMES_PATH = "games"
+GAMES_PATH = get_resource_path("games")
 
 
 class GameEngine:
@@ -288,7 +288,7 @@ class GameEngine:
 
                     item = self.game_world.current_room.contains_item(item_name)
                     if item is not None:
-                        print("\n"+item.get_description())
+                        print_line(f"\n{item.get_description()}\n")
                         if isinstance(item, Container):
                             if item.is_open():
                                 item.list_contents()
@@ -324,13 +324,13 @@ class GameEngine:
 
                     item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
-                        print("\n" + item.get_description())
+                        print_line(f"\n{item.get_description()}\n")
                         continue
 
                     nearby_character: NPC | None
                     nearby_character = self.game_world.current_room.contains_character(item_name)
                     if nearby_character is not None:
-                        print_line("\n" + nearby_character.get_description() + "\n")
+                        print_line(f"\n{nearby_character.get_description()}\n")
                         continue
 
                     if direction in ["north", "south", "east", "west"]:

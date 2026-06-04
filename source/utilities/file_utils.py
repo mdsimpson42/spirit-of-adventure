@@ -1,6 +1,29 @@
 """ Useful methods for working with data files """
 
+from pathlib import Path
+import sys
+
 from source.utilities.string_utils import print_line
+
+
+def get_resource_path(*parts: str) -> str:
+    """Build an absolute path to a bundled or local project resource."""
+    if getattr(sys, "frozen", False):
+        exe_candidate = Path(sys.executable).resolve().parent.joinpath(*parts)
+        if exe_candidate.exists():
+            return str(exe_candidate)
+
+    meipass = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and meipass is not None:
+        bundle_candidate = Path(meipass).joinpath(*parts)
+        if bundle_candidate.exists():
+            return str(bundle_candidate)
+
+        base_path = Path(meipass)
+    else:
+        base_path = Path(__file__).resolve().parents[2]
+
+    return str(base_path.joinpath(*parts))
 
 
 def print_file(filename: str) -> None:
@@ -10,7 +33,7 @@ def print_file(filename: str) -> None:
         filename (str): Name of the file in the data directory.
     """
     print("")
-    with open("./data/" + filename, encoding="utf-8") as file:
+    with open(get_resource_path("data", filename), encoding="utf-8") as file:
         lines = file.readlines()
         for line in lines:
             print_line(line)
