@@ -2,6 +2,18 @@
 
 MAX_CHARS_PER_LINE = 70
 
+_DIRECTION_PAIRS: tuple[tuple[str, str], ...] = (
+    ("north", "south"),
+    ("east", "west"),
+    ("up", "down"),
+)
+
+_OPPOSITE_DIRECTIONS: dict[str, str] = {
+    direction: opposite
+    for first, second in _DIRECTION_PAIRS
+    for direction, opposite in ((first, second), (second, first))
+}
+
 
 def string_to_int(text: str) -> bool:
     """Check whether a string can be parsed as an integer.
@@ -28,21 +40,7 @@ def get_opposite(direction: str) -> str | None:
     Returns:
         str | None: Opposite direction if known, otherwise None.
     """
-    result = None
-    if direction == "north":
-        result = "south"
-    elif direction == "south":
-        result = "north"
-    elif direction == "east":
-        result = "west"
-    elif direction == "west":
-        result = "east"
-    elif direction == "up":
-        result = "down"
-    elif direction == "down":
-        result = "up"
-
-    return result
+    return _OPPOSITE_DIRECTIONS.get(direction)
 
 
 def print_line(text: str) -> None:
