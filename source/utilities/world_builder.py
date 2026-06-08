@@ -26,11 +26,9 @@ def load_world(filename: str) -> GameWorld:
     full_filename = get_resource_path("games", filename)
     with open(full_filename, encoding="utf-8") as file:
         params = json.load(file)
+        params["filename"] = filename
 
-        world_name = params["title"]
-        world_description = params["description"]
-
-        new_world = GameWorld(world_name, filename, world_description)
+        new_world = GameWorld(**params)
 
         for zone in params["zones"]:
             new_zone = Zone(**zone)
@@ -71,9 +69,14 @@ def load_world(filename: str) -> GameWorld:
             new_goal = Goal(**goal)
             new_world.add_goal(new_goal)
 
-        if "player" in params and "description" in params["player"]:
-            player_description = params["player"]["description"]
-            new_world.get_player().set_description(player_description)
+        if "player" in params:
+            player_data = params["player"]
+
+            if "name" in player_data:
+                new_world.get_player().set_name(player_data["name"])
+
+            if "description" in player_data:
+                new_world.get_player().set_description(player_data["description"])
 
         if "inventory" in params:
             for item in params["inventory"]:
