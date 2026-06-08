@@ -241,9 +241,17 @@ class GameEngine:
                 print(f"\n{self.game_world.get_description()}")
 
             elif command == Commands.WHO_AM_I:
+                name = self.game_world.get_player().get_name()
                 description = self.game_world.get_player().get_description()
-                if description:
-                    print(f"\n{description}")
+
+                if name or description:
+                    print("")
+                    output = ""
+                    if name:
+                        output += f"You are {name}. "
+                    if description:
+                        output += f"{description}"
+                    print_line(f"{output}\n")
                 else:
                     print("\nHow am I supposed to know?")
 
