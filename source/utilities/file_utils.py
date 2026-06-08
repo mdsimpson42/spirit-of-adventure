@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-from source.utilities.string_utils import print_line
+from source.utilities.string_utils import MAX_CHARS_PER_LINE, print_line
 
 
 def get_resource_path(*parts: str) -> str:
@@ -32,9 +32,12 @@ def print_file(filename: str) -> None:
     Args:
         filename (str): Name of the file in the data directory.
     """
+
+    padding = round((MAX_CHARS_PER_LINE - 65) / 2)
+
     print("")
     with open(get_resource_path("data", filename), encoding="utf-8") as file:
         lines = file.readlines()
         for line in lines:
-            print_line(line)
+            print_line(" " * padding + line.rstrip() + "\n")
     print("")

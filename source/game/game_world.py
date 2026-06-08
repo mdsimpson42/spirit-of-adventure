@@ -11,22 +11,30 @@ from source.utilities.string_utils import print_line
 class GameWorld:
     """ The Game World """
 
-    def __init__(self, name: str, filename: str, description: str) -> None:
+    def __init__(
+        self,
+        **params,
+    ) -> None:
         """Initialize game world state.
 
         Args:
             name (str): Display title of the game world.
             filename (str): Source world filename.
             description (str): Narrative world description.
+            opening_text (str | None): Optional opening text template.
         """
-        self.name = name
-        self.filename = filename
-        self.description = description
+        self.name: str = params["title"]
+        self.filename: str = params["filename"]
+        self.description: str = params["description"]
+        self.opening_text: str = ""
         self.zones: list[Zone] = []
         self.goals: list[Goal] = []
         self.current_zone: Zone
         self.current_room: Room
         self.player = Player()
+
+        if "opening-text" in params:
+            self.opening_text = params["opening-text"]
 
     def add_zone(self, zone: Zone) -> None:
         """Add a zone to the world.
@@ -67,6 +75,9 @@ class GameWorld:
         self.current_zone = self.zones[0]
         self.current_room = self.current_zone.rooms[0]
 
+        if self.opening_text == "":
+            self.opening_text = f"You find yourself in the {self.current_room.get_name()}."
+
     def get_name(self) -> str:
         """Get world name.
 
@@ -90,6 +101,15 @@ class GameWorld:
             str: Narrative description.
         """
         return self.description
+
+    def get_opening_text(self) -> str:
+        """Get resolved opening text for the current room.
+
+        Returns:
+            str: Opening text with room name substituted.
+        """
+
+        return self.opening_text
 
     def get_current_room(self) -> Room:
         """Get the currently active room.
@@ -130,6 +150,14 @@ class GameWorld:
             description (str): New narrative description.
         """
         self.description = description
+
+    def set_opening_text(self, opening_text: str) -> None:
+        """Set opening text template.
+
+        Args:
+            opening_text (str): Opening text template.
+        """
+        self.opening_text = opening_text
 
     def get_zones(self) -> list[Zone]:
         """Get all zones in the world.

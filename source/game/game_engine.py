@@ -13,7 +13,9 @@ from source.entities.item import Item
 from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
-from source.utilities.string_utils import string_to_int, get_opposite, print_line
+from source.utilities.string_utils import (
+    print_centered, print_hint, string_to_int, get_opposite, print_line, print_chars
+)
 from source.utilities.file_utils import print_file, get_resource_path
 
 GAMES_PATH = get_resource_path("games")
@@ -556,17 +558,16 @@ class GameEngine:
         load_commands()
 
         print("")
-        decorator_string = ""
-        for _ in range(0, len(world_name) + 18):
-            decorator_string += "~"
-
-        print(decorator_string)
-        print("\n   Welcome to " + world_name + "\n")
-        print(decorator_string+"\n")
+        print_chars("~")
+        print("")
+        print_centered(world_name)
+        print("")
+        print_chars("~")
+        print("")
 
         print_line(self.game_world.get_description() + "\n")
-        print(f"\nYou begin your adventure in {self.game_world.get_current_room().get_display_name()}.")
-        print("\nHINT: A good first move might be to \"Look Around\"!")
+        print_line(f"\n{self.game_world.get_opening_text()}\n")
+        print_hint("\nHINT: A good first move might be to \"Look Around\"!")
 
     def load_world(self) -> bool:
         """Prompt the player to choose and load a world file.
@@ -575,9 +576,11 @@ class GameEngine:
             bool: True if a world was loaded, False if user quit.
         """
 
+        print_chars('#')
         print_file("logo.txt")
+        print_chars('#')
         print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
-        print("\nType \"help\" at any point if you get stuck.\n")
+        print_hint("Type \"help\" at any point if you get stuck.\n")
 
         print("First, please enter the name of the adventure you would like to play.")
         print("Too see the list of available games, type \"games\".\n")
@@ -615,7 +618,7 @@ class GameEngine:
                     print(str(idx) + " - " + game_title + genre_suffix)
                     idx += 1
 
-                print("\nHINT: You can select games by name or ID.\n")
+                print_hint("\nHINT: You can select games by name or ID.\n")
             elif input_text == "help":
                 print_file("help.txt")
                 print("")

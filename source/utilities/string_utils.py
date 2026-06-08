@@ -1,6 +1,9 @@
 """ Useful methods for manipulating strings """
 
-MAX_CHARS_PER_LINE = 70
+from source.game.colours import Colours
+
+
+MAX_CHARS_PER_LINE = 100
 
 
 def string_to_int(text: str) -> bool:
@@ -51,6 +54,7 @@ def print_line(text: str) -> None:
     Args:
         text (str): Text to print.
     """
+
     num_chars = len(text)
 
     if num_chars <= MAX_CHARS_PER_LINE:
@@ -69,7 +73,7 @@ def print_line(text: str) -> None:
                 string_end = True
             else:
                 while (end_index > 0 and text_str[end_index] != ' '
-                       and text_str[end_index] != '\n'):
+                        and text_str[end_index] != '\n'):
                     end_index -= 1
                     substring_length -= 1
 
@@ -88,3 +92,33 @@ def print_line(text: str) -> None:
                 print(substring)
 
             start_index = end_index
+
+
+def print_hint(text: str) -> None:
+    """Print a hint message with the appropriate formatting.
+
+    Args:
+        text (str): Hint text to print.
+    """
+    print(Colours.HINT, end='')
+    print_line(text + "\n")
+    print(Colours.ENDC, end='')
+
+
+def print_chars(char: str) -> None:
+    """Print a line of the specified character across the width of the console.
+
+    Args:
+        char (str): Character to print.
+    """
+    print(char * MAX_CHARS_PER_LINE)
+
+
+def print_centered(text: str) -> None:
+    """Print text centered across the width of the console.
+
+    Args:
+        text (str): Text to print.
+    """
+    padding = round((MAX_CHARS_PER_LINE - len(text)) / 2)
+    print(" " * padding + text)
