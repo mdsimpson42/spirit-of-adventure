@@ -1,8 +1,12 @@
 """ A list of different colours used for different text elements within the game engine. """
 
+from dataclasses import dataclass
+
+
 ESC = "\033["  # Escape sequence prefix for ANSI codes
 
 
+@dataclass(slots=True)
 class Colours:
     """ A class containing different colours used for different text elements within the game engine. """
     EMPHASIS = ESC + "1m"  # Bold text for emphasis
