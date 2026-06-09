@@ -519,17 +519,17 @@ class GameEngine:
 
         if self.quit is not True:
             if status == "win":
-                print("\n#####################\n")
-                print("   Congratulations")
-                print("\n#####################\n")
+                print_chars("#")
+                print_centered("Congratulations")
+                print_chars("#")
                 print(f"You have completed {self.game_world.get_name()}.")
                 print("You will now return to the main menu.\n")
                 input("Press any key to continue...")
                 self.run(None)
             else:
-                print("\n*********************\n")
-                print("       Oh No!")
-                print("\n*********************\n")
+                print_chars("#")
+                print_centered("Oh No!")
+                print_chars("#")
                 print(f"You have failed to complete {self.game_world.get_name()}.")
                 print("Would you like to restart, pick a new game or quit?\n")
 
@@ -565,13 +565,9 @@ class GameEngine:
 
         load_commands()
 
-        print("")
         print_chars("~")
-        print("")
         print_centered(world_name)
-        print("")
         print_chars("~")
-        print("")
 
         print_line(self.game_world.get_description() + "\n")
         print_line(f"\n{self.game_world.get_player().get_introduction()}\n")

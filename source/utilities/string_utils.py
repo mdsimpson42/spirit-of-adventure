@@ -141,7 +141,7 @@ def print_chars(char: str) -> None:
     Args:
         char (str): Character to print.
     """
-    print(char * MAX_CHARS_PER_LINE)
+    print(f"\n{char * MAX_CHARS_PER_LINE}\n")
 
 
 def print_centered(text: str) -> None:
