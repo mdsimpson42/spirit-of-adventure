@@ -1,9 +1,28 @@
 """ Useful methods for manipulating strings """
 
+import re
+
 from source.game.colours import Colours
 
 
 MAX_CHARS_PER_LINE = 100
+
+
+def repl_func(match):
+    """ Convert the first character of a string to lowercase. """
+    return match.group(1).lower()
+
+
+def lower_first(text: str) -> str:
+    """ Convert the first character of a string to lowercase.
+
+    Args:
+        text (str): Input string to convert.
+
+    Returns:
+        str: Input string with the first character converted to lowercase.
+    """
+    return re.sub(r'^(.)', repl_func, text)
 
 
 def string_to_int(text: str) -> bool:
@@ -57,7 +76,7 @@ def print_line(text: str) -> None:
 
     num_chars = len(text)
 
-    if num_chars <= MAX_CHARS_PER_LINE:
+    if num_chars <= MAX_CHARS_PER_LINE+1:
         print(text, end='')
     else:
         text_str = text
