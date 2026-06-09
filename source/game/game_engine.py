@@ -574,6 +574,7 @@ class GameEngine:
         print("")
 
         print_line(self.game_world.get_description() + "\n")
+        print_line(f"\n{self.game_world.get_player().get_introduction()}\n")
         print_line(f"\n{self.game_world.get_opening_text()}\n")
         print_hint("\nHINT: A good first move might be to \"Look Around\"!")
 
