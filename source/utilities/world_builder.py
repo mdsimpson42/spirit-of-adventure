@@ -9,8 +9,29 @@ from source.entities.zone import Zone
 from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
-from source.utilities.string_utils import get_opposite
+from source.utilities.string_utils import get_opposite, print_line, lower_first
 from source.utilities.file_utils import get_resource_path
+
+
+def prompt_for_player_name(description: str = "", genre: str = "") -> str:
+    """Prompt the player to enter a character name."""
+
+    while True:
+        output = "\nPlease enter a name for your character. "
+
+        if description:
+            out_description = lower_first(description)
+            output += f"In this {genre} game, {out_description}\n\n"
+
+        print_line(output)
+
+        print("::> Enter a character name: ", end="")
+        name = input().strip()
+
+        if name:
+            return name
+
+        print("\nPlease enter a non-empty name.")
 
 
 def load_world(filename: str) -> GameWorld:
@@ -71,12 +92,19 @@ def load_world(filename: str) -> GameWorld:
 
         if "player" in params:
             player_data = params["player"]
+            player_description = ""
 
             if "name" in player_data:
                 new_world.get_player().set_name(player_data["name"])
 
             if "description" in player_data:
-                new_world.get_player().set_description(player_data["description"])
+                player_description = player_data["description"]
+                new_world.get_player().set_description(player_description)
+
+            if "player-name" in player_data and player_data["player-name"] is True:
+                game_genre = lower_first(new_world.get_genre())
+                player_data["name"] = prompt_for_player_name(player_description, game_genre)
+                new_world.get_player().set_name(player_data["name"])
 
         if "inventory" in params:
             for item in params["inventory"]:

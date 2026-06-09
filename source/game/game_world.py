@@ -21,11 +21,13 @@ class GameWorld:
             name (str): Display title of the game world.
             filename (str): Source world filename.
             description (str): Narrative world description.
+            genre (str): The genre of the game.
             opening_text (str | None): Optional opening text template.
         """
         self.name: str = params["title"]
         self.filename: str = params["filename"]
         self.description: str = params["description"]
+        self.genre: str = params["genre"]
         self.opening_text: str = ""
         self.zones: list[Zone] = []
         self.goals: list[Goal] = []
@@ -150,6 +152,14 @@ class GameWorld:
             description (str): New narrative description.
         """
         self.description = description
+
+    def get_genre(self) -> str:
+        """Get the genre of the game.
+
+        Returns:
+            str: The game genre.
+        """
+        return self.genre
 
     def set_opening_text(self, opening_text: str) -> None:
         """Set opening text template.

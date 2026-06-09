@@ -1,10 +1,11 @@
 {
     "title": "Crypts and Creatures",
     "genre": "Fantasy",
-    "description": "Our story takes place in the city of Stormvale, in the kingdom of Tambria. You are a loyal servant of the king, who stumbled across evidence that the king's brother - Lord Karrow - was plotting against him. You have been captured and imprisoned by Karrow's guards. You must escape your cell and make it back to the king to warn him about his brother's evil plans.",
+    "description": "Our story takes place in the city of Stormvale, in the kingdom of Tambria. You stumbled across evidence that the king's brother - Lord Karrow - was plotting against him. You have been captured and imprisoned by Karrow's guards. You must escape your cell and make it back to the king to warn him about his brother's evil plans.",
     "opening-text": "You wake up to find yourself in a cell somewhere in the dungeons below Stormvale Keep.",
     "player": {
-        "description": "You are a loyal servant of the king."
+        "description": "You are a loyal servant of the king.",
+        "player-name": true
     },
     "zones": [
         {

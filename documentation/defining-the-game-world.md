@@ -25,7 +25,7 @@ the game world.
 
 The game world may also include:
 
-- **Player**: Optional player metadata (currently player description).
+- **Player**: Optional player metadata.
 - **Inventory**: Optional starting inventory for the player.
 
 The rest of this document describes each section.
@@ -177,7 +177,10 @@ Optionally:
 
 Top-level optional properties:
 
+- **player.name (string)**: a fixed player name.
 - **player.description (string)**: custom text for the `who am i` command.
+- **player.player-name (boolean)**: if true, the engine prompts the player for a
+    character name when the game loads and stores the entered name.
 - **inventory (list of items)**: items the player starts with.
 
 ## Minimal Example
