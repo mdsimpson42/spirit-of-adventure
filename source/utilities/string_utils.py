@@ -124,6 +124,17 @@ def print_hint(text: str) -> None:
     print(Colours.ENDC, end='')
 
 
+def print_error(text: str) -> None:
+    """Print an error message with the appropriate formatting.
+
+    Args:
+        text (str): Error text to print.
+    """
+    print(Colours.ERROR, end='')
+    print_line(text + "\n")
+    print(Colours.ENDC, end='')
+
+
 def print_chars(char: str) -> None:
     """Print a line of the specified character across the width of the console.
 

@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 
-
 ESC = "\033["  # Escape sequence prefix for ANSI codes
 
 

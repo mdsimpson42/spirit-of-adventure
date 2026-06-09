@@ -14,7 +14,7 @@ from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import (
-    print_centered, print_hint, string_to_int, get_opposite, print_line, print_chars
+    print_centered, print_error, print_hint, string_to_int, get_opposite, print_line, print_chars
 )
 from source.utilities.file_utils import print_file, get_resource_path
 
@@ -513,7 +513,7 @@ class GameEngine:
                 else:
                     print("Who do you want to talk to?")
             else:
-                print(f"\"{input_text}\" is not a valid command.")
+                print_error(f"\"{input_text}\" is not a valid command.")
 
             status = self.game_world.check_goals()
 
@@ -639,7 +639,7 @@ class GameEngine:
                 if 0 < idx <= len(games):
                     self.load_world_from_file(games[idx-1]["file_name"] + file_type)
                     break
-                print("\nInvalid Game ID - Please enter a number between 1 and "+str(len(games))+".\n")
+                print_error("\nInvalid Game ID - Please enter a number between 1 and "+str(len(games))+".\n")
             elif input_text == "":
                 pass
             else:
@@ -650,7 +650,7 @@ class GameEngine:
                         found = True
                         break
                 else:
-                    print("\nGame not found - Please check your spelling!\n")
+                    print_error("\nGame not found - Please check your spelling!\n")
 
                 if found:
                     break
@@ -659,5 +659,5 @@ class GameEngine:
 
     def target_error(self) -> None:
         """ Print standard error for commands missing a target. """
-        print("Please specify a target.")
-        print("i.e. \"move north\", not just \"move\" or \"use key\", not just \"use\".")
+        print_error("Please specify a target.")
+        print_error("i.e. \"move north\", not just \"move\" or \"use key\", not just \"use\".")
