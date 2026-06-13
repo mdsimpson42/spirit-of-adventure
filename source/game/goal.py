@@ -3,7 +3,7 @@
 from typing import Any
 
 from source.entities.object import Object
-from source.utilities.string_utils import print_line
+from source.utilities.string_utils import print_error, print_success
 
 
 class Goal(Object):
@@ -55,13 +55,12 @@ class Goal(Object):
     def set_complete(self) -> None:
         """Mark the goal as complete and print status text."""
         if self.result == "win":
-            status = "Goal Achieved"
+            print_success(f"\n>>> Game Complete: {self.completed_text}")
         elif self.result == "fail":
-            status = "Goal Failed"
+            print_error(f"\n>>> Game Over: {self.completed_text}")
         else:
-            status = "Goal Achieved"
+            print_success(f"\n>>> Goal Complete: {self.completed_text}")
 
-        print_line(f"\n>>> {status}: {self.completed_text}\n")
         self.complete = True
 
     def ends_the_game(self) -> bool:

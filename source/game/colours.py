@@ -12,4 +12,5 @@ class Colours:
     INPUT = ESC + "2;32m"  # Grey colour for player input
     HINT = ESC + "34;1;3m"  # Blue and italic colour for hints
     ERROR = ESC + "91m"  # Red colour for error messages
+    SUCCESS = ESC + "92m"  # Green colour for success messages
     ENDC = ESC + "0m"  # Reset colour to default after using a colour

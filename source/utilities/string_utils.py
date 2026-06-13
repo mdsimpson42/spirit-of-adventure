@@ -135,6 +135,17 @@ def print_error(text: str) -> None:
     print(Colours.ENDC, end='')
 
 
+def print_success(text: str) -> None:
+    """Print a success message with the appropriate formatting.
+
+    Args:
+        text (str): Success text to print.
+    """
+    print(Colours.SUCCESS, end='')
+    print_line(text + "\n")
+    print(Colours.ENDC, end='')
+
+
 def print_chars(char: str) -> None:
     """Print a line of the specified character across the width of the console.
 
