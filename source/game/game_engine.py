@@ -287,7 +287,7 @@ class GameEngine:
                                 self.game_world.get_current_room().enter_from(enter_direction)
 
                             door_name = connection.get_display_name()
-                            print(f"You move {direction} through the {door_name}, into the {destination}.")
+                            print(f"\nYou move {direction} through the {door_name}, into the {destination}.")
 
                     else:
                         print("\nYou cannot go " + direction)
@@ -309,8 +309,10 @@ class GameEngine:
                     door: Connection | None
                     door = self.game_world.current_room.get_connection_by_name(item_name)
                     if door is not None:
-                        print(f"\nTo the {door.get_direction()} is the {door.get_display_name()}.")
-                        print(door.get_description())
+                        direction = door.get_direction()
+                        name = door.get_display_name()
+                        description = door.get_description()
+                        print_line(f"\nTo the {direction} is the {name}. {description}\n")
 
                         if isinstance(door, Door):
                             if door.is_open():
