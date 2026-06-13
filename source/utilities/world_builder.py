@@ -9,7 +9,7 @@ from source.entities.zone import Zone
 from source.entities.room import Room
 from source.entities.connection import Connection
 from source.entities.door import Door
-from source.utilities.string_utils import get_opposite, print_line, lower_first
+from source.utilities.string_utils import get_opposite, print_input, print_line, lower_first
 from source.utilities.file_utils import get_resource_path
 
 
@@ -25,7 +25,7 @@ def prompt_for_player_name(description: str = "", genre: str = "") -> str:
 
         print_line(output)
 
-        print("::> Enter a character name: ", end="")
+        print_input("::> Enter a character name: ", end="")
         name = input().strip()
 
         if name:

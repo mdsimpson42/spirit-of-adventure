@@ -146,6 +146,18 @@ def print_success(text: str) -> None:
     print(Colours.ENDC, end='')
 
 
+def print_input(text: str, end: str = "\n") -> None:
+    """Print an input prompt with the appropriate formatting.
+
+    Args:
+        text (str): Input prompt text to print.
+        end (str): String appended after the last value, default a newline.
+    """
+    print(Colours.INPUT, end='')
+    print(text, end=end)
+    print(Colours.ENDC, end='')
+
+
 def print_chars(char: str) -> None:
     """Print a line of the specified character across the width of the console.
 

@@ -14,7 +14,7 @@ from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import (
-    print_centered, print_error, print_hint, string_to_int, get_opposite, print_line, print_chars
+    print_centered, print_error, print_hint, print_input, string_to_int, get_opposite, print_line, print_chars
 )
 from source.utilities.file_utils import print_file, get_resource_path
 
@@ -36,7 +36,7 @@ class GameEngine:
     def confirm_quit(self) -> None:
         """ Prompt the player to confirm quitting. """
         print("\nAre you sure you want to exit? (\"yes\" to confirm)\n")
-        print("::> ", end="")
+        print_input("::> ", end="")
         response = input()
         if response in ("yes", "y"):
             self.quit = True
@@ -47,7 +47,7 @@ class GameEngine:
     def confirm_new_game(self) -> None:
         """ Prompt the player to confirm loading a new game. """
         print("\nAre you sure you want to play a new game? (\"yes\" to confirm)\n")
-        print("::> ", end="")
+        print_input("::> ", end="")
         response = input()
         if response in ("yes", "y"):
             print("\nExiting current game...\n")
@@ -58,7 +58,7 @@ class GameEngine:
     def confirm_restart(self) -> None:
         """ Prompt the player to confirm restarting the current game. """
         print("\nAre you sure you want to restart the game? (\"yes\" to confirm)\n")
-        print("::> ", end="")
+        print_input("::> ", end="")
         response = input()
         if response in ("yes", "y"):
             print("\nRestarting current game...")
@@ -197,7 +197,7 @@ class GameEngine:
         status = "continue"
         while status == "continue":
 
-            print("\n::> Enter a command: ", end="")
+            print_input("\n::> Enter a command: ", end="")
             input_text = input()
             parsed_command = parse_command(input_text)
             input_text = parsed_command.normalized_text
@@ -538,7 +538,7 @@ class GameEngine:
                 print("Would you like to restart, pick a new game or quit?\n")
 
                 while True:
-                    print("::> ", end="")
+                    print_input("::> ", end="")
                     input_text = input()
 
                     if input_text == "exit":
@@ -589,7 +589,7 @@ class GameEngine:
         print_file("logo.txt")
         print_chars('#')
         print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
-        print_hint("Type \"help\" at any point if you get stuck.\n")
+        print_hint("Tip: Type \"help\" at any point if you get stuck.\n")
 
         print("First, please enter the name of the adventure you would like to play.")
         print("Too see the list of available games, type \"games\".\n")
@@ -613,7 +613,7 @@ class GameEngine:
                 })
 
         while True:
-            print("::> Choose your adventure: ", end="")
+            print_input("::> Choose your adventure: ", end="")
             input_text = input()
 
             if input_text == "games":
