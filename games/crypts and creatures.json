@@ -40,7 +40,7 @@
                         {
                             "id": 1,
                             "name": "Rat",
-                            "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you.",
+                            "description": "A small, brown rat is scurrying around the floor of the room. You cannot hope to catch it, but it seems to be no threat to you.",
                             "greeting": "Squeak"
                         }
                     ]
