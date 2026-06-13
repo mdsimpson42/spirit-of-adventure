@@ -116,6 +116,7 @@
             },
             "greeting": { "type": "string", "minLength": 1 },
             "reward-phrase": { "type": "string" },
+            "reward-text": { "type": "string" },
             "post-reward-phrase": { "type": "string" },
             "required-item": { "type": "integer" },
             "alt-description": { "type": "string" },

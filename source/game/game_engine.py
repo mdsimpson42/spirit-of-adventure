@@ -154,6 +154,8 @@ class GameEngine:
         self.game_world.get_inventory().remove_item(item.get_name())
 
         print(npc.get_reward_phrase())
+        print_line(npc.get_reward_text(item_name))
+
         reward_item: Item | None = npc.remove_reward_item()
         if reward_item is not None:
             self.game_world.get_inventory().add_item(reward_item)

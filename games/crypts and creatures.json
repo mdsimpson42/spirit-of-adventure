@@ -60,8 +60,9 @@
                             "description": "A small, grey shaggy dog is sitting at the end of the corridor. It has a set of keys in its mouth. As you approach it, it growls at you. It looks hungry.",
                             "alt-description": "A small, grey shaggy dog is sitting at the end of the corridor. It ignores you and continues to chew the big bone.",
                             "greeting": "Grrrrrr",
-                            "reward-phrase": "Grrrrrr",
-                            "post-reward-phrase": "Grrrrrr",
+                            "reward-phrase": "Woof",
+                            "reward-text": "The dog drops the keys at your feet, cautiously takes the big bone and starts to chew on it noisly.",
+                            "post-reward-phrase": "Om nom nom",
                             "required-item": 3,
                             "reward":
                             {

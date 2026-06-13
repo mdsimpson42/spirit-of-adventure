@@ -9,6 +9,7 @@ from source.entities.connection import Connection
 from source.entities.door import Door
 from source.entities.lockable import Lockable
 from source.entities.container import Container
+from source.utilities.string_utils import print_line
 
 
 class RoomConnection(TypedDict):
@@ -228,11 +229,13 @@ class Room(Object):
         for character in self.characters:
             if character.get_required_item() == item.get_object_id():
                 character_name = character.get_display_name()
+                item_name = item.get_display_name()
                 if character.has_given_reward():
-                    print("You use the " + item.get_display_name() + " on " + character_name)
+                    print("You use the " + item_name + " on " + character_name)
                     print("But they are no longer interested")
                 else:
-                    print("You use the " + item.get_display_name() + " on " + character_name)
+                    # print("You use the " + item_name + " on " + character_name)
+                    print_line(f"{character.get_reward_text(item_name)}")
                     print(f"{character_name}  says: \"{character.get_reward_phrase()}.")
                     print(f"{character_name} gives you the {character.get_reward_item().get_display_name()}.")
                 success = True
