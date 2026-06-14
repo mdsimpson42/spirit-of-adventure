@@ -592,12 +592,17 @@ class GameEngine:
         self.game_world = load_world(filename, self)
         world_name = self.game_world.get_name()
         author_name = self.game_world.get_author()
+        author_tag = self.game_world.get_author_tag()
+
+        author_info = f"by {author_name}"
+        if author_tag:
+            author_info += f" ({author_tag})"
 
         load_commands()
 
         print_chars("~")
         print_ascii_art(world_name, font=self.title_font, centered=True)
-        print_centered(f"by {author_name}")
+        print_centered(author_info)
         print_chars("~")
 
         print_line(self.game_world.get_description() + "\n")
@@ -652,7 +657,7 @@ class GameEngine:
                     game_title = game["title"]
                     game_genre = game.get("genre")
                     game_author = game.get("author")
-                    print(f"{idx} - \"{game_title}\" [{game_genre}] by {game_author}")
+                    print(f"{idx} - \"{game_title}\" by {game_author} [{game_genre}]")
                     idx += 1
 
                 print_hint("\nHINT: You can select games by name or ID.\n")

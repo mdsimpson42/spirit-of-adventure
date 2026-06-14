@@ -29,6 +29,7 @@ class GameWorld:
         self.description: str = params["description"]
         self.genre: str = params["genre"]
         self.author: str = params["author"]
+        self.author_tag: str | None = params.get("author-tag", None)
         self.opening_text: str = ""
         self.zones: list[Zone] = []
         self.goals: list[Goal] = []
@@ -161,6 +162,14 @@ class GameWorld:
             str: The game author.
         """
         return self.author
+
+    def get_author_tag(self) -> str | None:
+        """Get the author's social media tag.
+
+        Returns:
+            str | None: The author's social media tag, or None if not specified.
+        """
+        return self.author_tag
 
     def get_genre(self) -> str:
         """Get the genre of the game.

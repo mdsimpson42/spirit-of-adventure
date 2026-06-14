@@ -8,6 +8,7 @@
   "properties": {
     "title": { "type": "string", "minLength": 1 },
     "author": { "type": "string", "minLength": 1 },
+    "author-tag": { "type": "string", "minLength": 1 },
     "genre": { "type": "string", "minLength": 1 },
     "title-font": { "type": "string", "minLength": 1 },
     "description": { "type": "string", "minLength": 1 },
