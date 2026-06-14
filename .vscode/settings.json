@@ -1,9 +1,12 @@
 {
     "cSpell.words": [
         "centered",
+        "Figlet",
         "Fleur",
         "Grrrrrr",
-        "Keymaster"
+        "Keymaster",
+        "mdsimpson",
+        "pyfiglet"
     ],
     "flake8.args": [
         "--config=${workspaceFolder}/.vscode/.flake8"
