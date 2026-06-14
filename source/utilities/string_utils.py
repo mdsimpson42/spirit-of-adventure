@@ -1,6 +1,7 @@
 """ Useful methods for manipulating strings """
 
 import re
+from pyfiglet import Figlet
 
 from source.game.colours import Colours
 
@@ -175,3 +176,24 @@ def print_centered(text: str) -> None:
     """
     padding = round((MAX_CHARS_PER_LINE - len(text)) / 2)
     print(" " * padding + text)
+
+
+def print_ascii_art(text: str, font: str = "slant", centered: bool = False) -> None:
+    """Print text in a figlet font.
+
+    Args:
+        text (str): Text to print.
+        font (str): Figlet font to use, default is "slant".
+        centered (bool): Whether to center the text, default is False.
+    """
+    f = Figlet(font=font)
+    rendered_text = f.renderText(text)
+    if centered:
+        lines = rendered_text.split('\n')
+        # max_line_length = max(len(line) for line in lines)
+
+        for line in lines:
+            centered_lines: str = " " * ((MAX_CHARS_PER_LINE - len(line)) // 2) + line
+            print(centered_lines)
+    else:
+        print(rendered_text)

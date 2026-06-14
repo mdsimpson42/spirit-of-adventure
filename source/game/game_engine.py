@@ -15,7 +15,8 @@ from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import (
-    print_centered, print_error, print_hint, print_input, string_to_int, get_opposite, print_line, print_chars
+    print_ascii_art, print_centered, print_error, print_hint, print_input,
+    string_to_int, get_opposite, print_line, print_chars
 )
 from source.utilities.file_utils import load_file, print_file, get_resource_path
 
@@ -30,6 +31,7 @@ class GameEngine:
         self.running: bool = True
         self.quit: bool = False
         self.hints: list[str] = load_file("hints.txt")
+        self.title_font: str = "slant"
 
     def look_around(self) -> None:
         """Examine and print details of the current room."""
@@ -76,6 +78,14 @@ class GameEngine:
             hints (list[str]): List of hint strings to add.
         """
         self.hints.extend(hints)
+
+    def set_title_font(self, font: str) -> None:
+        """Set the font for the game title.
+
+        Args:
+            font (str): Font name to set for the title.
+        """
+        self.title_font = font
 
     def use_key(self, key: Item, lockable: Lockable) -> bool:
         """Attempt to use an item as a key on a lockable object.
@@ -581,11 +591,13 @@ class GameEngine:
         """
         self.game_world = load_world(filename, self)
         world_name = self.game_world.get_name()
+        author_name = self.game_world.get_author()
 
         load_commands()
 
         print_chars("~")
-        print_centered(world_name)
+        print_ascii_art(world_name, font=self.title_font, centered=True)
+        print_centered(f"by {author_name}")
         print_chars("~")
 
         print_line(self.game_world.get_description() + "\n")
@@ -624,7 +636,8 @@ class GameEngine:
                 games.append({
                     "file_name": game_name,
                     "title": game_params.get("title", game_name),
-                    "genre": game_params.get("genre")
+                    "genre": game_params.get("genre"),
+                    "author": game_params.get("author")
                 })
 
         while True:
@@ -638,8 +651,8 @@ class GameEngine:
                 for game in games:
                     game_title = game["title"]
                     game_genre = game.get("genre")
-                    genre_suffix = f" [{game_genre}]" if game_genre else ""
-                    print(str(idx) + " - " + game_title + genre_suffix)
+                    game_author = game.get("author")
+                    print(f"{idx} - \"{game_title}\" [{game_genre}] by {game_author}")
                     idx += 1
 
                 print_hint("\nHINT: You can select games by name or ID.\n")

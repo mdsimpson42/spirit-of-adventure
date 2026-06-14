@@ -15,8 +15,14 @@ NPCs. The player must use commands, like "go north", "open chest" and
 
 ## Requirements
 
-None - The project currently does not use any non-standard Python libraries.
-All of the files required to load and run the code in VSCode are included.
+The following Python packages are required to compile and run the game engine:
+
+### pyfiglet
+
+The `[pyfiglet](https://pypi.org/project/pyfiglet/)` package is required to display some
+in-game text using ASCII art. You can install it using pip:
+
+`pip install pyfiglet`
 
 ## Background
 

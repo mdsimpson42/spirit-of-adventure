@@ -35,7 +35,7 @@ def prompt_for_player_name(description: str = "", genre: str = "") -> str:
         if name:
             return name
 
-        print("\nPlease enter a non-empty name.")
+        # print("\nPlease enter a non-empty name.")
 
 
 def load_world(filename: str, game_engine: "GameEngine") -> GameWorld:
@@ -118,6 +118,9 @@ def load_world(filename: str, game_engine: "GameEngine") -> GameWorld:
 
         if "hints" in params:
             game_engine.add_hints(params["hints"])
+
+        if "title-font" in params:
+            game_engine.set_title_font(params["title-font"])
 
         new_world.final_setup()
 

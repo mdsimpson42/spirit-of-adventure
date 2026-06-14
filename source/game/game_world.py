@@ -28,6 +28,7 @@ class GameWorld:
         self.filename: str = params["filename"]
         self.description: str = params["description"]
         self.genre: str = params["genre"]
+        self.author: str = params["author"]
         self.opening_text: str = ""
         self.zones: list[Zone] = []
         self.goals: list[Goal] = []
@@ -152,6 +153,14 @@ class GameWorld:
             description (str): New narrative description.
         """
         self.description = description
+
+    def get_author(self) -> str:
+        """Get the author of the game.
+
+        Returns:
+            str: The game author.
+        """
+        return self.author
 
     def get_genre(self) -> str:
         """Get the genre of the game.

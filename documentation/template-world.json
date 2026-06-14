@@ -1,6 +1,8 @@
 {
     "title": "Template World",
     "genre": "Adventure",
+    "author": "Your name (and GitHub handle if you have one)",
+    "title-font": "(optional) figlet font game for the game's title",
     "description": "A short description of your game world.",
     "player": {
         "description": "An optional player description for the 'who am i' command."
@@ -97,5 +99,9 @@
             "room-id": 2,
             "result": "win"
         }
+    ],
+    "hints": [
+        "The game comes with general hints on how to play.",
+        "Type some game-specific hints in this array."
     ]
 }
