@@ -74,44 +74,45 @@ def print_line(text: str) -> None:
     Args:
         text (str): Text to print.
     """
+    wrap_width = MAX_CHARS_PER_LINE + 1
 
-    num_chars = len(text)
+    def wrap_single_line(line: str) -> list[str]:
+        """Wrap a single line of text while preserving words where possible."""
+        if not line:
+            return [""]
 
-    if num_chars <= MAX_CHARS_PER_LINE+1:
-        print(text, end='')
-    else:
-        text_str = text
-        string_end = False
-        start_index = 0
+        wrapped: list[str] = []
+        remaining = line
 
-        while not string_end:
-            substring_length = MAX_CHARS_PER_LINE
-            end_index = start_index + MAX_CHARS_PER_LINE
+        while len(remaining) > wrap_width:
+            split_index = remaining.rfind(" ", 0, wrap_width + 1)
 
-            if end_index > num_chars:
-                end_index = num_chars
-                string_end = True
+            if split_index == -1:
+                split_index = wrap_width
+                wrapped.append(remaining[:split_index])
+                remaining = remaining[split_index:]
             else:
-                while (end_index > 0 and text_str[end_index] != ' '
-                        and text_str[end_index] != '\n'):
-                    end_index -= 1
-                    substring_length -= 1
+                wrapped.append(remaining[:split_index])
+                remaining = remaining[split_index + 1:]
 
-                if end_index == 0:
-                    string_end = True
-                    print(text_str)
+        wrapped.append(remaining)
+        return wrapped
 
-                end_index += 1
-                substring_length += 1
+    output = ""
 
-            substring = text_str[start_index:start_index+substring_length]
+    for raw_line in text.splitlines(keepends=True):
+        line_has_newline = raw_line.endswith("\n")
+        line_content = raw_line[:-1] if line_has_newline else raw_line
+        wrapped_lines = wrap_single_line(line_content)
 
-            if string_end:
-                print(substring, end='')
-            else:
-                print(substring)
+        output += "\n".join(wrapped_lines)
+        if line_has_newline:
+            output += "\n"
 
-            start_index = end_index
+    if not text:
+        return
+
+    print(output, end='')
 
 
 def print_hint(text: str) -> None:
