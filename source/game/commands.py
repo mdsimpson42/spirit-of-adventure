@@ -17,6 +17,7 @@ class Commands(str, Enum):
     HELP = "Help"
     NEW_GAME = "New Game"
     COMMANDS = "Commands"
+    HINT = "Hint"
     RESTART = "Restart"
     GOALS = "Goals"
     LOCATION = "Location"

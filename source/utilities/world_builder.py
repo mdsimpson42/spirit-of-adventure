@@ -1,6 +1,7 @@
 """ Builder of Worlds """
 
 import json
+from typing import TYPE_CHECKING
 
 from source.entities.item import Item
 from source.game.game_world import GameWorld
@@ -11,6 +12,9 @@ from source.entities.connection import Connection
 from source.entities.door import Door
 from source.utilities.string_utils import get_opposite, print_input, print_line, lower_first
 from source.utilities.file_utils import get_resource_path
+
+if TYPE_CHECKING:
+    from source.game.game_engine import GameEngine
 
 
 def prompt_for_player_name(description: str = "", genre: str = "") -> str:
@@ -34,11 +38,12 @@ def prompt_for_player_name(description: str = "", genre: str = "") -> str:
         print("\nPlease enter a non-empty name.")
 
 
-def load_world(filename: str) -> GameWorld:
+def load_world(filename: str, game_engine: "GameEngine") -> GameWorld:
     """Load and construct a game world from a JSON file.
 
     Args:
         filename (str): Game world JSON filename inside the games directory.
+        game_engine (GameEngine): The game engine instance.
 
     Returns:
         GameWorld: Fully constructed game world instance.
@@ -110,6 +115,9 @@ def load_world(filename: str) -> GameWorld:
             for item in params["inventory"]:
                 new_object = Item(**item)
                 new_world.get_inventory().add_item(new_object)
+
+        if "hints" in params:
+            game_engine.add_hints(params["hints"])
 
         new_world.final_setup()
 

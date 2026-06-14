@@ -1,0 +1,7 @@
+Use "look around" to see a description of the room you're currently in, along with a list of the items and characters that are in the room with you.
+Some items can be picked up. If you pick up an item, it will be added to your character's inventory. Type "inventory" for a list of items you are currently carrying.
+Some doors or chests will be locked. Look around to the world to see if you can find the key or other item required to open the door. If you have the required key/item in your inventory, then you will automatically use it when you try to open the chest or move through the door.
+You can "examine" any item to get a more detailed description, which may give you hits about what the item might be used for.
+You can talk to any character in the game. Some characters will have reward items, but you might need to bring them something in exchange.
+If you're not sure what to do text, type "goals" to see a list of objectives that you have to complete.
+It is possible to die or fail in your quest if you make the wrong move at the wrong time.

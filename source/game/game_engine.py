@@ -2,6 +2,7 @@
 
 import json
 from os import listdir
+import random
 
 from source.game.game_world import GameWorld
 from source.entities.connection import Connection
@@ -16,7 +17,7 @@ from source.utilities.world_builder import load_world
 from source.utilities.string_utils import (
     print_centered, print_error, print_hint, print_input, string_to_int, get_opposite, print_line, print_chars
 )
-from source.utilities.file_utils import print_file, get_resource_path
+from source.utilities.file_utils import load_file, print_file, get_resource_path
 
 GAMES_PATH = get_resource_path("games")
 
@@ -28,6 +29,7 @@ class GameEngine:
         self.game_world: GameWorld
         self.running: bool = True
         self.quit: bool = False
+        self.hints: list[str] = load_file("hints.txt")
 
     def look_around(self) -> None:
         """Examine and print details of the current room."""
@@ -66,6 +68,14 @@ class GameEngine:
             self.load_world_from_file(filename)
         else:
             print("\nResuming game.")
+
+    def add_hints(self, hints: list[str]) -> None:
+        """Add hints to the game engine.
+
+        Args:
+            hints (list[str]): List of hint strings to add.
+        """
+        self.hints.extend(hints)
 
     def use_key(self, key: Item, lockable: Lockable) -> bool:
         """Attempt to use an item as a key on a lockable object.
@@ -211,6 +221,11 @@ class GameEngine:
 
             elif command == Commands.COMMANDS:
                 print_file("commands.txt")
+
+            elif command == Commands.HINT:
+                # pick a random number between zero and self.hints.length - 1 and print the hint at that index
+                hint_index = random.randint(0, len(self.hints) - 1)
+                print_hint(f"\n{self.hints[hint_index]}")
 
             elif command == Commands.LOOK_AROUND:
                 self.look_around()
@@ -564,7 +579,7 @@ class GameEngine:
         Args:
             filename (str): World filename in the games directory.
         """
-        self.game_world = load_world(filename)
+        self.game_world = load_world(filename, self)
         world_name = self.game_world.get_name()
 
         load_commands()

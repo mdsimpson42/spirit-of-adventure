@@ -35,6 +35,10 @@
     "goals": {
       "type": "array",
       "items": { "$ref": "#/$defs/goal" }
+    },
+    "hints": {
+      "type": "array",
+      "items": { "type": "string" }
     }
   },
   "$defs": {

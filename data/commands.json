@@ -13,6 +13,7 @@
             "inventory",
             "what am i carrying",
             "whats in my inventory",
+            "what's in my inventory",
             "what do i have"
         ]
     },
@@ -153,5 +154,12 @@
             "speak"
         ],
         "ignore": ["to", "the"]
+    },
+    {
+        "action": "Hint",
+        "aliases": [
+            "hint", "tip", "give me a hint", 
+            "hints", "tips", "i'm stuck"
+        ]
     }
 ]

@@ -41,3 +41,17 @@ def print_file(filename: str) -> None:
         for line in lines:
             print_line(" " * padding + line.rstrip() + "\n")
     print("")
+
+
+def load_file(filename: str) -> list[str]:
+    """Load a data file and return its contents as a list of lines.
+
+    Args:
+        filename (str): Name of the file in the data directory.
+
+    Returns:
+        list[str]: List of lines from the file.
+    """
+
+    with open(get_resource_path("data", filename), encoding="utf-8") as file:
+        return file.read().splitlines()
