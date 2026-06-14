@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-from source.utilities.string_utils import MAX_CHARS_PER_LINE, print_line
+from source.utilities.string_utils import MAX_CHARS_PER_LINE
 
 
 def get_resource_path(*parts: str) -> str:
@@ -39,7 +39,7 @@ def print_file(filename: str) -> None:
     with open(get_resource_path("data", filename), encoding="utf-8") as file:
         lines = file.readlines()
         for line in lines:
-            print_line(" " * padding + line.rstrip() + "\n")
+            print(" " * padding + line.rstrip())
     print("")
 
 
