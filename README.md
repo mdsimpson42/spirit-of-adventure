@@ -1,4 +1,6 @@
-<img width="727" height="342" alt="image" style="align-center" src="https://github.com/user-attachments/assets/ca45924c-8c40-43f9-a7cc-f26286064908" />
+<p align="center">
+  <img width="727" height="342" alt="image" style="align-center" src="https://github.com/user-attachments/assets/ca45924c-8c40-43f9-a7cc-f26286064908" />
+</p>
 
 # Spirit of Adventure
 
