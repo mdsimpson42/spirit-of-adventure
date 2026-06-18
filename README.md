@@ -1,15 +1,17 @@
+<img width="727" height="342" alt="image" style="align-center" src="https://github.com/user-attachments/assets/ca45924c-8c40-43f9-a7cc-f26286064908" />
+
 # Spirit of Adventure
 
 ***Text Adventure Game Engine***
 
-A Game Engine that can load amd run text adventure games of different genres, using the same
+A Game Engine that can load and run text adventure games of different genres, using the same
 interface and basic set of commands.
 
 - [Full documentation for the game and code](https://mdsimpson42.github.io/spirit-of-adventure/).
 
 ## Description
 
-A game world is made up of rooms, connections(doors), containers, items and
+A game world is made up of rooms, connections(doors), containers, items, and
 NPCs. The player must use commands, like "go north", "open chest" and
 "take key" to collect items, explore the world and achieve their goal(s).
 
@@ -21,8 +23,8 @@ All of the files required to load and run the code in VSCode are included.
 ## Background
 
 I originally built the engine in C++ during my MSc course. I felt that I could
-do a better job now I've had a few year's software engineering experience, and
-by using Python and JSON, instead of C++ and Text Files. I am also using this
+do a better job now that I've had a few years of software engineering experience,
+and by using Python and JSON, instead of C++ and Text Files. I am also using this
 project to formally learn Python, so I have stuck to all the guidelines and
 style rules of the language, as enforced by PyLint
 
