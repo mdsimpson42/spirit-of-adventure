@@ -78,7 +78,7 @@ accomplish.
   - Item stacks (i.e. for coins, key parts, etc.),
   - Chatty Characters.
 - [ ] - Add new features, including:
-  - Passwords and code-locks,
+  - Passwords and code locks,
   - Progress saving,
   - Light and darkness,
   - Randomised elements,
@@ -91,11 +91,12 @@ latest updates on the various updates and features in development.
 
 ## Licensing
 
-The source code in this repository is licensed under the
-[MIT License](LICENSE).
+This project has separate licenses for source code and game content, as described below:
 
-Game content (world definitions and related text content) is licensed under the
-[Creative Commons Attribution 4.0 International License](LICENSE-CONTENT).
+- The source code in this repository is licensed under the
+[MIT License](LICENSE).
+- Game content (world definitions and related text content) is licensed under the
+[Creative Commons Attribution 4.0 International License](LICENSE-CONTENT) (CC BY 4.0).
 
 In this repository, CC BY 4.0 applies to:
 
