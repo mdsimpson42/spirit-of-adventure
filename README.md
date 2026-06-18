@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="727" height="342" alt="image" style="align-center" src="https://github.com/user-attachments/assets/ca45924c-8c40-43f9-a7cc-f26286064908" />
+    <img width="727" height="342" alt="image" style="align-center" src="https://github.com/user-attachments/assets/ca45924c-8c40-43f9-a7cc-f26286064908" />
 </p>
 
 # Spirit of Adventure
@@ -16,6 +16,10 @@ interface and basic set of commands.
 A game world is made up of rooms, connections(doors), containers, items, and
 NPCs. The player must use commands, like "go north", "open chest" and
 "take key" to collect items, explore the world and achieve their goal(s).
+
+<p align="center">
+    <img width="940" height="562" alt="image" src="https://github.com/user-attachments/assets/1a2038ba-cd05-4f6d-ac26-f28807e6be2f" />
+</p>
 
 ## Requirements
 
