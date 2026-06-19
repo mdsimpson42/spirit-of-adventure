@@ -123,7 +123,7 @@ def print_hint(text: str) -> None:
     """
     print(Colours.HINT, end='')
     print_line(text + "\n")
-    print(Colours.ENDC, end='')
+    print(Colours.END, end='')
 
 
 def print_error(text: str) -> None:
@@ -134,7 +134,7 @@ def print_error(text: str) -> None:
     """
     print(Colours.ERROR, end='')
     print_line(text + "\n")
-    print(Colours.ENDC, end='')
+    print(Colours.END, end='')
 
 
 def print_success(text: str) -> None:
@@ -145,7 +145,7 @@ def print_success(text: str) -> None:
     """
     print(Colours.SUCCESS, end='')
     print_line(text + "\n")
-    print(Colours.ENDC, end='')
+    print(Colours.END, end='')
 
 
 def print_input(text: str, end: str = "\n") -> None:
@@ -157,7 +157,7 @@ def print_input(text: str, end: str = "\n") -> None:
     """
     print(Colours.INPUT, end='')
     print(text, end=end)
-    print(Colours.ENDC, end='')
+    print(Colours.END, end='')
 
 
 def print_chars(char: str) -> None:
@@ -213,4 +213,4 @@ def print_link(uri, label=None):
 
     print(Colours.LINK, end='')
     print(text_str, end='')
-    print(Colours.ENDC, end='')
+    print(Colours.END, end='')
