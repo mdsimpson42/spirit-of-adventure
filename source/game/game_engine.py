@@ -15,7 +15,7 @@ from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
 from source.utilities.string_utils import (
-    print_ascii_art, print_centered, print_error, print_hint, print_input,
+    print_ascii_art, print_centered, print_error, print_hint, print_input, print_link,
     string_to_int, get_opposite, print_line, print_chars
 )
 from source.utilities.file_utils import load_file, print_file, get_resource_path
@@ -622,6 +622,9 @@ class GameEngine:
         print_chars('#')
         print("\nWelcome to the 'Spirit of Adventure' Text Adventure Game Engine!\n")
         print_hint("Tip: Type \"help\" at any point if you get stuck.\n")
+
+        print("Learn more about the game engine the link below:")
+        print_link("https://github.com/mdsimpson42/spirit-of-adventure")
 
         print("First, please enter the name of the adventure you would like to play.")
         print("Too see the list of available games, type \"games\".\n")

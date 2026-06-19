@@ -13,4 +13,5 @@ class Colours:
     HINT = ESC + "34;1;1m"  # Blue and italic colour for hints
     ERROR = ESC + "91m"  # Red colour for error messages
     SUCCESS = ESC + "92m"  # Green colour for success messages
+    LINK = ESC + "4;36m"  # Cyan colour for hyperlinks
     ENDC = ESC + "0m"  # Reset colour to default after using a colour

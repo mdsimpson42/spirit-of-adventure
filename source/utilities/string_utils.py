@@ -198,3 +198,19 @@ def print_ascii_art(text: str, font: str = "slant", centered: bool = False) -> N
             print(centered_lines)
     else:
         print(rendered_text)
+
+
+def print_link(uri, label=None):
+    """ Print a clickable link in the terminal."""
+    if label is None:
+        label = uri
+    parameters = ''
+
+    # OSC 8 ; params ; URI ST <name> OSC 8 ;; ST
+    escape_mask = '\033]8;{};{}\033\\{}\033]8;;\033\\'
+
+    text_str = f"{escape_mask.format(parameters, uri, label)}\n\n"
+
+    print(Colours.LINK, end='')
+    print(text_str, end='')
+    print(Colours.ENDC, end='')
