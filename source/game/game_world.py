@@ -344,7 +344,9 @@ class GameWorld:
         print("\nYour goals are:")
         goal: Goal
         for goal in self.goals:
-            print(f"\n{goal.get_goal_id()} - {goal.get_display_name()}")
+            goal_status = "Complete" if goal.is_complete() else "Incomplete"
+
+            print(f"\n{goal.get_goal_id()} - {goal.get_display_name()} ({goal_status})")
             print(f"{goal.get_description()}")
 
     def check_goals(self) -> str:
