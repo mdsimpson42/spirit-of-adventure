@@ -4,9 +4,12 @@
         "Figlet",
         "Fleur",
         "Grrrrrr",
+        "Karrow",
         "Keymaster",
         "mdsimpson",
-        "pyfiglet"
+        "pyfiglet",
+        "Stormvale",
+        "Tambria"
     ],
     "flake8.args": [
         "--config=${workspaceFolder}/.vscode/.flake8"
