@@ -5,3 +5,5 @@ You can "examine" any item to get a more detailed description, which may give yo
 You can talk to any character in the game. Some characters will have reward items, but you might need to bring them something in exchange.
 If you're not sure what to do text, type "goals" to see a list of objectives that you have to complete.
 It is possible to die or fail in your quest if you make the wrong move at the wrong time.
+In some games, you might start with some items already in your inventory.
+Not all items are useful, some may even be red herrings. You can drop items if you decide that you don't need them any more.
