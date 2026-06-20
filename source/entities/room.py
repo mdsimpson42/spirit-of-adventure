@@ -236,8 +236,8 @@ class Room(Object):
                 else:
                     # print("You use the " + item_name + " on " + character_name)
                     print_line(f"{character.get_reward_text(item_name)}")
-                    print(f"{character_name}  says: \"{character.get_reward_phrase()}.")
-                    print(f"{character_name} gives you the {character.get_reward_item().get_display_name()}.")
+                    print_line(f"{character_name}  says: \"{character.get_reward_phrase()}.")
+                    print_line(f"{character_name} gives you the {character.get_reward_item().get_display_name()}.")
                 success = True
                 break
 
