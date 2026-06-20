@@ -173,13 +173,13 @@ class GameEngine:
 
         self.game_world.get_inventory().remove_item(item.get_name())
 
-        print(npc.get_reward_phrase())
+        print_line(npc.get_reward_phrase())
         print_line(npc.get_reward_text(item_name))
 
         reward_item: Item | None = npc.remove_reward_item()
         if reward_item is not None:
             self.game_world.get_inventory().add_item(reward_item)
-            print((f"{character_name} gives you the {reward_item.get_display_name()}."))
+            print((f"\n\n{character_name} gives you the {reward_item.get_display_name()}."))
 
         if npc.does_disappear():
             self.game_world.get_current_room().remove_character(npc.get_name())
@@ -463,10 +463,10 @@ class GameEngine:
                             if item.is_locked():
                                 self.unlock(item)
                             else:
-                                print(f"You open the {item_name}.")
+                                print(f"\nYou open the {item_name}.")
                                 item.set_open()
                         else:
-                            print(f"You cannot open the {item_name}.")
+                            print(f"\nYou cannot open the {item_name}.")
 
                     door = self.game_world.current_room.get_connection_by_name(item_name)
                     if door is not None:
@@ -524,7 +524,7 @@ class GameEngine:
                     if npc is not None:
                         if npc.gives_reward():
                             if npc.has_given_reward():
-                                print(npc.get_post_reward_phrase())
+                                print_line(npc.get_post_reward_phrase())
                             else:
                                 required_item_id = npc.get_required_item()
                                 if required_item_id is not None:
