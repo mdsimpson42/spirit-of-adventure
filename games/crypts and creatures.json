@@ -3,23 +3,23 @@
     "genre": "Fantasy",
     "author": "Mike Simpson",
     "author-tag": "@mdsimpson42",
-    "description": "Our story takes place in the city of Stormvale, in the kingdom of Tambria. You stumbled across evidence that the king's brother - Lord Karrow - was plotting against him. You have been captured and imprisoned by Karrow's guards. You must escape your cell and make it back to the king to warn him about his brother's evil plans.\n\n(This is a demo of a text adventure game. You will be only able to explore the dungeon and escape from the first zone of the game. In the full version, you will be able to explore the rest of the castle and discover the secrets of Lord Karrow's evil plans.)",
-    "opening-text": "You wake up to find yourself in a cell somewhere in the dungeons below Stormvale Keep.",
+    "description": "Our story takes place in the city of Stormvale, in the kingdom of Tambria. You stumbled across evidence that the king's brother, Lord Karrow, was plotting against him. You have been captured and imprisoned by Karrow's guards. You must escape your cell, recover the stashed evidence and make it back to the king to warn him about his brother's evil plans.\n\n(This is a demo. You will be only able to explore the dungeon, the first zone of the game. In the full version, you will be able to explore the rest of the castle and thwart Lord Karrow's evil plans.)",
+    "opening-text": "You wake up to find yourself in a cell somewhere in the dungeons below Lord Karrow's Castle. You don't remember how you got here, but you know you need to escape and find the evidence you need to expose Lord Karrow's plot against the king.",
     "player": {
-        "description": "You are a loyal servant of the king.",
+        "description": "You are a loyal subject of the King of Stormvale, who must help thwart the plans of the king's evil brother, Lord Karrow.",
         "player-name": true
     },
     "zones": [
         {
             "id": 1,
             "name": "The Dungeon",
-            "description": "The dungeon of The King's castle",
+            "description": "The dungeon of Lord Karrow's Castle",
             "locations":
             [
                 {
                     "id": 1,
                     "name" : "The Cell",
-                    "description": "The cell is a small damp chamber, with dull brick walls and very poor lighting. The only light comes from a barred window, which is too small (and too high up) to provide a viable means of escape.",
+                    "description": "A small damp chamber, with dull brick walls and very poor lighting. The only light comes from a barred window, which is too small and high up to provide a viable means of escape.",
                     "items": 
                     [
                         {
@@ -28,12 +28,31 @@
                             "description": "A human femur, probably belonging to the cell's previous occupant.",
                             "moveable": true,
                             "destroyed-on-use": true,
-                            "use-text": "You wedge the femur against the rusty hinge and put all your weight onto it. The femur creaks, then the hinge springs out of place and the opens with a clang."
+                            "use-text": "You wedge the femur against the rusty hinge of the cell door and put all your weight onto it. The femur creaks, then the hinge springs out of place and the opens with a clang, but the femur snaps in half."
                         },
                         {
                             "id": 2,
                             "name": "Skeleton",
-                            "description": "The remains of one of one of the cell's previous occupants. It looks like its been here for some time.",
+                            "description": "The remains of one of one of the cell's previous occupants. It looks like its been here for some time. Most of the bones, except the femur, seem to have been gnawed at by rats.",
+                            "moveable": false
+                        },
+                        {
+                            "id": 10,
+                            "name": "Window",
+                            "description": "Moonlight filters through the tiny window, which is barred and too high up to reach.",
+                            "moveable": false
+                        },
+                        {
+                            "id": 14,
+                            "name": "Stone slab",
+                            "alt-names": ["slab"],
+                            "description": "A large, flat slab of stone, which serves as the only furniture in the tiny cell.",
+                            "moveable": false
+                        },
+                        {
+                            "id": 15,
+                            "name": "Drain",
+                            "description": "A small, circular metal drain set into the floor in the corner of the cell. The grate is slightly rusted, but even if you could remove it, the hole is too small to crawl through. And that's not to mention the smell that wafts up from it!",
                             "moveable": false
                         }
                     ],
@@ -41,7 +60,8 @@
                     [
                         {
                             "id": 1,
-                            "name": "Rat",
+                            "name": "Brown rat",
+                            "alt-names": [ "rat" ],
                             "description": "A small, brown rat is scurrying around the floor of the room. You cannot hope to catch it, but it seems to be no threat to you.",
                             "greeting": "Squeak"
                         }
@@ -50,7 +70,17 @@
                 {
                     "id": 2,
                     "name" : "Corridor",
-                    "description": "The main corridor of the dungeon is long and narrow, lined with barred cells like the one you escaped from.",
+                    "description": "The main corridor of the dungeon is long and narrow, lined with barred cells like the one you just escaped from. It is illuminated by a series of torches, which sputter and flicker in the damp air. There is no sign of any guards.",
+                    "items": 
+                    [
+                        {
+                           "id": 16,
+                           "name": "series of torches",
+                           "alt-names": ["torch", "torches"],
+                           "description": "Flickering torches are mounted on the wall at regular intervals by sturdy metal brackets.",
+                           "moveable": false
+                        }
+                    ],
                     "characters":
                     [
                         {
@@ -70,7 +100,7 @@
                             {
                                 "id": 4,
                                 "name": "Keyring",
-                                "description": "A slightly battered set of keys, there are enough keys for all of the cells in the dungeon.",
+                                "description": "A rusty and slightly chewed set of keys, there are enough keys for all of the cells in the dungeon.",
                                 "moveable": true
                             }
                         }
@@ -78,8 +108,8 @@
                 },
                 {
                     "id": 3,
-                    "name" : "Empty Cell",
-                    "description": "This cell has obviously been empty for some time. Well, I say empty... once again, the skeletal remnants of a former occupant lies slumped against one of the damp walls.",
+                    "name" : "Open Cell",
+                    "description": "This cell has obviously been empty for some time. Well, I say empty... once again, the skeletal remnants of a former occupant lie slumped against one of the damp walls.",
                     "items": 
                     [
                         {
@@ -90,16 +120,23 @@
                             "moveable": true
                         },
                         {
-                            "id": 5,
-                            "name": "Canteen",
-                            "description": "A water canteen, presumably belonging to the cell's former occupant.",
+                            "id": 11,
+                            "name": "Skeletal remains",
+                            "alt-names": ["skeleton"],
+                            "description": "More skeletal remains, this time in a slightly better state than the ones in your cell. Another of Lord Karrow's unfortunate victims.",
+                            "moveable": false
+                        },
+                        {
+                            "id": 12,
+                            "name": "Journal",
+                            "description": "It seems that the former occupant of one of the cells in Lord Karrow's dungeon kept a journal. The pages are damp and the ink has run, but you can just about make out some of the words.",
                             "moveable": true
                         }
                     ]
                 },
                 {
                     "id": 4,
-                    "name" : "Occupied Cell",
+                    "name": "Occupied Cell",
                     "description": "The occupant of this cell seems to be in better shape than the others you have encountered so far, but not by much...",
                     "characters": 
                     [
@@ -108,10 +145,9 @@
                             "name": "The Keymaster",
                             "description": "A slightly dishevelled old man, who appears to have been down here for quite some time.",
                             "greeting": "So... thirsty...",
-                            "reward-phrase": "Ah, thank you, kind stranger. Here, take this",
-                            "post-reward-phrase": "Thanks again!",
+                            "reward-phrase": "Ah, thank you, kind stranger. I helped Lord Karrow design this place, you know! Here, take this. Look for a loose stone in the wall of the staircase. It will give you the means to escape this dreadful place",
+                            "post-reward-phrase": "Thanks again! Remember, look for a loose stone.",
                             "required-item": 5,
-                            "disappears": true,
                             "reward":
                             {
                                 "id": 8,
@@ -126,6 +162,27 @@
                     "id": 5,
                     "name" : "Staircase",
                     "description": "A damp, stone staircase winds up to a locked door. Light flickers from the sputtering torches lining the walls.",
+                    "items": 
+                    [
+                        {
+                            "id": 4,
+                            "name": "Torch",
+                            "description": "A torch, which is still burning. It is mounted on the wall and cannot be removed.",
+                            "moveable": false
+                        },
+                        {
+                            "id": 13,
+                            "name": "Spiral Staircase",
+                            "description": "A spiral staircase winds up to a locked door. Light flickers from the sputtering torches lining the walls.",
+                            "moveable": false
+                        },
+                        {
+                            "id": 5,
+                            "name": "Canteen",
+                            "description": "A canteen of water, presumably left behind by one of the guards. It seems to be at least half full and the cap is screwed on tight.",
+                            "moveable": true
+                        }
+                    ],
                     "containers": 
                     [
                         {
@@ -165,7 +222,8 @@
         {
             "id": 1,
             "name": "Cell Door",
-            "description": "The door to your cell is very old and rusty.",
+            "alt-names": ["cell"],
+            "description": "The barred metal door to your cell is very old and rusty.",
             "room-1": 1,
             "direction": "north",
             "room-2": 2,
@@ -173,8 +231,9 @@
         },
         {
             "id": 2,
-            "name": "Empty Cell Door",
-            "description": "This door is ajar and you can see that the cell beyond is empty.",
+            "name": "Open Cell Door",
+            "alt-names": ["open cell"],
+            "description": "The barred metal door to this cell is wide open.",
             "room-1": 3,
             "direction": "west",
             "room-2": 2
@@ -182,7 +241,8 @@
         {
             "id": 3,
             "name": "Occupied Cell Door",
-            "description": "You can hear noises coming from within the cell.",
+            "alt-names": ["occupied cell"],
+            "description": "Another metal cell door. This one is currently closed.",
             "room-1": 2,
             "direction": "north",
             "room-2": 4,
@@ -213,14 +273,14 @@
             "id": 1,
             "name": "Escape the Cell",
             "description": "You must find a way to get out of your cell.",
-            "completed-text": "Congratulations, you have made it out of your cell. Now you just need to find a way out of the dungeon...",
+            "completed-text": "You have escaped from your cell. Now you just need to find a way out of the dungeon...",
             "room-id": 2
         },
         {
             "id": 2,
             "name": "Escape the Dungeon",
             "description": "Explore the dungeon to discover its secrets and find a way to escape.",
-            "completed-text": "Well done, you have made it out of the dungeon. Oh, and you are armed!. In Chapter Two, you will make your way through the rest of the castle.",
+            "completed-text": "Well done, you have made it out of the dungeon. Oh, and you are armed! In Chapter Two, you will make your way through the rest of the castle.",
             "room-id": 6,
             "item-id": 6,
             "result": "win"
@@ -230,6 +290,6 @@
         "You should look around the cell for something to help you escape.",
         "The dog seems to be guarding something, maybe you can find a way to distract it.",
         "The Keymaster seems to be thirsty, maybe you can find something to give him.",
-        "The loose stone on the wall seems to be hiding something, maybe you can find a way to move it."
+        "The loose stone in the staircase wall seems to be hiding something, maybe you can find a way to move it."
     ]
 }
