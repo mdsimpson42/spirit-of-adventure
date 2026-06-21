@@ -3,6 +3,7 @@
     "genre": "Fantasy",
     "author": "Mike Simpson",
     "author-tag": "@mdsimpson42",
+    "version": "Demo 1.0.1",
     "description": "Our story takes place in the city of Stormvale, in the kingdom of Tambria. You stumbled across evidence that the king's brother, Lord Karrow, was plotting against him. You have been captured and imprisoned by Karrow's guards. You must escape your cell, recover the stashed evidence and make it back to the king to warn him about his brother's evil plans.\n\n(This is a demo. You will be only able to explore the dungeon, the first zone of the game. In the full version, you will be able to explore the rest of the castle and thwart Lord Karrow's evil plans.)",
     "opening-text": "You wake up to find yourself in a cell somewhere in the dungeons below Lord Karrow's Castle. You don't remember how you got here, but you know you need to escape and find the evidence you need to expose Lord Karrow's plot against the king.",
     "player": {

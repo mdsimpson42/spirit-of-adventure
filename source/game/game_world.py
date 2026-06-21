@@ -30,15 +30,14 @@ class GameWorld:
         self.genre: str = params["genre"]
         self.author: str = params["author"]
         self.author_tag: str | None = params.get("author-tag", None)
-        self.opening_text: str = ""
         self.zones: list[Zone] = []
         self.goals: list[Goal] = []
         self.current_zone: Zone
         self.current_room: Room
         self.player = Player()
 
-        if "opening-text" in params:
-            self.opening_text = params["opening-text"]
+        self.opening_text: str = params["opening-text"] if "opening-text" in params else ""
+        self.version: str | None = params["version"] if "version" in params else None
 
     def add_zone(self, zone: Zone) -> None:
         """Add a zone to the world.
@@ -378,3 +377,11 @@ class GameWorld:
                             return goal.get_result()
 
         return "continue"
+
+    def get_version(self) -> str | None:
+        """Get the version of the game world, if specified.
+
+        Returns:
+            str | None: The game world version, or None if not specified.
+        """
+        return self.version

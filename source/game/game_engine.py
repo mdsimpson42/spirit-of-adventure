@@ -603,6 +603,9 @@ class GameEngine:
         print_chars("~")
         print_ascii_art(world_name, font=self.title_font, centered=True)
         print_centered(author_info)
+        if self.game_world.get_version():
+            print("")
+            print_centered(f"Version: {self.game_world.get_version()}")
         print_chars("~")
 
         print_line(self.game_world.get_description() + "\n")
