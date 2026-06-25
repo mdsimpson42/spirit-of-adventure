@@ -348,9 +348,9 @@ class GameEngine:
                                     print(f"It leads to {destination_name}.")
                             else:
                                 if door.get_key_id() and door.is_locked():
-                                    print("It is locked.")
+                                    print("\nIt is locked.")
                                 else:
-                                    print("It is unlocked.")
+                                    print("\nIt is unlocked.")
 
                         continue
 
