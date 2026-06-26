@@ -27,7 +27,7 @@ The following Python packages are required to compile and run the game engine:
 
 ### pyfiglet
 
-The `[pyfiglet](https://pypi.org/project/pyfiglet/)` package is required to display some
+The [pyfiglet](https://pypi.org/project/pyfiglet/) package is required to display some
 in-game text using ASCII art. You can install it using pip:
 
 `pip install pyfiglet`
