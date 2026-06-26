@@ -13,7 +13,7 @@ class NPC(Object):
         """Initialize an NPC from serialized world data.
 
         Args:
-            **params (Any): NPC fields including dialogue, reward, and behavior flags.
+            **params (Any): NPC fields including dialogue, reward, and behaviour flags.
         """
         super().__init__(**params)
 
@@ -228,6 +228,6 @@ class NPC(Object):
         """Set whether the NPC disappears after reward exchange.
 
         Args:
-            disappears (bool): Disappearance behavior flag.
+            disappears (bool): Disappearance behaviour flag.
         """
         self.disappears = disappears
