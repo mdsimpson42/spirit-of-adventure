@@ -18,11 +18,7 @@ class GameWorld:
         """Initialize game world state.
 
         Args:
-            name (str): Display title of the game world.
-            filename (str): Source world filename.
-            description (str): Narrative world description.
-            genre (str): The genre of the game.
-            opening_text (str | None): Optional opening text template.
+            **params (Any): World fields including zones, rooms, and goals.
         """
         self.name: str = params["title"]
         self.filename: str = params["filename"]
