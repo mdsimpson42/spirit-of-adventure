@@ -31,3 +31,4 @@ Application Commands:
    "restart"              - restart the game
    "new game"             - exit the current game and start a new one
    "quit"/"exit"          - exit game
+   "hint"                 - display game hints

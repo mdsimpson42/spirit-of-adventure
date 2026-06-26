@@ -11,22 +11,33 @@ from source.utilities.string_utils import print_line
 class GameWorld:
     """ The Game World """
 
-    def __init__(self, name: str, filename: str, description: str) -> None:
+    def __init__(
+        self,
+        **params,
+    ) -> None:
         """Initialize game world state.
 
         Args:
             name (str): Display title of the game world.
             filename (str): Source world filename.
             description (str): Narrative world description.
+            genre (str): The genre of the game.
+            opening_text (str | None): Optional opening text template.
         """
-        self.name = name
-        self.filename = filename
-        self.description = description
+        self.name: str = params["title"]
+        self.filename: str = params["filename"]
+        self.description: str = params["description"]
+        self.genre: str = params["genre"]
+        self.author: str = params["author"]
+        self.author_tag: str | None = params.get("author-tag", None)
         self.zones: list[Zone] = []
         self.goals: list[Goal] = []
         self.current_zone: Zone
         self.current_room: Room
         self.player = Player()
+
+        self.opening_text: str = params["opening-text"] if "opening-text" in params else ""
+        self.version: str | None = params["version"] if "version" in params else None
 
     def add_zone(self, zone: Zone) -> None:
         """Add a zone to the world.
@@ -67,6 +78,9 @@ class GameWorld:
         self.current_zone = self.zones[0]
         self.current_room = self.current_zone.rooms[0]
 
+        if self.opening_text == "":
+            self.opening_text = f"You find yourself in the {self.current_room.get_name()}."
+
     def get_name(self) -> str:
         """Get world name.
 
@@ -90,6 +104,15 @@ class GameWorld:
             str: Narrative description.
         """
         return self.description
+
+    def get_opening_text(self) -> str:
+        """Get resolved opening text for the current room.
+
+        Returns:
+            str: Opening text with room name substituted.
+        """
+
+        return self.opening_text
 
     def get_current_room(self) -> Room:
         """Get the currently active room.
@@ -130,6 +153,38 @@ class GameWorld:
             description (str): New narrative description.
         """
         self.description = description
+
+    def get_author(self) -> str:
+        """Get the author of the game.
+
+        Returns:
+            str: The game author.
+        """
+        return self.author
+
+    def get_author_tag(self) -> str | None:
+        """Get the author's social media tag.
+
+        Returns:
+            str | None: The author's social media tag, or None if not specified.
+        """
+        return self.author_tag
+
+    def get_genre(self) -> str:
+        """Get the genre of the game.
+
+        Returns:
+            str: The game genre.
+        """
+        return self.genre
+
+    def set_opening_text(self, opening_text: str) -> None:
+        """Set opening text template.
+
+        Args:
+            opening_text (str): Opening text template.
+        """
+        self.opening_text = opening_text
 
     def get_zones(self) -> list[Zone]:
         """Get all zones in the world.
@@ -288,7 +343,9 @@ class GameWorld:
         print("\nYour goals are:")
         goal: Goal
         for goal in self.goals:
-            print(f"\n{goal.get_goal_id()} - {goal.get_display_name()}")
+            goal_status = "Complete" if goal.is_complete() else "Incomplete"
+
+            print(f"\n{goal.get_goal_id()} - {goal.get_display_name()} ({goal_status})")
             print(f"{goal.get_description()}")
 
     def check_goals(self) -> str:
@@ -320,3 +377,11 @@ class GameWorld:
                             return goal.get_result()
 
         return "continue"
+
+    def get_version(self) -> str | None:
+        """Get the version of the game world, if specified.
+
+        Returns:
+            str | None: The game world version, or None if not specified.
+        """
+        return self.version

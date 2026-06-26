@@ -49,6 +49,19 @@ class Player:
             str: Current player description.
         """
         return self.description
+    
+    def get_introduction(self) -> str:
+        """Get the player's introduction text.
+
+        Returns:
+            str: Player introduction text.
+        """
+
+        introduction = "You are " + self.name
+        if self.description:
+            introduction += ". " + self.description
+
+        return introduction
 
     def get_inventory(self) -> Inventory:
         """Get the player's inventory.

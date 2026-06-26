@@ -24,6 +24,11 @@ class NPC(Object):
         else:
             self.reward_phrase = None
 
+        if "reward-text" in params:
+            self.reward_text: str | None = params["reward-text"]
+        else:
+            self.reward_text = None
+
         if "post-reward-phrase" in params:
             self.post_reward_phrase: str | None = params["post-reward-phrase"]
         else:
@@ -66,13 +71,25 @@ class NPC(Object):
         """
         return f"\n\"{self.reward_phrase},\" says {self.display_name}."
 
+    def get_reward_text(self, item_name: str) -> str:
+        """Get the descriptive text shown during a successful reward exchange.
+
+        Returns:
+            str: Reward exchange description.
+        """
+        reward_text = self.reward_text
+        if reward_text is None:
+            reward_text = "You use the " + item_name + " on " + self.get_display_name()
+
+        return reward_text
+
     def get_post_reward_phrase(self) -> str:
         """Get the phrase spoken after the reward has already been given.
 
         Returns:
             str: Rendered post-reward phrase.
         """
-        return f"\n\"{self.post_reward_phrase},\" says {self.get_name()}."
+        return f"\n\"{self.post_reward_phrase},\" says {self.display_name}."
 
     def gives_reward(self) -> bool:
         """Check whether this NPC can give a reward.

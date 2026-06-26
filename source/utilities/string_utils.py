@@ -1,6 +1,29 @@
 """ Useful methods for manipulating strings """
 
-MAX_CHARS_PER_LINE = 70
+import re
+from pyfiglet import Figlet
+
+from source.game.colours import Colours
+
+
+MAX_CHARS_PER_LINE = 100
+
+
+def repl_func(match):
+    """ Convert the first character of a string to lowercase. """
+    return match.group(1).lower()
+
+
+def lower_first(text: str) -> str:
+    """ Convert the first character of a string to lowercase.
+
+    Args:
+        text (str): Input string to convert.
+
+    Returns:
+        str: Input string with the first character converted to lowercase.
+    """
+    return re.sub(r'^(.)', repl_func, text)
 
 
 def string_to_int(text: str) -> bool:
@@ -51,40 +74,143 @@ def print_line(text: str) -> None:
     Args:
         text (str): Text to print.
     """
-    num_chars = len(text)
+    wrap_width = MAX_CHARS_PER_LINE + 1
 
-    if num_chars <= MAX_CHARS_PER_LINE:
-        print(text, end='')
+    def wrap_single_line(line: str) -> list[str]:
+        """Wrap a single line of text while preserving words where possible."""
+        if not line:
+            return [""]
+
+        wrapped: list[str] = []
+        remaining = line
+
+        while len(remaining) > wrap_width:
+            split_index = remaining.rfind(" ", 0, wrap_width + 1)
+
+            if split_index == -1:
+                split_index = wrap_width
+                wrapped.append(remaining[:split_index])
+                remaining = remaining[split_index:]
+            else:
+                wrapped.append(remaining[:split_index])
+                remaining = remaining[split_index + 1:]
+
+        wrapped.append(remaining)
+        return wrapped
+
+    output = ""
+
+    for raw_line in text.splitlines(keepends=True):
+        line_has_newline = raw_line.endswith("\n")
+        line_content = raw_line[:-1] if line_has_newline else raw_line
+        wrapped_lines = wrap_single_line(line_content)
+
+        output += "\n".join(wrapped_lines)
+        if line_has_newline:
+            output += "\n"
+
+    if not text:
+        return
+
+    print(output, end='')
+
+
+def print_hint(text: str) -> None:
+    """Print a hint message with the appropriate formatting.
+
+    Args:
+        text (str): Hint text to print.
+    """
+    print(Colours.HINT, end='')
+    print_line(text + "\n")
+    print(Colours.END, end='')
+
+
+def print_error(text: str) -> None:
+    """Print an error message with the appropriate formatting.
+
+    Args:
+        text (str): Error text to print.
+    """
+    print(Colours.ERROR, end='')
+    print_line(text + "\n")
+    print(Colours.END, end='')
+
+
+def print_success(text: str) -> None:
+    """Print a success message with the appropriate formatting.
+
+    Args:
+        text (str): Success text to print.
+    """
+    print(Colours.SUCCESS, end='')
+    print_line(text + "\n")
+    print(Colours.END, end='')
+
+
+def print_input(text: str, end: str = "\n") -> None:
+    """Print an input prompt with the appropriate formatting.
+
+    Args:
+        text (str): Input prompt text to print.
+        end (str): String appended after the last value, default a newline.
+    """
+    print(Colours.INPUT, end='')
+    print(text, end=end)
+    print(Colours.END, end='')
+
+
+def print_chars(char: str) -> None:
+    """Print a line of the specified character across the width of the console.
+
+    Args:
+        char (str): Character to print.
+    """
+    print(f"\n{char * MAX_CHARS_PER_LINE}\n")
+
+
+def print_centered(text: str) -> None:
+    """Print text centered across the width of the console.
+
+    Args:
+        text (str): Text to print.
+    """
+    padding = round((MAX_CHARS_PER_LINE - len(text)) / 2)
+    print(" " * padding + text)
+
+
+def print_ascii_art(text: str, font: str = "slant", centered: bool = False) -> None:
+    """Print text in a figlet font.
+
+    Args:
+        text (str): Text to print.
+        font (str): Figlet font to use, default is "slant".
+        centered (bool): Whether to center the text, default is False.
+    """
+    f = Figlet(font=font)
+    rendered_text = f.renderText(text)
+    if centered:
+        lines = rendered_text.split('\n')
+        # max_line_length = max(len(line) for line in lines)
+
+        for line in lines:
+            centered_lines: str = " " * ((MAX_CHARS_PER_LINE - len(line)) // 2) + line
+            print(centered_lines)
     else:
-        text_str = text
-        string_end = False
-        start_index = 0
+        print(rendered_text)
 
-        while not string_end:
-            substring_length = MAX_CHARS_PER_LINE
-            end_index = start_index + MAX_CHARS_PER_LINE
 
-            if end_index > num_chars:
-                end_index = num_chars
-                string_end = True
-            else:
-                while (end_index > 0 and text_str[end_index] != ' '
-                       and text_str[end_index] != '\n'):
-                    end_index -= 1
-                    substring_length -= 1
+def print_link(uri, label=None):
+    """ Print a clickable link in the terminal."""
+    if label is None:
+        label = uri
+    parameters = ''
 
-                if end_index == 0:
-                    string_end = True
-                    print(text_str)
+    # OSC 8 ; params ; URI ST <name> OSC 8 ;; ST
+    escape_mask = '\033]8;{};{}\033\\{}\033]8;;\033\\'
 
-                end_index += 1
-                substring_length += 1
+    text_str = f"{escape_mask.format(parameters, uri, label)}\n\n"
 
-            substring = text_str[start_index:start_index+substring_length]
-
-            if string_end:
-                print(substring, end='')
-            else:
-                print(substring)
-
-            start_index = end_index
+    print(Colours.LINK, end='')
+    print(text_str, end='')
+    print(Colours.END, end='')

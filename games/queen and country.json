@@ -1,7 +1,14 @@
 {
     "title": "Queen and Country",
     "genre": "Spy Thriller",
-    "description": "You are Alex Jones, The Agency's finest agent. Your latest mission is to investigate the apartment of Dr Tay Kova, a former Soviet scientist. The agency has received information linking him to the kidnapping of some of the worlds top chemical experts. You must find out what this dastardly devil has been up to.",
+    "author": "Mike Simpson",
+    "author-tag": "@mdsimpson42",
+    "title-font": "speed",
+    "description": "You are Alex Jones, The Agency's finest agent. Your latest mission is to investigate the apartment of Dr Tay Kova, a former Soviet scientist. The agency has received information linking him to the kidnapping of some of the worlds top chemical experts. You must find out what this dastardly devil has been up to.\n\n(This is a demo of a text adventure game. You will be able to complete the first part of Agent Jones' mission and complete the first zone of the game. In the full version, you will be able to explore the rest of the villain's lair and thwart his dastardly scheme.)",
+    "player": {
+        "name": "Alex Jones",
+        "description": "You are a top agent for The Agency, the world's premier intelligence service."
+    },
     "goals": 
     [
         {

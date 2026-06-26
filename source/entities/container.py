@@ -27,11 +27,11 @@ class Container(Item, Lockable):
     def list_contents(self) -> None:
         """ Print the contents of the container. """
         if len(self.contents) != 0:
-            print("The " + self.get_name() + " contains:")
+            print(f"\nThe {self.display_name} contains:")
             for item in self.contents:
-                print("- " + item.get_name())
+                print(f"- {item.display_name}")
         else:
-            print("The " + self.get_name() + " is empty.")
+            print(f"\nThe {self.display_name} is empty.")
 
     def contains(self, item_name: str) -> Item | None:
         """Find an item by name in the container.

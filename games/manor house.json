@@ -1,7 +1,14 @@
 {
     "title": "The Manor House",
     "genre": "Mystery",
-    "description": "You are investigating an abandoned manor house.",
+    "author": "Mike Simpson",
+    "author-tag": "@mdsimpson42",
+    "title-font": "bell",
+    "description": "You are investigating an abandoned manor house.\n\n(This is a demo of a text adventure game. You will only be able to explore part of the manor and the first zone of the game. In the full version, you will be able to explore the rest of the manor and discover its secrets.)",
+    "player": {
+        "description": "You are a detective investigating an abandoned manor house.",
+        "player-name": true
+    },
     "inventory": [
         {
             "id": 18,
@@ -82,7 +89,7 @@
                             {
                                 "id": 1,
                                 "name": "Rat",
-                                "description": "A small, brown rat is scurrying around the floor of the room. you cannot hope to catch it, but it seems to be no threat to you",
+                                "description": "A small, brown rat is scurrying around the floor of the room. You cannot hope to catch it, but it seems to be no threat to you",
                                 "greeting": "Squeak"
                             }
                         ]

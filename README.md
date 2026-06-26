@@ -6,8 +6,8 @@
 
 ***Text Adventure Game Engine***
 
-A Game Engine that can load and run text adventure games of different genres, using the same
-interface and basic set of commands.
+A Game Engine that can load and run text adventure games of different genres,
+using the same interface and basic set of commands.
 
 - [Full documentation for the game and code](https://mdsimpson42.github.io/spirit-of-adventure/).
 
@@ -23,8 +23,14 @@ NPCs. The player must use commands, like "go north", "open chest" and
 
 ## Requirements
 
-None - The project currently does not use any non-standard Python libraries.
-All of the files required to load and run the code in VSCode are included.
+The following Python packages are required to compile and run the game engine:
+
+### pyfiglet
+
+The `[pyfiglet](https://pypi.org/project/pyfiglet/)` package is required to display some
+in-game text using ASCII art. You can install it using pip:
+
+`pip install pyfiglet`
 
 ## Background
 
@@ -86,8 +92,8 @@ accomplish.
 - [ ] - Implement a map that shows the game world and/or the current room
     using ASCII art.
 
-See the [GitHub Project board](https://github.com/users/mdsimpson42/projects/1) for the
-latest updates on the various updates and features in development.
+See the [GitHub Project board](https://github.com/users/mdsimpson42/projects/1)
+for the latest updates on the various updates and features in development.
 
 ## Licensing
 
