@@ -191,6 +191,7 @@
                             "name": "Loose Stone",
                             "description": "A stone on the wall seems to be loose, but you can't seem to move it with brute force.",
                             "locked": true,
+                            "moveable": false,
                             "key-id": 8,
                             "items": 
                             [
