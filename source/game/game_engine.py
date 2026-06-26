@@ -173,8 +173,8 @@ class GameEngine:
 
         self.game_world.get_inventory().remove_item(item.get_name())
 
-        print_line(npc.get_reward_phrase())
-        print_line(npc.get_reward_text(item_name))
+        reward_text = f"{npc.get_reward_phrase()} {npc.get_reward_text(item_name)}"
+        print_line(reward_text)
 
         reward_item: Item | None = npc.remove_reward_item()
         if reward_item is not None:
@@ -457,35 +457,49 @@ class GameEngine:
                 item_name = parsed_command.target
                 if item_name:
 
+                    found_target = False
+
                     item = self.game_world.current_room.contains_item(item_name)
+                    if item is None:
+                        item = self.game_world.get_inventory().contains(item_name)
+
                     if item is not None:
+                        found_target = True
                         if isinstance(item, Container):
                             if item.is_locked():
                                 self.unlock(item)
+                            elif item.is_open():
+                                print(f"\nThe {item_name} is already open.")
                             else:
                                 print(f"\nYou open the {item_name}.")
-                                item.set_open()
+                                item.list_contents()
                         else:
                             print(f"\nYou cannot open the {item_name}.")
 
-                    door = self.game_world.current_room.get_connection_by_name(item_name)
-                    if door is not None:
-                        if isinstance(door, Door):
-                            if door.is_locked():
-                                self.unlock(door)
+                    if not found_target:
+                        door = self.game_world.current_room.get_connection_by_name(item_name)
+                        if door is not None:
+                            found_target = True
+                            if isinstance(door, Door):
+                                if door.is_locked():
+                                    self.unlock(door)
+                                else:
+                                    destination_id = door.get_destination()
+                                    destination_room = self.game_world.get_room(destination_id)
+                                    if destination_room is not None:
+                                        destination = destination_room.get_display_name()
+                                    else:
+                                        destination = "an unknown destination"
+                                    if door.is_open():
+                                        print(f"\nThe {item_name} is open. It leads to {destination}.")
+                                    else:
+                                        door.set_open()
+                                        print(f"\nYou open the {item_name}. It leads to {destination}.")
                             else:
-                                destination_id = door.get_destination()
-                                destination_room = self.game_world.get_room(destination_id)
-                                if destination_room is not None:
-                                    destination = destination_room.get_display_name()
-                                else:
-                                    destination = "an unknown destination"
-                                if door.is_open():
-                                    print(f"\nThe {item_name} is open. It leads to {destination}.")
-                                else:
-                                    print(f"\nYou open the {item_name}. It leads to {destination}.")
-                        else:
-                            print(f"You do not need to open the {item_name}.")
+                                print(f"You do not need to open the {item_name}.")
+
+                    if not found_target:
+                        print(f"\nThere is no {item_name} nearby.")
                 else:
                     print("\nPlease specify a target item.")
 

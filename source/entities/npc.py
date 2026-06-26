@@ -70,7 +70,7 @@ class NPC(Object):
             str: Rendered reward phrase.
         """
         return f"\n\"{self.reward_phrase},\" says {self.display_name}."
-    
+
     def get_reward_text(self, item_name: str) -> str:
         """Get the descriptive text shown during a successful reward exchange.
 
@@ -89,7 +89,7 @@ class NPC(Object):
         Returns:
             str: Rendered post-reward phrase.
         """
-        return f"\n\"{self.post_reward_phrase},\" says {self.get_name()}."
+        return f"\n\"{self.post_reward_phrase},\" says {self.display_name}."
 
     def gives_reward(self) -> bool:
         """Check whether this NPC can give a reward.
