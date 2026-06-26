@@ -1,17 +1,25 @@
+<p align="center">
+    <img width="727" height="342" alt="image" style="align-center" src="https://github.com/user-attachments/assets/ca45924c-8c40-43f9-a7cc-f26286064908" />
+</p>
+
 # Spirit of Adventure
 
 ***Text Adventure Game Engine***
 
-A Game Engine that can load amd run text adventure games of different genres,
+A Game Engine that can load and run text adventure games of different genres,
 using the same interface and basic set of commands.
 
 - [Full documentation for the game and code](https://mdsimpson42.github.io/spirit-of-adventure/).
 
 ## Description
 
-A game world is made up of rooms, connections(doors), containers, items and
+A game world is made up of rooms, connections(doors), containers, items, and
 NPCs. The player must use commands, like "go north", "open chest" and
 "take key" to collect items, explore the world and achieve their goal(s).
+
+<p align="center">
+    <img width="940" height="562" alt="image" src="https://github.com/user-attachments/assets/1a2038ba-cd05-4f6d-ac26-f28807e6be2f" />
+</p>
 
 ## Requirements
 
@@ -27,8 +35,8 @@ in-game text using ASCII art. You can install it using pip:
 ## Background
 
 I originally built the engine in C++ during my MSc course. I felt that I could
-do a better job now I've had a few year's software engineering experience, and
-by using Python and JSON, instead of C++ and Text Files. I am also using this
+do a better job now that I've had a few years of software engineering experience,
+and by using Python and JSON, instead of C++ and Text Files. I am also using this
 project to formally learn Python, so I have stuck to all the guidelines and
 style rules of the language, as enforced by PyLint
 
@@ -76,7 +84,7 @@ accomplish.
   - Item stacks (i.e. for coins, key parts, etc.),
   - Chatty Characters.
 - [ ] - Add new features, including:
-  - Passwords and code-locks,
+  - Passwords and code locks,
   - Progress saving,
   - Light and darkness,
   - Randomised elements,
@@ -89,11 +97,12 @@ for the latest updates on the various updates and features in development.
 
 ## Licensing
 
-The source code in this repository is licensed under the
-[MIT License](LICENSE).
+This project has separate licenses for source code and game content, as described below:
 
-Game content (world definitions and related text content) is licensed under the
-[Creative Commons Attribution 4.0 International License](LICENSE-CONTENT).
+- The source code in this repository is licensed under the
+[MIT License](LICENSE).
+- Game content (world definitions and related text content) is licensed under the
+[Creative Commons Attribution 4.0 International License](LICENSE-CONTENT) (CC BY 4.0).
 
 In this repository, CC BY 4.0 applies to:
 
