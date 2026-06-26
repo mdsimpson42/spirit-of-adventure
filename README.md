@@ -102,7 +102,7 @@ This project has separate licenses for source code and game content, as describe
 - The source code in this repository is licensed under the
 [MIT License](LICENSE).
 - Game content (world definitions and related text content) is licensed under the
-[Creative Commons Attribution 4.0 International License](LICENSE-CONTENT) (CC BY 4.0).
+[Creative Commons Attribution 4.0 International License](LICENSE-CC-BY-4.0) (CC BY 4.0).
 
 In this repository, CC BY 4.0 applies to:
 
