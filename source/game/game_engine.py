@@ -364,6 +364,9 @@ class GameEngine:
                     item = self.game_world.get_inventory().contains(item_name)
                     if item is not None:
                         print_line(f"\n{item.get_description()}\n")
+                        if isinstance(item, Container):
+                            if item.is_open():
+                                item.list_contents()
                         continue
 
                     nearby_character: NPC | None
@@ -399,12 +402,28 @@ class GameEngine:
                         else:
                             print(f"\nYou cannot pick up the {item_name}.")
                     else:
-                        target_character: NPC | None
-                        target_character = self.game_world.current_room.contains_character(item_name)
-                        if target_character is not None:
-                            print(f"\nYou cannot pick up the {item_name}.")
+                        check_container: Container | None = None
+                        for inventory_item in self.game_world.get_inventory().get_items():
+                            if isinstance(inventory_item, Container) and inventory_item.is_open():
+                                item = inventory_item.contains(item_name)
+                                if item is not None:
+                                    check_container = inventory_item
+                                    break
+
+                        if item is not None and check_container is not None:
+                            if item.is_moveable():
+                                check_container.remove(item_name)
+                                self.game_world.get_inventory().add_item(item)
+                                print(f"\nYou pick up the {item.get_display_name()}.")
+                            else:
+                                print(f"\nYou cannot pick up the {item_name}.")
                         else:
-                            print(f"\nThere is no {item_name} nearby.")
+                            target_character: NPC | None
+                            target_character = self.game_world.current_room.contains_character(item_name)
+                            if target_character is not None:
+                                print(f"\nYou cannot pick up the {item_name}.")
+                            else:
+                                print(f"\nThere is no {item_name} nearby.")
                 else:
                     print("\nPlease specify a target item.")
 
@@ -470,8 +489,10 @@ class GameEngine:
                                 self.unlock(item)
                             elif item.is_open():
                                 print(f"\nThe {item_name} is already open.")
+                                item.list_contents()
                             else:
                                 print(f"\nYou open the {item_name}.")
+                                item.set_open()
                                 item.list_contents()
                         else:
                             print(f"\nYou cannot open the {item_name}.")
