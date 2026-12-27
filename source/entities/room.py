@@ -126,14 +126,14 @@ class Room(Object):
         """Remove an item from the room or contained containers.
 
         Args:
-            item_name (str): Simplified item name to remove.
+            item_name (str): Primary or alternate item name to remove.
 
         Returns:
             Item | None: Removed item if found, otherwise None.
         """
         item: Item
         for item in self.items:
-            if item.get_name() == item_name:
+            if item_name in item.get_alt_names():
                 self.items.remove(item)
                 return item
 

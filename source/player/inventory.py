@@ -43,7 +43,7 @@ class Inventory:
         return len(self.items)
 
     def contains(self, search_object: str | int) -> Item | None:
-        """Find an item by name or object ID.
+        """Find an item by name, alternate name or object ID.
 
         Args:
             search_object (str | int): Item name (str) or object ID (int).
@@ -60,10 +60,16 @@ class Inventory:
                 if item.get_object_id() == search_object:
                     return item
 
+        # An exact primary name takes precedence over another item's alias.
+        if isinstance(search_object, str):
+            for item in self.items:
+                if search_object in item.get_alt_names():
+                    return item
+
         return None
 
     def remove_item(self, item_name: str) -> Item | None:
-        """Remove an item from inventory by simplified name.
+        """Remove an item from inventory by primary or alternate name.
 
         Args:
             item_name (str): Simplified item name.
@@ -71,13 +77,10 @@ class Inventory:
         Returns:
             Item | None: Removed item if found, otherwise None.
         """
-        item: Item
-        for item in self.items:
-            if item.get_name() == item_name:
-                self.items.remove(item)
-                return item
-
-        return None
+        item = self.contains(item_name)
+        if item is not None:
+            self.items.remove(item)
+        return item
 
     def get_items(self) -> list[Item]:
         """Get all items currently in inventory.
