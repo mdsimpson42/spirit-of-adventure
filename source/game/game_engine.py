@@ -11,6 +11,7 @@ from source.entities.container import Container
 from source.entities.door import Door
 from source.entities.npc import NPC
 from source.entities.item import Item
+from source.entities.obstacle import Obstacle
 from source.entities.lockable import Lockable
 from source.game.commands import Commands, parse_command, load_commands
 from source.utilities.world_builder import load_world
@@ -36,6 +37,16 @@ class GameEngine:
     def look_around(self) -> None:
         """Examine and print details of the current room."""
         self.game_world.examine_current_room()
+
+    def move_object(self, name: str) -> None:
+        """Try to move an obstacle in the current room out of the way."""
+        item = self.game_world.get_current_room().contains_item(name)
+        if isinstance(item, Obstacle):
+            item.move_aside()
+        elif item is not None:
+            print(f"\nYou cannot move the {name} aside.")
+        else:
+            print(f"\nThere is no {name} nearby.")
 
     def confirm_quit(self) -> None:
         """ Prompt the player to confirm quitting. """
@@ -290,7 +301,13 @@ class GameEngine:
 
             elif command == Commands.MOVE:
                 direction = parsed_command.target
-                if direction:
+                if not direction:
+                    print("\nPlease specify a direction or object.")
+                elif parsed_command.matched_alias == "push" or (
+                    parsed_command.matched_alias == "move" and get_opposite(direction) is None
+                ):
+                    self.move_object(direction)
+                else:
                     connection: Connection | None = self.game_world.get_current_room().get_connection(direction)
                     if connection is not None:
                         go_on = False
@@ -316,8 +333,6 @@ class GameEngine:
 
                     else:
                         print("\nYou cannot go " + direction)
-                else:
-                    print("\nPlease specify a direction.")
 
             elif command == Commands.INSPECT:
                 item_name = parsed_command.target

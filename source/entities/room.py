@@ -1,9 +1,11 @@
 """ A location within the game """
 
+from functools import partial
 from typing import Any, TypedDict
 
 from source.entities.object import Object
 from source.entities.item import Item
+from source.entities.obstacle import Obstacle
 from source.entities.npc import NPC
 from source.entities.connection import Connection
 from source.entities.door import Door
@@ -32,15 +34,11 @@ class Room(Object):
         self.characters: list[NPC] = []
         self.connections: list[RoomConnection] = []
 
-        if "items" in params:
-            for item in params["items"]:
-                item = Item(**item)
-                self.items.append(item)
+        for item in params.get("items", []):
+            self.add_item(Item(**item), item.get("hidden-by"))
 
-        if "containers" in params:
-            for container in params["containers"]:
-                new_container = Container(**container)
-                self.items.append(new_container)
+        for container in params.get("containers", []):
+            self.add_item(Container(**container), container.get("hidden-by"))
 
         if "characters" in params:
             for character in params["characters"]:
@@ -81,7 +79,7 @@ class Room(Object):
         return None
 
     def get_connection_by_name(self, name: str) -> Connection | None:
-        """Get a connection by its simplified object name.
+        """Get a connection by its simplified object name or an alternate name.
 
         Args:
             name (str): Connection object name.
@@ -90,17 +88,20 @@ class Room(Object):
             Connection | None: Matching connection or None.
         """
         for connection in self.connections:
-            if connection["connection"].get_name() == name:
+            if name in connection["connection"].get_alt_names():
                 return connection["connection"]
 
         return None
 
-    def add_item(self, new_item: Item) -> None:
+    def add_item(self, new_item: Item, hidden_by: dict[str, Any] | None = None) -> None:
         """Add an item to the room.
 
         Args:
             new_item (Item): Item instance to add.
+            hidden_by (dict | None): Optional obstacle to place in front of the item.
         """
+        if hidden_by is not None:
+            new_item = Obstacle(new_item.get_display_name(), partial(self.add_item, new_item), **hidden_by)
         self.items.append(new_item)
 
     def contains_item(self, item_name: str) -> Item | None:
@@ -118,7 +119,9 @@ class Room(Object):
                 return item
 
             if isinstance(item, Container) and item.is_open():
-                return item.contains(item_name)
+                contained = item.contains(item_name)
+                if contained is not None:
+                    return contained
 
         return None
 
@@ -133,12 +136,14 @@ class Room(Object):
         """
         item: Item
         for item in self.items:
-            if item.get_name() == item_name:
+            if item_name in item.get_alt_names():
                 self.items.remove(item)
                 return item
 
-            if isinstance(item, Container):
-                return item.remove(item_name)
+            if isinstance(item, Container) and item.is_open():
+                removed = item.remove(item_name)
+                if removed is not None:
+                    return removed
 
         return None
 

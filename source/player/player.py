@@ -6,17 +6,17 @@ from source.player.inventory import Inventory
 class Player:
     """ The player character """
 
-    def __init__(self, name: str = "", description: str = "", inventory: Inventory = Inventory()) -> None:
+    def __init__(self, name: str = "", description: str = "", inventory: Inventory | None = None) -> None:
         """Initialize player state.
 
         Args:
             name (str): Player name.
             description (str): Player description text.
-            inventory (Inventory): Inventory instance for carried items.
+            inventory (Inventory | None): Starting inventory, or a fresh one for this player.
         """
         self.name = name
         self.description = description
-        self.inventory = inventory
+        self.inventory = inventory if inventory is not None else Inventory()
 
     def get_name(self) -> str:
         """Get the player's name.

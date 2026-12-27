@@ -88,8 +88,43 @@ A connection may also include:
 - **no-door (boolean)** or **no_door (boolean)**: marks this as a plain connection
 (not a door).
 - **alt-names (list of strings)**: alternate names for command matching.
+- **hidden-by (obstacle)**: hides both ends until the obstacle in `room-1` is moved.
 
 If `key-id` is present, the connection is treated as locked until the key is used.
+
+## Obstacles
+
+To hide a connection, item or container, put a `hidden-by` object on the thing
+you want to hide. Give the obstacle its own `id` (unique among items, containers,
+rewards and obstacles), `name`, `description` and optionally `alt-names`.
+For example, this entry in `connections` places a bookshelf in room 1:
+
+```json
+{
+    "id": 10,
+    "name": "Secret Door",
+    "description": "A narrow door behind the shelves.",
+    "room-1": 1,
+    "room-2": 2,
+    "direction": "north",
+    "hidden-by": {
+        "id": 101,
+        "name": "Bookshelf",
+        "alt-names": ["shelf"],
+        "description": "Scratches run across the floor beside it."
+    }
+}
+```
+
+Only the bookshelf is visible at first. Neither room lists the exit, and guessing
+the door's name or direction won't work. After `move the shelf` or `push bookshelf`,
+the door works like any other door, in both directions. Moving the bookshelf
+doesn't unlock the door or move the player. For a trap door under a rug, use
+`"direction": "down"` and name the obstacle `Rug`.
+
+Obstacles stay in the room and can only be moved aside once. They cannot be
+picked up. The hidden item's `moveable` flag still controls whether it can be
+picked up after it is revealed.
 
 ## Items
 
@@ -107,6 +142,8 @@ An item may optionally have the following properties:
 - **moveable (boolean)**: whether the object can be picked up (defaults to `true`).
 - **destroyed-on-use (boolean)**: whether the item is consumed when used as a key.
 - **use-text (string)**: custom text shown when the item is used.
+- **hidden-by (obstacle)**: hides an item placed directly in a room. Not available
+  for starting inventory, container contents or character rewards.
 
 ## Characters
 
@@ -149,6 +186,7 @@ A container may optionally have:
 - **open (boolean)**: whether the container starts open.
 - **locked (boolean)**: whether the container starts locked.
 - **key-id (int)**: the ID of the item used to unlock it.
+- **hidden-by (obstacle)**: hides the container and its contents.
 
 ## Goals
 

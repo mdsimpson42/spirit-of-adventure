@@ -1,9 +1,11 @@
 """ Builder of Worlds """
 
+from functools import partial
 import json
-from typing import TYPE_CHECKING
+from typing import Any, TYPE_CHECKING
 
 from source.entities.item import Item
+from source.entities.obstacle import Obstacle
 from source.game.game_world import GameWorld
 from source.game.goal import Goal
 from source.entities.zone import Zone
@@ -36,6 +38,17 @@ def prompt_for_player_name(description: str = "", genre: str = "") -> str:
             return name
 
         # print("\nPlease enter a non-empty name.")
+
+
+def _connect_rooms(room_1: Room, room_2: Room, connection: dict[str, Any]) -> None:
+    """Add both directions of a connection, either at load time or when revealed."""
+    connection_type = Connection if connection.get("no_door") is True else Door
+    opposite = get_opposite(connection["direction"])
+
+    forward = connection_type(**dict(connection, destination=connection["room-2"]))
+    reverse = connection_type(**dict(connection, direction=opposite, destination=connection["room-1"]))
+    room_1.add_connection(forward.get_direction(), forward)
+    room_2.add_connection(reverse.get_direction(), reverse)
 
 
 def load_world(filename: str, game_engine: "GameEngine") -> GameWorld:
@@ -72,24 +85,11 @@ def load_world(filename: str, game_engine: "GameEngine") -> GameWorld:
             if room_1 is None or room_2 is None:
                 continue
 
-            connection["destination"] = connection["room-2"]
-
-            if "no_door" in connection and connection["no_door"] is True:
-                new_connection = Connection(**connection)
+            if "hidden-by" in connection:
+                reveal = partial(_connect_rooms, room_1, room_2, connection)
+                room_1.add_item(Obstacle(connection["name"], reveal, **connection["hidden-by"]))
             else:
-                new_connection = Door(**connection)
-
-            room_1.add_connection(connection["direction"], new_connection)
-
-            connection["destination"] = connection["room-1"]
-            connection["direction"] = get_opposite(connection["direction"])
-
-            if "no_door" in connection and connection["no_door"] is True:
-                new_connection = Connection(**connection)
-            else:
-                new_connection = Door(**connection)
-
-            room_2.add_connection(connection["direction"], new_connection)
+                _connect_rooms(room_1, room_2, connection)
 
         for goal in params["goals"]:
             new_goal = Goal(**goal)

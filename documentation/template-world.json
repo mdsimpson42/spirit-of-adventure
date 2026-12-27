@@ -86,6 +86,12 @@
             "room-1": 1,
             "room-2": 2,
             "direction": "north",
+            "hidden-by": {
+                "id": 4,
+                "name": "Bookshelf",
+                "alt-names": ["shelf"],
+                "description": "Scratches run across the floor beside it."
+            },
             "locked": true,
             "key-id": 3
         }

@@ -59,7 +59,17 @@
         }
       }
     },
+    "obstacle": {
+      "$ref": "#/$defs/baseObject",
+      "unevaluatedProperties": false
+    },
     "item": {
+      "allOf": [
+        { "$ref": "#/$defs/roomItem" },
+        { "not": { "required": ["hidden-by"] } }
+      ]
+    },
+    "roomItem": {
       "allOf": [
         { "$ref": "#/$defs/baseObject" },
         {
@@ -74,6 +84,7 @@
               "items": { "type": "string", "minLength": 1 }
             },
             "moveable": { "type": "boolean" },
+            "hidden-by": { "$ref": "#/$defs/obstacle" },
             "destroyed-on-use": { "type": "boolean" },
             "use-text": { "type": "string" }
           }
@@ -100,6 +111,7 @@
               "items": { "$ref": "#/$defs/item" }
             },
             "moveable": { "type": "boolean" },
+            "hidden-by": { "$ref": "#/$defs/obstacle" },
             "open": { "type": "boolean" },
             "locked": { "type": "boolean" },
             "key-id": { "type": "integer" }
@@ -150,7 +162,7 @@
             },
             "items": {
               "type": "array",
-              "items": { "$ref": "#/$defs/item" }
+              "items": { "$ref": "#/$defs/roomItem" }
             },
             "containers": {
               "type": "array",
@@ -205,6 +217,7 @@
             },
             "room-1": { "type": "integer" },
             "room-2": { "type": "integer" },
+            "hidden-by": { "$ref": "#/$defs/obstacle" },
             "direction": {
               "type": "string",
               "enum": ["north", "south", "east", "west", "up", "down"]
