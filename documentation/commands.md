@@ -84,7 +84,14 @@ This page lists the player commands currently supported by the game.
 
 - Description: Moves to another location in a direction.
 - Alias examples: go, move, walk
-- Example usage: go north
+- Example usage: go north, move down
+
+## Move an Obstacle
+
+- Description: Moves an obstacle aside to reveal what it hides. You cannot move
+  it back or pick it up. A door you uncover may still need a key.
+- Alias examples: move, push
+- Example usage: move the bookshelf, push rug
 
 ## Inspect
 

@@ -129,6 +129,20 @@ def validate_world(world: dict[str, Any]) -> list[str]:
 
     item_ids = _collect_ids(item_like_nodes)
 
+    # Obstacles share item IDs but cannot be carried as keys, rewards or goal items.
+    targets = list(world.get("connections", []))
+    for room in rooms:
+        targets.extend(room.get("items", []))
+        targets.extend(room.get("containers", []))
+
+    obstacles = [
+        target["hidden-by"] for target in targets
+        if isinstance(target, dict) and isinstance(target.get("hidden-by"), dict)
+    ]
+    errors.extend(_find_duplicate_ids(obstacles, "obstacle"))
+    for obstacle_id in sorted(_collect_ids(obstacles) & item_ids):
+        errors.append(f"Obstacle id {obstacle_id} is already used by an item, container or reward")
+
     for connection in world.get("connections", []):
         if not isinstance(connection, dict):
             continue

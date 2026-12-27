@@ -95,8 +95,10 @@
         "aliases": [
             "go",
             "move",
-            "walk"
-        ]
+            "walk",
+            "push"
+        ],
+        "ignore": ["the"]
     },
     {
         "action": "Inspect",

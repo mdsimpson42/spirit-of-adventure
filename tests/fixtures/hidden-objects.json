@@ -1,0 +1,90 @@
+{
+    "title": "Hidden Objects",
+    "author": "Test",
+    "genre": "Mystery",
+    "description": "Explore the library.",
+    "inventory": [
+        {"id": 1, "name": "Key", "description": "A brass key.", "destroyed-on-use": true}
+    ],
+    "zones": [
+        {
+            "id": 1,
+            "name": "House",
+            "description": "An old house.",
+            "locations": [
+                {
+                    "id": 1,
+                    "name": "Library",
+                    "description": "A dusty room.",
+                    "items": [
+                        {
+                            "id": 2,
+                            "name": "Gold Coin",
+                            "alt-names": ["coin"],
+                            "description": "A rare coin.",
+                            "hidden-by": {"id": 3, "name": "Vase", "description": "A tall vase."}
+                        }
+                    ],
+                    "containers": [
+                        {
+                            "id": 4,
+                            "name": "Desk",
+                            "description": "An oak desk.",
+                            "moveable": false,
+                            "open": true,
+                            "items": []
+                        },
+                        {
+                            "id": 5,
+                            "name": "Safe",
+                            "description": "A wall safe.",
+                            "moveable": false,
+                            "items": [{"id": 6, "name": "Letter", "description": "A folded letter."}],
+                            "hidden-by": {"id": 7, "name": "Painting", "description": "A portrait."}
+                        }
+                    ]
+                },
+                {"id": 2, "name": "Study", "description": "A small study."},
+                {"id": 3, "name": "Cellar", "description": "A dark cellar."}
+            ]
+        }
+    ],
+    "connections": [
+        {
+            "id": 1,
+            "name": "Secret Door",
+            "alt-names": ["panel"],
+            "description": "A panel with a brass lock.",
+            "room-1": 1,
+            "room-2": 2,
+            "direction": "north",
+            "key-id": 1,
+            "hidden-by": {
+                "id": 8,
+                "name": "Bookshelf",
+                "alt-names": ["shelf"],
+                "description": "There are scratches on the floor beside it."
+            }
+        },
+        {
+            "id": 2,
+            "name": "Trap Door",
+            "alt-names": ["hatch"],
+            "description": "A hatch with iron hinges.",
+            "room-1": 1,
+            "room-2": 3,
+            "direction": "down",
+            "hidden-by": {"id": 9, "name": "Rug", "description": "A threadbare rug."}
+        },
+        {
+            "id": 3,
+            "name": "Archway",
+            "description": "A narrow archway.",
+            "room-1": 1,
+            "room-2": 2,
+            "direction": "east",
+            "no_door": true
+        }
+    ],
+    "goals": []
+}
